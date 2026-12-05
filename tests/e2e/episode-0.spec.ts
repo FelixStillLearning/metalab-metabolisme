@@ -196,6 +196,12 @@ test('hasil E0 terbaca, tanpa POE, tabel cetak lengkap, lanjut ke E1 tanpa mengh
   await siapkan(page, true)
   await page.goto('/#/episode/0/hasil')
   await expect(page.locator('.hasil-episode')).toHaveText('Episode 0 · Pengantar metabolisme')
+  // Kotak penjelasan tampil di atas tombol tanpa perlu menggulir
+  const isian = (await page
+    .getByLabel('Apa hubungan bahan dan hasil', { exact: false })
+    .boundingBox())!
+  const aksi = (await page.locator('.hasil-aksi').boundingBox())!
+  expect(isian.y + isian.height).toBeLessThanOrEqual(aksi.y + 1)
   await expect(page.getByRole('heading', { name: /POE|Tebakanmu/ })).toHaveCount(0)
   await expect(page.locator('.hasil .e0-tabel-hasil tbody tr')).toHaveCount(5)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
