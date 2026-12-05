@@ -84,7 +84,8 @@ export async function soalE(p: Panggung, piruvat: Objek[]) {
   await say(p, 'e1-e-01')
 
   const reasons = ALASAN_E
-  const nampanX = 800
+  // Kanan kartu tebakan (x 3%-37%), agar tepi kartu tidak menutupi sudut nampan
+  const nampanX = 900
   const nampanY = 770
   const P = await mintaTebak(p.signal, {
     judul: 'Berapa ATP bersih yang dihasilkan glikolisis?',
@@ -95,7 +96,7 @@ export async function soalE(p: Panggung, piruvat: Objek[]) {
     zone: {
       x: nampanX,
       y: nampanY,
-      w: 680,
+      w: 600,
       h: 130,
       name: 'nampan ATP bersih',
       cap: 'ATP bersih untuk sel',
