@@ -87,12 +87,14 @@ function jalur(p: Panggung, dari: string, tujuan: string, x1: number, x2: number
 }
 
 async function pembuka(p: Panggung) {
-  const mito = gambar(p.world, mitokondria, 800, 450, 1200, 600)
+  const rombongan = obj(0, 0, p.world)
+  const mito = gambar(rombongan, mitokondria, 800, 450, 1200, 600)
   mito.dataset.objek = 'mitokondria-zoom'
   label(mito, 0, -320, 'Matriks mitokondria', 24)
   bunyi('muncul')
   await to(hide(mito), { o: 1 }, 600)
   const masuk = [piruvat(p, -180, 360), piruvat(p, -180, 540)]
+  rombongan.append(...masuk.flatMap((m) => [m.asetil, m.karboksil]))
   label(p.fx, 260, 190, 'Dari sitosol', 24)
   bunyi('geser')
   await Promise.all(masuk.map((m, i) => tempatkan(m, 700 + i * 180, 360 + i * 80, 0.65, 1400)))
@@ -100,7 +102,8 @@ async function pembuka(p: Panggung) {
   p.fx.replaceChildren()
   const matriksX = 800 + ((650 - 700) * 1200) / 1400
   const matriksY = 450 + ((300 - 350) * 600) / 700
-  const panel = hide(gambar(p.fx, panelZoom, matriksX, matriksY, 440, 440))
+  const lapisanPanel = obj(0, 0, p.fx)
+  const panel = hide(gambar(lapisanPanel, panelZoom, matriksX, matriksY, 440, 440))
   panel.dataset.objek = 'panel-zoom'
   bunyi('muncul')
   await to(panel, { o: 1 }, 300)
@@ -109,24 +112,18 @@ async function pembuka(p: Panggung) {
   await Promise.all([
     to(panel, { x: 800, y: 450, s: 4.9 }, 3400, 'kamera'),
     camTo(p, matriksX, matriksY, 4.2, 3400),
-    ...masuk.flatMap((m) => [
-      to(m.asetil, { s: 0.04, o: 0 }, 3400, 'kamera'),
-      to(m.karboksil, { s: 0.04, o: 0 }, 3400, 'kamera'),
-    ]),
     (async () => {
       await wait(p, 1200)
-      await pasangLatar(p, matriks, 'matriks')
-      await to(mito, { o: 0 }, 1600)
+      await Promise.all([
+        pasangLatar(p, matriks, 'matriks', 2200, 'kamera'),
+        to(rombongan, { o: 0 }, 2200, 'kamera'),
+        to(lapisanPanel, { o: 0 }, 2200, 'kamera'),
+      ])
     })(),
   ])
-  mito.remove()
-  masuk.forEach((m) => {
-    m.asetil.remove()
-    m.karboksil.remove()
-  })
+  rombongan.remove()
   await to(p.cam, { x: 0, y: 0, s: 1 }, 0)
-  await to(panel, { o: 0 }, 350)
-  panel.remove()
+  lapisanPanel.remove()
   const tempat = label(p.latar, 800, 100, 'MATRIKS MITOKONDRIA · AEROB', 24)
   tempat.dataset.objek = 'label-matriks'
 }

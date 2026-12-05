@@ -322,11 +322,17 @@ const LATAR = {
   preserveAspectRatio: 'none',
 }
 
-export async function pasangLatar(p: Panggung, href: string, nama: string) {
+export async function pasangLatar(
+  p: Panggung,
+  href: string,
+  nama: string,
+  ms = 600,
+  ease: Kurva = 'pose',
+) {
   const latar = obj(0, 0, p.latar)
   latar.dataset.latar = nama
   el('image', { href, ...LATAR }, latar)
   hide(latar)
   usePemutar.setState({ latar: href })
-  await to(latar, { o: 1 }, 600)
+  await to(latar, { o: 1 }, ms, ease)
 }
