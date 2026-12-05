@@ -1277,10 +1277,11 @@
     --pendamping: 72px;
   }
 
-  .pemutar-gelembung {
+  .pemutar-gelembung,
+  .pemutar-gelembung[data-panjang] {
     margin-bottom: 0;
-    padding: 10px 2.1em 12px;
-    font-size: 13px;
+    padding: 14px 2.1em 14px;
+    font-size: 15px;
   }
 
   .pemutar-gelembung::after {
@@ -1339,7 +1340,7 @@
   }
 
   .pemutar-panggung:has(.poe-card) .pemutar-gelembung {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   /* HP: kartu tetap di bawah kontrol, alasan bertumpuk dan digulir di dalam kartu. */
