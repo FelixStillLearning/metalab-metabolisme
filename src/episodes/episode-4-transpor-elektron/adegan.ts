@@ -464,7 +464,8 @@ function teksSel(parent: Element, x: number, y: number, teks: string) {
     else baris[baris.length - 1] += (baris.at(-1) ? ' ' : '') + k
   }
   baris.forEach((b, i) => {
-    el('tspan', { x, y: y + i * 30 }, t).textContent = b
+    // y = tengah teks: baris kedua dan seterusnya membagi ke atas dan ke bawah
+    el('tspan', { x, y: y + (i - (baris.length - 1) / 2) * 30 }, t).textContent = b
   })
 }
 async function tabel(p: Panggung) {
@@ -472,7 +473,8 @@ async function tabel(p: Panggung) {
   const g = el('g', { 'data-tabel': '1.11' }, p.world)
   for (const [r, row] of TABEL.entries()) {
     g.replaceChildren()
-    label(g, 800, 210, `1.11 · ${row.nama}`, 32)
+    // Judul baris lebih tinggi dan besar agar terpisah dari nama tahap di bawahnya
+    label(g, 800, 150, `1.11 · ${row.nama}`, 38)
     KOLOM.forEach((k, c) => teksSel(g, 320 + c * 320, 285, k))
     const cells = KOLOM.map((_, c) => {
       const im = el(
@@ -500,7 +502,11 @@ async function tabel(p: Panggung) {
       const opsi = [...new Set([...row.sel, ...(r === 5 ? ['38'] : [])])]
       await mintaPilihan(
         p.signal,
-        { judul: `1.11 · ${row.nama} · ${KOLOM[c]}`, opsi: opsi.map((teks) => ({ teks })) },
+        {
+          judul: `1.11 · ${row.nama} · ${KOLOM[c]}`,
+          opsi: opsi.map((teks) => ({ teks })),
+          tujuan: { posisi: [320 + c * 320, 415], ukuran: [280, 130] },
+        },
         opsi.indexOf(benar),
         () =>
           pesan(
@@ -508,7 +514,7 @@ async function tabel(p: Panggung) {
           ),
       )
       cells[c].setAttribute('href', selTerisi)
-      teksSel(g, 320 + c * 320, 395, benar)
+      teksSel(g, 320 + c * 320, 423, benar)
     }
   }
   catat('1.11')

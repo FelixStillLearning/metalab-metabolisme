@@ -18,9 +18,9 @@ function PetunjukInteraksi() {
           <motion.div
             key={petunjuk}
             className="pemutar-panduan"
-            initial={{ opacity: diam ? 1 : 0, x: diam ? 0 : -16 }}
+            initial={{ opacity: diam ? 1 : 0, x: diam ? 0 : 16 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: diam ? 0 : -12 }}
+            exit={{ opacity: 0, x: diam ? 0 : 12 }}
             transition={{ duration: diam ? 0 : 0.2, ease: 'easeOut' }}
           >
             <div className="pemutar-panduan-kartu">

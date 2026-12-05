@@ -191,6 +191,7 @@ function PemutarEpisode({
     const s = svg.current!
     const cam = obj(0, 0, s)
     kamera.current = cam
+    cam.dataset.adegan = ''
     s.insertBefore(cam, fx.current)
     const panggung: Panggung = {
       svg: s,

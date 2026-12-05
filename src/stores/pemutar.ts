@@ -15,6 +15,8 @@ export type SoalPilihan = {
   judul: string
   seret?: { teks: string; gambar: string; posisi: [number, number]; ukuran: [number, number] }
   konfirmasi?: boolean
+  // Kotak tujuan (tengah dan ukuran, satuan adegan): opsi kartu juga bisa diseret ke sini
+  tujuan?: { posisi: [number, number]; ukuran: [number, number] }
   memeriksa?: boolean
   pesan?: string
   // posisi dan ukuran dalam satuan adegan 1600x900; selesai = sasaran ketuk-semua yang sudah diketuk

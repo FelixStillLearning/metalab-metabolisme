@@ -789,6 +789,15 @@
   width: min(66%, 900px);
 }
 
+/* Selama kartu lengkapi tampil, molekul adegan disembunyikan agar tidak mengintip di belakang kartu */
+[data-adegan],
+[data-lapisan='fx'] {
+  transition: opacity 0.25s ease;
+}
+.pemutar-panggung:has(.pemutar-lengkapi) :is([data-adegan], [data-lapisan='fx']) {
+  opacity: 0;
+}
+
 .pemutar-panggung:has(.pemutar-lengkapi) .pemutar-narator {
   --pendamping: clamp(128px, 12cqw, 200px);
 }
@@ -1180,6 +1189,24 @@
   flex: none;
   color: var(--color-screen-3);
 }
+/* Kotak tujuan seret untuk opsi kartu (mis. tabel 1.11) */
+.pemutar-tujuan {
+  position: absolute;
+  z-index: 2;
+  border: 3px dashed var(--color-accent);
+  border-radius: 10px;
+  pointer-events: none;
+}
+.pemutar-tujuan[data-di-atas] {
+  background: rgb(255 255 255 / 35%);
+  outline: 4px solid var(--color-accent);
+}
+.pemutar-pilihan[data-seret] {
+  z-index: 5;
+  cursor: grabbing;
+  transition: none;
+}
+
 .pemutar-sasaran[data-seret-over] {
   outline: 4px solid var(--color-accent);
   background: rgb(255 255 255 / 35%);

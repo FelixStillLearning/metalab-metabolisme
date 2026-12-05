@@ -82,6 +82,9 @@ function PilihanAdegan() {
     null,
   )
   const pertama = useRef<HTMLButtonElement>(null)
+  // Seret opsi kartu ke kotak tujuan; ketukan biasa tetap memilih
+  const seret = useRef<{ id: number; x: number; y: number; geser: boolean } | null>(null)
+  const [diAtasTujuan, setDiAtasTujuan] = useState(false)
   useEffect(() => {
     pertama.current?.focus()
   }, [pilihan?.opsi])
@@ -89,75 +92,161 @@ function PilihanAdegan() {
   const dipilih = terpilih?.opsi === pilihan.opsi ? terpilih.indeks : null
   const molekul = !!pilihan.opsi[0].posisi
   const pertamaTersisa = pilihan.opsi.findIndex((o) => !o.selesai)
+  const tujuan = !molekul && !pilihan.konfirmasi ? pilihan.tujuan : undefined
+  const dalamTujuan = (el: HTMLElement, cx: number, cy: number) => {
+    const r = el.closest('[data-panggung]')!.getBoundingClientRect()
+    const x = ((cx - r.left) / r.width) * 1600
+    const y = ((cy - r.top) / r.height) * 900
+    const [tx, ty] = tujuan!.posisi
+    const [w, h] = tujuan!.ukuran
+    return Math.abs(x - tx) <= w / 2 && Math.abs(y - ty) <= h / 2
+  }
+  const lepasSeret = (el: HTMLElement) => {
+    el.style.removeProperty('transform')
+    delete el.dataset.seret
+    setDiAtasTujuan(false)
+  }
   return (
-    <section
-      className={molekul ? 'pemutar-pilih-molekul' : 'pemutar-soal'}
-      aria-label={pilihan.judul}
-    >
-      {pilihan.seret && <SeretMolekul pilihan={pilihan} dijeda={dijeda} sorot={setSasaran} />}
-      {!molekul && <h2>{pilihan.judul}</h2>}
-      <div className={pilihan.konfirmasi ? 'pemutar-konfirmasi' : undefined}>
-        <div className="pemutar-opsi">
-          {pilihan.opsi.map(({ teks, gambar, posisi, ukuran, selesai }, i) =>
-            selesai ? null : (
-              <button
-                key={teks}
-                ref={i === pertamaTersisa ? pertama : undefined}
-                type="button"
-                className={posisi ? 'pemutar-sasaran' : 'pemutar-pilihan'}
-                style={
-                  posisi
-                    ? {
-                        left: `${posisi[0] / 16}%`,
-                        top: `${posisi[1] / 9}%`,
-                        ...(ukuran && { width: `${ukuran[0] / 16}%`, height: `${ukuran[1] / 9}%` }),
-                      }
-                    : undefined
-                }
-                data-seret-over={sasaran === i || undefined}
-                aria-label={teks}
-                aria-pressed={
-                  posisi ? undefined : terpilih?.opsi === pilihan.opsi && terpilih.indeks === i
-                }
-                disabled={dijeda || pilihan.memeriksa}
-                onClick={() => {
-                  if (!posisi) {
-                    setTerpilih({ opsi: pilihan.opsi, indeks: i })
-                    if (pilihan.konfirmasi) bunyi('ketuk')
+    <>
+      {tujuan && (
+        <div
+          className="pemutar-tujuan"
+          aria-hidden="true"
+          data-di-atas={diAtasTujuan || undefined}
+          style={{
+            left: `${(tujuan.posisi[0] - tujuan.ukuran[0] / 2) / 16}%`,
+            top: `${(tujuan.posisi[1] - tujuan.ukuran[1] / 2) / 9}%`,
+            width: `${tujuan.ukuran[0] / 16}%`,
+            height: `${tujuan.ukuran[1] / 9}%`,
+          }}
+        />
+      )}
+      <section
+        className={molekul ? 'pemutar-pilih-molekul' : 'pemutar-soal'}
+        aria-label={pilihan.judul}
+      >
+        {pilihan.seret && <SeretMolekul pilihan={pilihan} dijeda={dijeda} sorot={setSasaran} />}
+        {!molekul && <h2>{pilihan.judul}</h2>}
+        <div className={pilihan.konfirmasi ? 'pemutar-konfirmasi' : undefined}>
+          <div className="pemutar-opsi">
+            {pilihan.opsi.map(({ teks, gambar, posisi, ukuran, selesai }, i) =>
+              selesai ? null : (
+                <button
+                  key={teks}
+                  ref={i === pertamaTersisa ? pertama : undefined}
+                  type="button"
+                  className={posisi ? 'pemutar-sasaran' : 'pemutar-pilihan'}
+                  style={
+                    posisi
+                      ? {
+                          left: `${posisi[0] / 16}%`,
+                          top: `${posisi[1] / 9}%`,
+                          ...(ukuran && {
+                            width: `${ukuran[0] / 16}%`,
+                            height: `${ukuran[1] / 9}%`,
+                          }),
+                        }
+                      : tujuan
+                        ? { touchAction: 'none' }
+                        : undefined
                   }
-                  if (!pilihan.konfirmasi) void pilihan.pilih(i)
-                }}
-              >
-                {gambar && <img src={gambar} alt="" />}
-                {posisi ? <span className="sr-only">{teks}</span> : teks}
-              </button>
-            ),
+                  data-seret-over={sasaran === i || undefined}
+                  aria-label={teks}
+                  aria-pressed={
+                    posisi ? undefined : terpilih?.opsi === pilihan.opsi && terpilih.indeks === i
+                  }
+                  disabled={dijeda || pilihan.memeriksa}
+                  onPointerDown={
+                    tujuan
+                      ? (e) => {
+                          if (!e.isPrimary || e.button !== 0) return
+                          e.currentTarget.setPointerCapture(e.pointerId)
+                          seret.current = {
+                            id: e.pointerId,
+                            x: e.clientX,
+                            y: e.clientY,
+                            geser: false,
+                          }
+                        }
+                      : undefined
+                  }
+                  onPointerMove={
+                    tujuan
+                      ? (e) => {
+                          const s = seret.current
+                          if (s?.id !== e.pointerId) return
+                          if (!s.geser && Math.hypot(e.clientX - s.x, e.clientY - s.y) < 8) return
+                          s.geser = true
+                          // Pemutar bisa diperkecil (HP): geseran layar dibagi skalanya
+                          const el = e.currentTarget
+                          const k = el.offsetWidth / el.getBoundingClientRect().width || 1
+                          el.style.transform = `translate(${(e.clientX - s.x) * k}px, ${(e.clientY - s.y) * k}px)`
+                          el.dataset.seret = 'true'
+                          setDiAtasTujuan(dalamTujuan(el, e.clientX, e.clientY))
+                        }
+                      : undefined
+                  }
+                  onPointerUp={
+                    tujuan
+                      ? (e) => {
+                          const s = seret.current
+                          if (s?.id !== e.pointerId) return
+                          seret.current = s.geser ? { ...s, id: -1 } : null
+                          const el = e.currentTarget
+                          const kena = s.geser && dalamTujuan(el, e.clientX, e.clientY)
+                          lepasSeret(el)
+                          if (kena && !dijeda) void pilihan.pilih(i)
+                        }
+                      : undefined
+                  }
+                  onPointerCancel={(e) => {
+                    seret.current = null
+                    lepasSeret(e.currentTarget)
+                  }}
+                  onClick={() => {
+                    // Klik sesudah seret tidak dihitung sebagai ketukan
+                    if (seret.current?.geser) {
+                      seret.current = null
+                      return
+                    }
+                    if (!posisi) {
+                      setTerpilih({ opsi: pilihan.opsi, indeks: i })
+                      if (pilihan.konfirmasi) bunyi('ketuk')
+                    }
+                    if (!pilihan.konfirmasi) void pilihan.pilih(i)
+                  }}
+                >
+                  {gambar && <img src={gambar} alt="" />}
+                  {posisi ? <span className="sr-only">{teks}</span> : teks}
+                </button>
+              ),
+            )}
+          </div>
+          {pilihan.konfirmasi && (
+            <button
+              type="button"
+              className="pemutar-kirim tombol-utama"
+              disabled={dijeda || pilihan.memeriksa || dipilih === null}
+              onClick={() => {
+                if (dipilih !== null) void pilihan.pilih(dipilih)
+              }}
+            >
+              {pilihan.memeriksa ? 'Tunggu…' : 'Jawab'}
+            </button>
           )}
         </div>
         {pilihan.konfirmasi && (
-          <button
-            type="button"
-            className="pemutar-kirim tombol-utama"
-            disabled={dijeda || pilihan.memeriksa || dipilih === null}
-            onClick={() => {
-              if (dipilih !== null) void pilihan.pilih(dipilih)
-            }}
-          >
-            {pilihan.memeriksa ? 'Tunggu…' : 'Jawab'}
-          </button>
+          <p className="pemutar-status-pilihan" role="status">
+            {pilihan.memeriksa
+              ? 'Sedang menjelaskan jawabanmu…'
+              : pilihan.pesan ||
+                (dipilih === null
+                  ? 'Pilih satu jawaban, lalu tekan Jawab.'
+                  : `Pilihanmu: ${pilihan.opsi[dipilih].teks}. Tekan Jawab untuk mengisi kotak.`)}
+          </p>
         )}
-      </div>
-      {pilihan.konfirmasi && (
-        <p className="pemutar-status-pilihan" role="status">
-          {pilihan.memeriksa
-            ? 'Sedang menjelaskan jawabanmu…'
-            : pilihan.pesan ||
-              (dipilih === null
-                ? 'Pilih satu jawaban, lalu tekan Jawab.'
-                : `Pilihanmu: ${pilihan.opsi[dipilih].teks}. Tekan Jawab untuk mengisi kotak.`)}
-        </p>
-      )}
-    </section>
+      </section>
+    </>
   )
 }
 

@@ -150,9 +150,20 @@ test('E4 lengkap: jalur, pompa, komik, dua POE, tabel, hasil/cetak, reload dan r
   )
   expect(await page.locator('[data-tabel] image').count()).toBe(4)
   await page.screenshot({ path: info.outputPath('tabel-pengantar.png') })
-  for (const row of TABEL) {
-    for (const benar of row.sel)
-      await page.getByRole('button', { name: benar, exact: true }).click()
+  await expect(page.locator('[data-petunjuk]')).toContainText('Seret jawaban')
+  // Sel pertama diisi dengan menyeret kartu jawaban ke kotak tujuan
+  const kartu = (await page
+    .getByRole('button', { name: TABEL[0].sel[0], exact: true })
+    .boundingBox())!
+  const kotak = (await page.locator('.pemutar-tujuan').boundingBox())!
+  await page.mouse.move(kartu.x + kartu.width / 2, kartu.y + kartu.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(kotak.x + kotak.width / 2, kotak.y + kotak.height / 2, { steps: 8 })
+  await page.mouse.up()
+  await expect(page.locator('[data-tabel] text').first()).toBeAttached()
+  for (const [r, row] of TABEL.entries()) {
+    for (const [c, benar] of row.sel.entries())
+      if (r || c) await page.getByRole('button', { name: benar, exact: true }).click()
   }
   await expect(page.locator('[data-ringkasan-atp]')).toHaveCount(4)
   expect(
