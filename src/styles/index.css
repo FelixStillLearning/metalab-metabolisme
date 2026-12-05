@@ -28,4 +28,48 @@
     border-image: url('../assets/images/tombol-utama.webp') 0 66 0 60 fill / 0 1.2em 0 1.1em stretch;
     color: var(--color-paper);
   }
+
+  /* border-image menggambar tiap potongan terpisah; pada ukuran pecahan piksel tersisa celah
+     setipis rambut. Salinan bingkai 1px lebih kecil di belakangnya menutup celah itu. */
+  :is(
+    .tombol-utama,
+    .pemutar-soal,
+    .pemutar-gelembung,
+    .pemutar-panduan-kartu,
+    .gtag,
+    .card,
+    .e0-sel,
+    .e0-kartu-ciri,
+    .e0-umpan-balik,
+    .e0-pilah-kepala,
+    .e0-riwayat li,
+    .hasil,
+    .hasil-tombol
+  ) {
+    position: relative;
+    isolation: isolate;
+  }
+
+  :is(
+    .tombol-utama,
+    .pemutar-soal,
+    .pemutar-gelembung,
+    .pemutar-panduan-kartu,
+    .gtag,
+    .card,
+    .e0-sel,
+    .e0-kartu-ciri,
+    .e0-umpan-balik,
+    .e0-pilah-kepala,
+    .e0-riwayat li,
+    .hasil,
+    .hasil-tombol
+  )::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-image: inherit;
+    pointer-events: none;
+  }
 }
