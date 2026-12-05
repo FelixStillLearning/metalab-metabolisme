@@ -28,6 +28,7 @@ import {
   wait,
   type Objek,
   type Panggung,
+  skalaPanelZoom,
 } from '../../features/pemutar-episode/mesin'
 import { mintaKetukSemua, mintaPilihan } from '../../features/pemutar-episode/pilihan'
 import {
@@ -110,7 +111,7 @@ async function pembuka(p: Panggung) {
   bunyi('geser')
   // Jangkar pada daerah matriks krem, sumber 1400 × 700.
   await Promise.all([
-    to(panel, { x: 800, y: 450, s: 4.9 }, 3400, 'kamera'),
+    to(panel, { x: 800, y: 450, s: skalaPanelZoom(p) }, 3400, 'kamera'),
     camTo(p, matriksX, matriksY, 4.2, 3400),
     (async () => {
       await wait(p, 1200)

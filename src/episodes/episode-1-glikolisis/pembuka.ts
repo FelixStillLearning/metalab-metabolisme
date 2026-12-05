@@ -15,6 +15,7 @@ import {
   to,
   wait,
   type Panggung,
+  skalaPanelZoom,
 } from '../../features/pemutar-episode/mesin'
 import { bunyi } from '../../lib/suara'
 import { glukosa } from './molekul'
@@ -69,7 +70,7 @@ export async function pembuka(p: Panggung) {
   bunyi('geser')
   // Kurva dan durasi sama dengan kamera, jadi titik sitoplasma tetap di tengah panel
   await Promise.all([
-    to(panel, { x: 800, y: 450, s: 4.9 }, 1800, 'kamera'),
+    to(panel, { x: 800, y: 450, s: skalaPanelZoom(p) }, 1800, 'kamera'),
     camTo(p, ...SITOPLASMA, 3.2, 1800),
     to(sel, { o: 0.25 }, 1800),
   ])

@@ -26,6 +26,7 @@ import {
   wait,
   type Panggung,
   type Objek,
+  skalaPanelZoom,
 } from '../../features/pemutar-episode/mesin'
 import { mintaPilihan, mintaKetukSemua } from '../../features/pemutar-episode/pilihan'
 import {
@@ -70,7 +71,7 @@ async function pembuka(p: Panggung) {
   await to(panel, { o: 1 }, 300)
   bunyi('geser')
   await Promise.all([
-    to(panel, { x: 800, y: 450, s: 4.9 }, 3000, 'kamera'),
+    to(panel, { x: 800, y: 450, s: skalaPanelZoom(p) }, 3000, 'kamera'),
     camTo(p, x, y, 4.2, 3000),
     (async () => {
       await wait(p, 1000)

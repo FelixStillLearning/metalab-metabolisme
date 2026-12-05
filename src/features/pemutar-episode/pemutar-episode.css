@@ -63,7 +63,6 @@
   width: var(--panggung);
   aspect-ratio: 16 / 9;
   container-type: size;
-  overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -92,12 +91,15 @@
   transform: rotate(-3deg);
 }
 
+/* Adegan tidak dipotong di tepi 16:9: saat kamera zoom, gambar ikut mengisi bilah samping layar
+   yang lebih lebar (yang memotong hanya tepi layar, .pemutar). */
 .pemutar-panggung > svg {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 
 .pemutar-panggung svg text {

@@ -309,6 +309,16 @@ export function kinetik(p: Panggung, x: number, y: number, t: string, size: numb
   return Object.assign(g, { teks: e })
 }
 
+// Skala akhir panel kaca pembesar (organel-panel-zoom 800 px digambar 440): bagian dalam bingkainya
+// selebar ~150 unit dari tengah, jadi panel diperbesar sampai bingkai keluar dari seluruh layar,
+// termasuk bilah di luar 16:9 pada layar yang lebih lebar atau lebih tinggi.
+export function skalaPanelZoom(p: Panggung) {
+  const layar = p.svg.closest<HTMLElement>('.pemutar') ?? p.svg
+  const rasio = layar.clientWidth / layar.clientHeight / (16 / 9)
+  const setengah = Math.max(800 * Math.max(1, rasio), 450 * Math.max(1, 1 / rasio))
+  return Math.max(4.9, setengah / 150)
+}
+
 export const camTo = (p: Panggung, x: number, y: number, s: number, ms = 1400) =>
   to(p.cam, { x: 800 - x * s, y: 450 - y * s, s }, ms, 'kamera')
 
