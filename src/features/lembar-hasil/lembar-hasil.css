@@ -4,6 +4,7 @@
   min-height: 100dvh;
   display: grid;
   place-items: center;
+  overflow: clip;
   background: var(--color-screen);
   color: var(--color-ink);
   font-family: var(--font-body);
@@ -18,7 +19,25 @@
   grid-template-rows: auto minmax(0, 1fr);
   gap: 1.3cqw 2cqw;
   padding: 4.2cqw 5.5cqw 4.2cqw 4cqw;
-  background: url('../../assets/images/latar-hasil.webp') center / 100% 100% no-repeat;
+}
+
+/* Kertas beserta latar lebar (2400x1350, kertas 1600x900 di tengah) yang meluas 25cqw ke samping
+   dan 14cqw ke atas-bawah, jadi layar yang lebih lebar dari 16:9 tidak menyisakan sisi polos.
+   Sudut dipotong utuh dan bagian tengah memanjang, sehingga lembar yang lebih tinggi (E0) tidak peyang. */
+.hasil::after,
+.hasil::before {
+  content: '';
+  position: absolute;
+  inset: -14.0625cqw -25cqw;
+  z-index: -1;
+  border-image: url('../../assets/images/latar-hasil-lebar.webp') 475 800 fill / 29.6875cqw 50cqw
+    stretch;
+  pointer-events: none;
+}
+/* Salinan 1px lebih kecil di belakang menutup celah tipis antarpotongan */
+.hasil::before {
+  inset: calc(1px - 14.0625cqw) calc(1px - 25cqw);
+  z-index: -2;
 }
 
 /* HP miring: lembar disusun setinggi 720px seperti laptop lalu diperkecil pas ke layar.
@@ -26,9 +45,12 @@
 .hasil-halaman[data-skala] {
   position: fixed;
   inset: 0;
-  overflow: hidden auto;
+  overflow: hidden;
 }
 /* Lembar yang lebih tinggi dari layar (E0) tetap bisa digulir */
+.episode-0-hasil .hasil-halaman[data-skala] {
+  overflow-y: auto;
+}
 .hasil-halaman[data-skala] .hasil {
   position: absolute;
   top: 0;
@@ -298,7 +320,7 @@
   animation: none;
 }
 
-/* HP (tegak, juga miring): satu kolom yang digulir, latar kertas krem versi tegak */
+/* HP tegak: satu kolom yang digulir, latar kertas krem versi tegak */
 @media (max-width: 760px) {
   .hasil {
     width: 100%;
@@ -307,8 +329,15 @@
     flex-direction: column;
     gap: 20px;
     padding: 48px 30px 52px;
-    background: none;
     border-image: url('../../assets/images/latar-hasil-hp.webp') 110 fill / 44px stretch;
+  }
+  .hasil::after {
+    display: none;
+  }
+  .hasil::before {
+    inset: 1px;
+    z-index: -1;
+    border-image: inherit;
   }
 
   .hasil-bagan > svg {
