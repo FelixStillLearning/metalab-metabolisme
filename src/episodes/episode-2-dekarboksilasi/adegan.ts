@@ -478,7 +478,8 @@ async function ikat(p: Panggung, molekul: Piruvat[]) {
     comic(p, 'WUSH!', 800, 220, 'var(--color-paper)', p.fx),
     ...koas.map((k, i) => arc(k, 850, molekul[i].asetil._y, 80, 900)),
   ])
-  label(p.fx, 800, 220, '3 · Ikat koenzim A', 26).dataset.objek = 'judul-tahap'
+  // Di atas judul kolom agar tidak menumpuk dengan "Koenzim A datang"
+  label(p.fx, 800, 158, '3 · Ikat koenzim A', 26).dataset.objek = 'judul-tahap'
   await say(p, 'koa', '08-menunjuk')
   await mintaKetukSemua(
     p.signal,
@@ -487,7 +488,9 @@ async function ikat(p: Panggung, molekul: Piruvat[]) {
     async (i) => {
       const m = molekul[i]
       const k = koas[i]
-      await arc(k, m.asetil._x + 110, m.asetil._y, 110, 850)
+      // Gugus asetil pindah ke kotak kanan dan bergabung dengan KoA di tengah kotak itu,
+      // agar pasangan asetil-KoA tidak menyeberangi garis dua kotak
+      await Promise.all([to(m.asetil, { x: 790 }, 850), arc(k, 900, m.asetil._y, 60, 850)])
       strip(m.asetil, 0, -12, 55, 0, 8, 'var(--color-paper)')
       bunyi('kertas-kait')
       await Promise.all([
@@ -577,15 +580,18 @@ async function hasil(p: Panggung, molekul: Piruvat[], koas: Objek[], nadh: Objek
     },
   )
   p.fx.replaceChildren()
+  // Molekul diperbesar agar mudah dihitung dan diketuk
+  const BESAR = 1.2
   p.world.append(...molekul.flatMap((m) => [m.asetil, m.karboksil]), ...koas)
   await Promise.all(
     molekul.flatMap((m, i) => [
-      to(m.asetil, { x: 500, y: 340 + i * 200, o: 1 }, 600),
-      to(koas[i], { x: 610, y: 340 + i * 200, o: 1 }, 600),
-      to(m.karboksil, { x: 1000, y: 340 + i * 200, o: 1 }, 600),
+      to(m.asetil, { x: 480, y: 290 + i * 210, s: BESAR, o: 1 }, 600),
+      to(koas[i], { x: 480 + 110 * BESAR, y: 290 + i * 210, s: BESAR, o: 1 }, 600),
+      to(m.karboksil, { x: 1040, y: 290 + i * 210, s: BESAR, o: 1 }, 600),
     ]),
   )
-  const counter = label(p.fx, 800, 720, 'Karbon terhitung: 0 dari 6', 28)
+  // Di atas gelembung narasi
+  const counter = label(p.fx, 800, 680, 'Karbon terhitung: 0 dari 6', 28)
   counter.dataset.objek = 'hitung-karbon'
   const count = counter.querySelector('text')!
   await say(p, 'karbon', '08-menunjuk')
@@ -596,14 +602,14 @@ async function hasil(p: Panggung, molekul: Piruvat[], koas: Objek[], nadh: Objek
     'Ketuk tiap molekul untuk menghitung karbon asal piruvat.',
     groups.map((g, i) => ({
       teks: i < 2 ? `Asetil KoA ${i + 1}, 2 karbon` : `CO₂ ${i - 1}, 1 karbon`,
-      posisi: [g._x, g._y + 35],
-      ukuran: [300, 170],
+      posisi: [g._x, g._y + 35 * BESAR],
+      ukuran: [300 * BESAR, 170 * BESAR],
     })),
     async (i) => {
       karbon += i < 2 ? 2 : 1
       count.textContent = `Karbon terhitung: ${karbon} dari 6`
-      await to(groups[i], { s: 1.12 }, 200)
-      await to(groups[i], { s: 1 }, 200)
+      await to(groups[i], { s: BESAR * 1.12 }, 200)
+      await to(groups[i], { s: BESAR }, 200)
     },
   )
   count.textContent = 'Karbon: 6 = 4 + 2'
