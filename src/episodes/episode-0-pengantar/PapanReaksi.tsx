@@ -121,6 +121,8 @@ export default function PapanReaksi() {
               {m.jumlah === 1 ? '' : `${m.jumlah} `}
               {m.rumus}
             </b>
+            {/* Gambar glukosa hanya rangka karbon; H dan O tidak digambar sebagai atom */}
+            {m.rumus === 'C₆H₁₂O₆' && <small className="e0-rangka">rangka 6 C</small>}
           </div>
         )
       })}
