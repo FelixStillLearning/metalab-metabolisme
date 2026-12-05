@@ -86,8 +86,6 @@ export default function PapanReaksi() {
   const energi = soal > awal + 1 || (soal === awal + 1 && terjawab)
   const perubahan = soal === awal + 2 && terjawab
   const aktif = (indeks: number) => soal === awal + indeks && !terjawab
-  const rumus = (sisi: typeof r.bahan) =>
-    sisi.map((m) => `${m.jumlah === 1 ? '' : `${m.jumlah} `}${m.rumus}`).join(' + ')
   const kelompok = (sisi: typeof r.bahan, offset: number) => (
     <div className="e0-kelompok-zat">
       {sisi.map((m, i) => {
