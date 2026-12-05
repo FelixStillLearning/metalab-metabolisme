@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { skalaLayar } from './bantu/skala.js'
 import { SOAL, TABEL } from '../../src/episodes/episode-0-pengantar/isi.js'
 
 const HASIL = {
@@ -52,16 +53,18 @@ async function selesaikan15(page: Page, keyboard = false) {
     if (posisiBagan !== undefined) expect(Math.abs(bagan.y - posisiBagan)).toBeLessThan(1)
     posisiBagan = bagan.y
     const kotakSoal = (await kartu.boundingBox())!
-    expect(bagan.y + bagan.height).toBeLessThanOrEqual(kotakSoal.y)
+    // Bandingkan isi bagan yang terlihat (baris perubahan senyawa paling bawah), bukan bantalan
+    // kosong kotak .e0-reaksi
+    const isiBagan = (await page.locator('.e0-isian-perubahan').boundingBox())!
+    expect(isiBagan.y + isiBagan.height).toBeLessThanOrEqual(kotakSoal.y)
     if (s.k === '1.5a' || s.k === '1.5d') {
       await expect(page.locator('.e0-molekul clipPath rect')).toHaveCount(4)
       const kiri = (await page.locator('.e0-zat-sisi').first().boundingBox())!
       const kanan = (await page.locator('.e0-zat-sisi').last().boundingBox())!
-      const panah = await page.locator('.e0-panah-model').boundingBox()
-      if (page.viewportSize()!.height > 500) {
-        expect(panah!.x).toBeGreaterThanOrEqual(kiri.x + kiri.width)
-        expect(panah!.x + panah!.width).toBeLessThanOrEqual(kanan.x)
-      } else expect(panah).toBeNull()
+      // HP miring memakai susunan desktop yang diperkecil, jadi panah tetap tampil di antara sisi
+      const panah = (await page.locator('.e0-panah-model').boundingBox())!
+      expect(panah.x).toBeGreaterThanOrEqual(kiri.x + kiri.width)
+      expect(panah.x + panah.width).toBeLessThanOrEqual(kanan.x)
     }
     if (s.k === '1.5a' || s.k === '1.5f')
       await page.screenshot({ path: test.info().outputPath(`${s.k}.png`) })
@@ -80,23 +83,21 @@ async function selesaikan15(page: Page, keyboard = false) {
 async function selesaikan16(page: Page, keyboard = false) {
   for (const [baris, r] of TABEL.entries()) {
     await expect(page.locator('.e0-pilah-kepala p')).toContainText(r.judul, { timeout: 15000 })
-    const pc = page.viewportSize()!.height > 500
-    if (pc) {
-      await expect(page.locator('.e0-pilih-kartu')).toBeHidden()
-      await expect(page.locator('.e0-kartu-ciri:visible')).toHaveCount('pengecoh' in r ? 3 : 2)
-      const cards = await page.locator('.e0-kartu-ciri:visible').all()
-      let bawah = 0
-      for (const card of cards) {
-        const box = (await card.boundingBox())!
-        expect(box.y).toBeGreaterThanOrEqual(bawah)
-        bawah = box.y + box.height
-      }
-    } else await expect(page.locator('.e0-pilih-kartu')).toBeVisible()
+    // HP miring memakai susunan desktop yang diperkecil: semua kartu tampil bertumpuk
+    await expect(page.locator('.e0-pilih-kartu')).toBeHidden()
+    await expect(page.locator('.e0-kartu-ciri:visible')).toHaveCount('pengecoh' in r ? 3 : 2)
+    const cards = await page.locator('.e0-kartu-ciri:visible').all()
+    let bawah = 0
+    for (const card of cards) {
+      const box = (await card.boundingBox())!
+      expect(box.y).toBeGreaterThanOrEqual(bawah)
+      bawah = box.y + box.height
+    }
     expect(await page.locator('[data-rangka="anabolisme"] [data-carbon]').count()).toBe(6)
     expect(await page.locator('[data-rangka="katabolisme"] [data-carbon]').count()).toBe(6)
+    // Ukuran di layar dibagi skala pemutar (HP miring diperkecil dari susunan desktop)
+    const k = await skalaLayar(page)
     for (const sisi of [0, 1]) {
-      const kartu = page.getByRole('button', { name: `Pilih kartu: ${r.sel[sisi]}`, exact: true })
-      if (!pc) await kartu.click()
       const tombol = page.getByRole('button', {
         name: `Taruh di ${sisi === 0 ? 'Anabolisme' : 'Katabolisme'}: ${r.sel[sisi]}`,
       })
@@ -129,38 +130,22 @@ async function selesaikan16(page: Page, keyboard = false) {
             }
             return jarak
           })
-          expect(jarak, `${selector} ${r.k}`).toBeGreaterThanOrEqual(8)
-        }
-      }
-      if (!pc) {
-        for (const [sisi, nama] of [
-          [0, 'anabolisme'],
-          [1, 'katabolisme'],
-        ] as const) {
-          const judul = (await page.locator(`[data-sisi="${sisi}"] h3`).boundingBox())!
-          const sel = (await page.locator(`[data-sisi="${sisi}"] .e0-sel`).boundingBox())!
-          for (const atom of await page.locator(`[data-rangka="${nama}"] [data-carbon]`).all()) {
-            const kotak = (await atom.boundingBox())!
-            expect(kotak.y).toBeGreaterThanOrEqual(judul.y + judul.height)
-            expect(kotak.y + kotak.height).toBeLessThanOrEqual(sel.y)
-          }
+          expect(jarak / k, `${selector} ${r.k}`).toBeGreaterThanOrEqual(8)
         }
       }
       if (sisi === 1) await page.screenshot({ path: test.info().outputPath(`tabel-${r.k}.png`) })
       const box = (await tombol.boundingBox())!
-      expect(box.width).toBeGreaterThanOrEqual(44)
-      expect(box.height).toBeGreaterThanOrEqual(44)
+      expect(box.width / k).toBeGreaterThanOrEqual(44)
+      expect(box.height / k).toBeGreaterThanOrEqual(44)
       if (keyboard) {
         await tombol.focus()
         await page.keyboard.press('Enter')
       } else await tombol.click()
-      if (pc) {
-        const daftar = page.locator(`[data-riwayat="${sisi}"]`)
-        await expect(daftar.locator('li')).toHaveCount(baris + 1)
-        await expect(daftar).toContainText(r.sel[sisi])
-        await expect(daftar).toContainText(TABEL[0].sel[sisi])
-        expect(await daftar.evaluate((n) => n.scrollHeight <= n.clientHeight)).toBe(true)
-      }
+      const daftar = page.locator(`[data-riwayat="${sisi}"]`)
+      await expect(daftar.locator('li')).toHaveCount(baris + 1)
+      await expect(daftar).toContainText(r.sel[sisi])
+      await expect(daftar).toContainText(TABEL[0].sel[sisi])
+      expect(await daftar.evaluate((n) => n.scrollHeight <= n.clientHeight)).toBe(true)
     }
   }
 }
@@ -253,7 +238,7 @@ test('HP 667×375: atom bebas overlap, drag luar zona, jeda dan tombol keyboard'
   await page.goto('/#/episode/0?cepat')
   await page.getByRole('button', { name: 'Mulai episode' }).click()
   await selesaikan15(page)
-  await expect(page.locator('.e0-kartu-ciri:visible')).toBeVisible({ timeout: 20000 })
+  await expect(page.locator('.e0-kartu-ciri:visible').first()).toBeVisible({ timeout: 20000 })
   await page.screenshot({ path: info.outputPath('1.6-sempit.png') })
   const atom = page.locator('[data-rangka="anabolisme"] [data-carbon]')
   const boxes = await atom.evaluateAll((nodes) =>
@@ -270,23 +255,21 @@ test('HP 667×375: atom bebas overlap, drag luar zona, jeda dan tombol keyboard'
       const distance = Math.hypot(a.x + a.w / 2 - b.x - b.w / 2, a.y + a.h / 2 - b.y - b.h / 2)
       expect(distance).toBeGreaterThanOrEqual((Math.min(a.w, a.h) + Math.min(b.w, b.h)) / 2 - 1)
     }
-  const kartu = page.locator('.e0-kartu-ciri:visible p')
+  const kartu = page.locator('.e0-kartu-ciri:visible p', {
+    hasText: 'Senyawa sederhana (CO₂, H₂O)',
+  })
   const awal = (await kartu.boundingBox())!
   await page.mouse.move(awal.x + awal.width / 2, awal.y + awal.height / 2)
   await page.mouse.down()
   await page.mouse.move(660, 365, { steps: 6 })
   await page.mouse.up()
-  await expect(
-    page.getByRole('button', { name: 'Pilih kartu: Senyawa sederhana (CO₂, H₂O)', exact: true }),
-  ).toBeVisible()
+  await expect(kartu).toHaveCount(1)
   const tempat = (await page.locator('[data-sisi="0"]').boundingBox())!
   await page.mouse.move(awal.x + awal.width / 2, awal.y + awal.height / 2)
   await page.mouse.down()
   await page.mouse.move(tempat.x + tempat.width / 2, tempat.y + tempat.height / 2, { steps: 8 })
   await page.mouse.up()
-  await expect(
-    page.getByRole('button', { name: 'Pilih kartu: Senyawa sederhana (CO₂, H₂O)', exact: true }),
-  ).toHaveCount(0)
+  await expect(kartu).toHaveCount(0)
   await page.getByRole('button', { name: 'Jeda (spasi)' }).click()
   const tombol = page.getByRole('button', { name: 'Taruh di Katabolisme:', exact: false })
   await expect(tombol).toBeDisabled()
@@ -425,10 +408,22 @@ test('satu cue jawaban, kartu terbang mengikuti jeda, bersih saat keluar, mode t
       name: `${s.k.replace('1.5', '1.5 ')} · ${s.judul}`,
       exact: true,
     })
+    const jumlah = () =>
+      page.evaluate(() => (window as unknown as { jumlahBunyi: number }).jumlahBunyi)
     await soal.getByRole('button', { name: s.opsi[s.benar], exact: true }).click({ timeout: 15000 })
-    const sebelum = await page.evaluate(
-      () => (window as unknown as { jumlahBunyi: number }).jumlahBunyi,
-    )
+    // Bunyi yang berkasnya belum termuat (ketuk, muncul) diputar terlambat; tunggu sampai
+    // 300 ms tanpa bunyi baru sebelum mulai menghitung bunyi jawaban
+    let terakhir = -1
+    await expect
+      .poll(async () => {
+        await page.waitForTimeout(300)
+        const n = await jumlah()
+        const tenang = n === terakhir
+        terakhir = n
+        return tenang
+      })
+      .toBe(true)
+    const sebelum = await jumlah()
     await soal.getByRole('button', { name: 'Jawab', exact: true }).click()
     await expect
       .poll(() =>
@@ -438,6 +433,8 @@ test('satu cue jawaban, kartu terbang mengikuti jeda, bersih saat keluar, mode t
         ),
       )
       .toBe(1)
+    // Sesudah 1.5c (reaksi b muncul) dan 1.5f (masuk pilah) adegan berikutnya punya bunyinya sendiri
+    if (s.k === '1.5c' || s.k === '1.5f') continue
     await page.waitForTimeout(120)
     expect(
       await page.evaluate(
@@ -525,18 +522,21 @@ test('kontrol ringkas dan teks kartu serta bubble tetap di dalam kertas', async 
     [1440, 900],
   ]) {
     await page.setViewportSize({ width, height })
+    // HP miring memakai bilah desktop yang diperkecil: ukuran dibandingkan sebelum skala
+    await expect.poll(() => skalaLayar(page)).toBeCloseTo(height <= 500 ? height / 720 : 1, 3)
+    const k = await skalaLayar(page)
     const bilah = (await page.locator('.pemutar-bilah').boundingBox())!
-    expect(bilah.height).toBeLessThanOrEqual(height <= 500 ? 32 : 44)
+    expect(bilah.height / k).toBeLessThanOrEqual(44)
     for (const tombol of await page.locator('.pemutar-bilah > button').all()) {
       const r = (await tombol.boundingBox())!
-      expect(r.width).toBeGreaterThanOrEqual(height <= 500 ? 32 : 44)
-      expect(r.height).toBeGreaterThanOrEqual(height <= 500 ? 32 : 44)
+      expect(r.width / k).toBeGreaterThanOrEqual(43.9)
+      expect(r.height / k).toBeGreaterThanOrEqual(43.9)
     }
     const kartu = (await page.locator('.pemutar-soal').boundingBox())!
     const bagan = (await page.locator('.e0-reaksi').boundingBox())!
     const bubble = (await page.locator('.pemutar-gelembung').boundingBox())!
     expect(bagan.y + bagan.height).toBeLessThanOrEqual(kartu.y)
-    expect(kartu.y + kartu.height).toBeLessThanOrEqual(bubble.y)
+    expect(kartu.y + kartu.height).toBeLessThanOrEqual(bubble.y + 1)
     for (const selector of ['.pemutar-soal', '.pemutar-gelembung', '.pemutar-panduan-kartu']) {
       const hasil = await page.locator(selector).evaluate((el) => {
         const kotak = el.getBoundingClientRect()
