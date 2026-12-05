@@ -64,15 +64,10 @@ async function bersihAnim(p: Panggung, g: number) {
 
   // Kartu Jelaskan tetap di tengah; persamaan di atasnya, dua ATP bersih di bawah kartu.
   for (const o of [...used, lu, lm, ...made.slice(0, 2)]) o.remove()
-  const hp = matchMedia(HP_MIRING).matches
-  const skala = p.svg.getBoundingClientRect().width / 1600
-  // Di HP, persamaan tetap 18 px pada baris 108 px, antara popup dan kartu Jelaskan.
   bunyi('geser')
   await Promise.all([
-    to(net, { x: 800, y: hp ? 108 / skala : 210, s: hp ? 0.4 / skala : 1 }, 600),
-    ...made
-      .slice(2)
-      .map((m, i) => to(m, { x: hp ? 1490 : 680 + i * 240, y: hp ? 420 + i * 140 : 700 }, 600)),
+    to(net, { x: 800, y: 210, s: 1 }, 600),
+    ...made.slice(2).map((m, i) => to(m, { x: 680 + i * 240, y: 700 }, 600)),
   ])
 }
 
@@ -83,46 +78,25 @@ export const ALASAN_E = [
   'ATP yang dipakai di awal ikut dihitung, jadi 4 + 2 = 6.',
 ]
 
-// Sama dengan media query HP miring di pemutar-episode.css (kartu tebakan di kanan)
-const HP_MIRING = '(max-height: 500px) and (orientation: landscape)'
-
-// Di HP miring kartu tebakan menutupi hasil soal d di tengah-kanan. Hasilnya disusun ulang
-// tiga baris di ruang kosong kiri atas (di bawah petunjuk, di atas nampan, di kiri token ATP):
-// H₂O dan NADH, kedua piruvat, lalu 4 ATP.
-function rapatkanHasilHp(p: Panggung, piruvat: Objek[]) {
-  if (!matchMedia(HP_MIRING).matches) return
-  const k = 0.75
-  const ambil = (pemilih: string) => [...p.world.querySelectorAll<Objek>(`:scope > ${pemilih}`)]
-  const pindah = (o: Objek, x: number, y: number) => to(o, { x, y, s: o._s * k }, 700)
-  bunyi('geser')
-  return Promise.all([
-    ...ambil('[data-molecule="h2o"]').map((o, i) => pindah(o, 100 + i * 95, 280)),
-    ...ambil('[data-carrier="NADH"]').map((o, i) => pindah(o, 340 + i * 135, 290)),
-    ...piruvat.map((o, i) => pindah(o, 160 + i * 200, 395)),
-    ...ambil('[data-carrier="ATP"]').map((o, i) => pindah(o, 120 + i * 110, 490)),
-  ])
-}
-
 export async function soalE(p: Panggung, piruvat: Objek[]) {
   usePemutar.setState({ bab: 4 })
   p.fx.replaceChildren()
-  await Promise.all([say(p, 'e1-e-01'), rapatkanHasilHp(p, piruvat)])
+  await say(p, 'e1-e-01')
 
   const reasons = ALASAN_E
-  const hp = matchMedia(HP_MIRING).matches
-  const nampanX = hp ? 580 : 800
-  const nampanY = hp ? 600 : 770
+  const nampanX = 800
+  const nampanY = 770
   const P = await mintaTebak(p.signal, {
     judul: 'Berapa ATP bersih yang dihasilkan glikolisis?',
     reasons,
     right: 2,
-    // Nampan di bawah kartu pada desktop; di kiri kartu pada HP miring.
+    // Nampan di bawah kartu
     kartu: [3, 7],
     zone: {
       x: nampanX,
       y: nampanY,
       w: 680,
-      h: hp ? 170 : 130,
+      h: 130,
       name: 'nampan ATP bersih',
       cap: 'ATP bersih untuk sel',
       nampan: true,

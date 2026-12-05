@@ -25,14 +25,13 @@ const katakan = (p: Panggung, id: string, teks: string) =>
   ucapKalimat(p, id, { teks, pose: '05-menjelaskan' })
 
 function rangka(p: Panggung, x: number, urai: boolean) {
-  const hp = matchMedia('(max-height: 500px) and (orientation: landscape)').matches
-  const g = obj(x, hp ? 350 : 315, p.world)
+  const g = obj(x, 315, p.world)
   g.dataset.rangka = urai ? 'katabolisme' : 'anabolisme'
   const hex: Titik[] = Array.from({ length: 6 }, (_, i) => [
-    Math.cos((i * Math.PI) / 3) * (hp ? 65 : 55),
-    Math.sin((i * Math.PI) / 3) * (hp ? 40 : 55),
+    Math.cos((i * Math.PI) / 3) * 55,
+    Math.sin((i * Math.PI) / 3) * 55,
   ])
-  const lepas: Titik[] = hex.map(([x, y]) => [x * (hp ? 1.15 : 1.3), y * (hp ? 1.15 : 1.3)])
+  const lepas: Titik[] = hex.map(([x, y]) => [x * 1.3, y * 1.3])
   const ikatan = el('g', {}, g)
   const atom = hex.map((_, i) => {
     const c = obj(0, 0, g)

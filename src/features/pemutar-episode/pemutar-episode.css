@@ -8,8 +8,8 @@
   --aman-atas: env(safe-area-inset-top, 0px);
   --aman-bawah: env(safe-area-inset-bottom, 0px);
   --panggung: min(
-    calc(100vw - var(--aman-kiri) - var(--aman-kanan)),
-    calc((100dvh - var(--aman-atas) - var(--aman-bawah)) * 16 / 9)
+    calc(var(--layar-l, 100vw) - var(--aman-kiri) - var(--aman-kanan)),
+    calc((var(--layar-t, 100dvh) - var(--aman-atas) - var(--aman-bawah)) * 16 / 9)
   );
   position: fixed;
   inset: 0;
@@ -18,6 +18,22 @@
   padding: var(--aman-atas) var(--aman-kanan) var(--aman-bawah) var(--aman-kiri);
   overflow: hidden;
   background: var(--color-screen);
+}
+
+/* HP miring: pemutar disusun setinggi 720px seperti laptop lalu diperkecil pas ke layar, sehingga
+   susunannya sama dengan versi web, juga saat layar penuh. --skala diisi PemutarEpisode. */
+.pemutar[data-skala] {
+  --layar-l: calc(100vw / var(--skala));
+  --layar-t: calc(100dvh / var(--skala));
+  --aman-kiri: calc(env(safe-area-inset-left, 0px) / var(--skala));
+  --aman-kanan: calc(env(safe-area-inset-right, 0px) / var(--skala));
+  --aman-atas: calc(env(safe-area-inset-top, 0px) / var(--skala));
+  --aman-bawah: calc(env(safe-area-inset-bottom, 0px) / var(--skala));
+  inset: 0 auto auto 0;
+  width: var(--layar-l);
+  height: var(--layar-t);
+  transform: scale(var(--skala));
+  transform-origin: 0 0;
 }
 
 /* Latar lebar (sumber 1672x941 + 293 px tiap sisi) di belakang panggung. Ukuran dan letaknya sama
@@ -411,12 +427,15 @@
 .pemutar-bilah {
   position: absolute;
   top: max(12px, var(--aman-atas));
-  left: max(12px, 1.2vw, var(--aman-kiri));
+  left: max(12px, calc(var(--layar-l, 100vw) * 0.012), var(--aman-kiri));
   z-index: 3;
   display: flex;
   align-items: center;
   gap: 0;
-  max-width: calc(100vw - max(12px, 1.2vw, var(--aman-kiri)) - max(12px, var(--aman-kanan)));
+  max-width: calc(
+    var(--layar-l, 100vw) - max(12px, calc(var(--layar-l, 100vw) * 0.012), var(--aman-kiri)) -
+      max(12px, var(--aman-kanan))
+  );
   padding: 0;
   border-radius: 10px;
   background: #0d2526e8;
@@ -519,13 +538,31 @@
   right: 0;
   bottom: 0;
   z-index: 4;
-  width: min(360px, 100vw);
+  width: min(360px, var(--layar-l, 100vw));
   overflow: auto;
   padding: 16px 18px 24px;
   border-left: 3px solid var(--color-ink);
   background: var(--color-paper);
   box-shadow: -6px 0 0 #0d252654;
   color: var(--color-ink);
+}
+/* HP miring: panel dua kolom (pengaturan | daftar soal) agar muat setinggi layar tanpa digulir */
+.pemutar[data-skala] .pemutar-panel {
+  width: calc(var(--layar-l) / 2);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  column-gap: 28px;
+}
+.pemutar[data-skala] .pemutar-panel:not([hidden]) {
+  display: grid;
+}
+.pemutar[data-skala] .pemutar-panel > div:first-child {
+  grid-column: 1 / -1;
+}
+.pemutar[data-skala] .pemutar-bab-panel {
+  grid-column: 2;
+  grid-row: 2 / 5;
 }
 
 .pemutar-panel .pemutar-ib {
@@ -826,8 +863,8 @@
 .gtag {
   position: absolute;
   top: 76px;
-  left: max(12px, 1.2vw);
-  width: clamp(200px, 18vw, 260px);
+  left: max(12px, calc(var(--layar-l, 100vw) * 0.012));
+  width: clamp(200px, calc(var(--layar-l, 100vw) * 0.18), 260px);
   padding: 12px 16px;
   border-image: url('../../assets/images/interaksi-kartu-soal.webp') 100 fill / 20px stretch;
   color: var(--color-ink);
@@ -843,7 +880,7 @@
   align-items: center;
   gap: 6px 10px;
   width: max-content;
-  max-width: min(360px, 45vw);
+  max-width: min(360px, calc(var(--layar-l, 100vw) * 0.45));
 }
 
 .gtag img {
@@ -1056,70 +1093,6 @@
   min-height: 44px;
   padding: 8px 20px;
 }
-
-@media (max-height: 500px) and (orientation: landscape) {
-  .pemutar-soal {
-    padding: 18px 22px;
-    border-image-width: 14px;
-  }
-
-  .card {
-    border-width: 12px;
-    border-style: solid;
-    border-color: transparent;
-    border-image-width: 14px;
-  }
-
-  .pemutar-soal h2 {
-    font-size: 14px;
-    margin-bottom: 6px;
-  }
-
-  .pemutar-lengkapi {
-    border-width: 10px;
-    border-style: solid;
-    border-color: transparent;
-    padding: 8px 12px;
-    top: 100px;
-    transform: translateX(-50%);
-    /* Kedua sisi untuk maskot, bagian bawah untuk subtitle. */
-    width: 62%;
-    max-height: calc(100% - 174px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-
-  .pemutar-panggung:has(.pemutar-lengkapi) .pemutar-narator {
-    --pendamping: 104px;
-  }
-
-  .pemutar-lengkapi h2 {
-    font-size: 13px;
-    margin-bottom: 4px;
-  }
-
-  .pemutar-kalimat {
-    margin-bottom: 8px;
-    font-size: 11px;
-    line-height: 1.35;
-  }
-
-  .pemutar-lengkapi .pemutar-opsi {
-    gap: 6px;
-  }
-
-  .pemutar-pilihan,
-  .chip {
-    font-size: 13px;
-    line-height: 1.3;
-  }
-
-  .pemutar-lengkapi .pemutar-pilihan {
-    font-size: 12px;
-    padding: 6px 10px;
-  }
-}
-
 /* ---------- ajakan putar HP ---------- */
 
 .pemutar-putar-hp {
@@ -1172,254 +1145,6 @@
 }
 
 /* ---------- HP miring ---------- */
-
-@media (max-height: 500px) and (orientation: landscape) {
-  .pemutar-bilah {
-    top: max(6px, var(--aman-atas));
-    left: max(8px, var(--aman-kiri));
-  }
-
-  .pemutar-bilah .pemutar-ib {
-    width: 32px;
-    height: 32px;
-  }
-
-  .pemutar-bilah .pemutar-ib svg {
-    width: 15px;
-    height: 15px;
-  }
-
-  .pemutar-posisi {
-    gap: 4px;
-    margin-left: 0;
-    padding: 0 4px;
-    font-size: 10px;
-  }
-
-  .pemutar-posisi b {
-    font-size: 12px;
-  }
-
-  .pemutar-sampul {
-    padding: 10% 6% 5%;
-  }
-
-  .pemutar-sampul-dekorasi-kanan {
-    display: none;
-  }
-
-  .pemutar-sampul-logo {
-    width: clamp(80px, 9cqw, 110px);
-    margin-bottom: 0;
-  }
-
-  .pemutar-sampul-isi {
-    gap: 6px;
-  }
-
-  .pemutar-sampul-gambar img {
-    max-height: 70cqh;
-    object-fit: contain;
-  }
-
-  .pemutar-sampul p {
-    font-size: 14px;
-    line-height: 1.4;
-  }
-
-  .pemutar-sampul h1 {
-    margin: 0;
-    font-size: 5cqw;
-  }
-
-  .pemutar-label {
-    padding: 5px 9px;
-    font-size: 12px;
-  }
-
-  .pemutar-sampul-aksi {
-    flex-wrap: nowrap;
-    gap: 8px;
-    margin-top: 4px;
-  }
-
-  .pemutar-sampul .tombol-utama {
-    min-height: 44px;
-    padding-inline: 1em;
-    font-size: 14px;
-  }
-
-  .pemutar-sampul .pemutar-kembali {
-    min-height: 44px;
-    padding: 0.35em 0.9em 0.45em;
-    font-size: 13px;
-  }
-
-  .pemutar-narator {
-    --maskot: 136px;
-    --pendamping: 88px;
-    left: 0;
-    bottom: 2%;
-    gap: 6px;
-    width: 98%;
-    transform: none;
-  }
-
-  .pemutar-narator[data-tugas] {
-    --maskot: 112px;
-    --pendamping: 72px;
-  }
-
-  .pemutar-gelembung,
-  .pemutar-gelembung[data-panjang] {
-    margin-bottom: 0;
-    padding: 14px 2.1em 14px;
-    font-size: 15px;
-  }
-
-  .pemutar-gelembung::after {
-    top: 10px;
-    left: 0;
-    width: 18px;
-    height: 18px;
-  }
-
-  /* Bilah kontrol menutupi label sitosol di HP miring */
-  [data-objek='label-sitosol'] {
-    display: none;
-  }
-
-  /* Chip tahap di kanan atas, di luar label sitosol dan bilah kontrol; label tebakan di bawahnya */
-  .poe-steps {
-    top: 3%;
-    left: auto;
-    right: 8px;
-    transform: none;
-  }
-
-  .poe-steps img {
-    width: 180px;
-  }
-
-  .gtag {
-    top: 60px;
-    left: 8px;
-    width: 220px;
-    padding: 8px 12px;
-    font-size: 16px;
-  }
-
-  .gtag.ok,
-  .gtag.no {
-    gap: 6px;
-  }
-
-  .gtag img {
-    width: min(100%, 130px);
-  }
-
-  .gtag.ok span,
-  .gtag.no span {
-    font-size: 18px;
-  }
-
-  .gtag-catatan {
-    font-size: 14px;
-  }
-
-  /* Saat menebak, gelembung kalimat memberi tempat untuk kartu di kanan */
-  .pemutar-panggung:has(.poe-card) .pemutar-narator {
-    width: 56%;
-  }
-
-  .pemutar-panggung:has(.poe-card) .pemutar-gelembung {
-    font-size: 14px;
-  }
-
-  /* HP: kartu tetap di bawah kontrol, alasan bertumpuk dan digulir di dalam kartu. */
-  .card.bottom {
-    left: 50%;
-    top: 116px;
-    bottom: auto;
-    /* Sisi kiri dan kanan untuk molekul hasil Amati (PGAL soal c) */
-    width: 68%;
-    max-height: calc(100% - 128px);
-    padding: 6px;
-    gap: 6px;
-    overflow-y: auto;
-  }
-
-  .card.bottom h3 {
-    font-size: 14px;
-  }
-
-  .card.bottom p,
-  .card.bottom .poe-verdict {
-    font-size: 12px;
-    line-height: 1.3;
-  }
-
-  .card.bottom .poe-reasons {
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .card.bottom .chip {
-    flex: none;
-    min-height: 34px;
-    font-size: 11px;
-    padding: 6px 10px;
-  }
-
-  .card.bottom .poe-feedback {
-    gap: 5px;
-  }
-
-  /* HP miring: kartu selalu di kanan */
-  .poe-card {
-    top: 12%;
-    left: auto;
-    right: 1%;
-    width: 41%;
-    max-height: 87%;
-    overscroll-behavior: contain;
-    padding: 6px;
-    gap: 5px;
-    overflow-y: auto;
-  }
-
-  .poe-card h3 {
-    font-size: 12px;
-  }
-
-  .poe-card p {
-    font-size: 11px;
-    line-height: 1.3;
-  }
-
-  .poe-card .poe-reasons {
-    gap: 4px;
-    min-height: 0;
-    flex: none;
-    overscroll-behavior: contain;
-    padding: 3px;
-  }
-
-  .poe-card .chip {
-    flex: none;
-    min-height: 34px;
-    font-size: 11px;
-    padding: 6px 10px;
-  }
-
-  .poe-kunci,
-  .poe-lanjut {
-    min-height: 34px;
-    font-size: 11px;
-    padding: 6px 12px;
-  }
-}
-
 /* Petunjuk terpisah dari percakapan; tidak mengambil fokus atau menghalangi ketukan. */
 .pemutar-panduan-wadah {
   position: absolute;
@@ -1430,9 +1155,9 @@
 
 .pemutar-panduan {
   position: absolute;
-  left: max(12px, 1.2vw);
+  left: max(12px, calc(var(--layar-l, 100vw) * 0.012));
   top: 76px;
-  width: clamp(260px, 24vw, 360px);
+  width: clamp(260px, calc(var(--layar-l, 100vw) * 0.24), 360px);
 }
 
 .pemutar-panduan-kartu {
@@ -1451,100 +1176,11 @@
   flex: none;
   color: var(--color-screen-3);
 }
-
-@media (max-height: 500px) and (orientation: landscape) {
-  .pemutar-panduan {
-    left: 8px;
-    top: 48px;
-    width: min(360px, calc(58vw - 20px));
-  }
-
-  .pemutar-panduan-kartu {
-    gap: 8px;
-    padding: 10px 18px;
-    border-image-width: 10px;
-    font-size: 11.5px;
-  }
-  .pemutar-panduan-ikon {
-    width: 18px;
-    height: 18px;
-  }
-}
-
 .pemutar-sasaran[data-seret-over] {
   outline: 4px solid var(--color-accent);
   background: rgb(255 255 255 / 35%);
   border-radius: 50%;
 }
-
-@media (max-height: 500px) and (orientation: landscape) {
-  .pemutar-panel {
-    top: var(--aman-atas);
-    right: var(--aman-kanan);
-    bottom: var(--aman-bawah);
-    width: calc((100vw - var(--aman-kiri) - var(--aman-kanan)) / 2);
-    padding: 6px 10px;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr auto;
-    column-gap: 10px;
-  }
-  .pemutar-panel:not([hidden]) {
-    display: grid;
-  }
-  .pemutar-panel > div:first-child {
-    grid-column: 1 / -1;
-  }
-  .pemutar-panel h2 {
-    font-size: 16px;
-  }
-  .pemutar-catatan {
-    margin: 0 0 4px;
-    font-size: 10px;
-  }
-  .pemutar-saklar {
-    min-height: 28px;
-    padding: 2px 0;
-    font-size: 10px;
-  }
-  .pemutar-saklar input {
-    width: 32px;
-    height: 24px;
-  }
-  .pemutar-tombol-panel {
-    margin-top: 4px;
-    padding: 6px;
-    font-size: 10px;
-  }
-  .pemutar-bab-panel {
-    grid-column: 2;
-    grid-row: 2 / 5;
-  }
-  .pemutar-panel h3 {
-    margin: 0 0 6px;
-    font-size: 10px;
-  }
-  .pemutar-daftar-bab li {
-    grid-template-columns: 24px minmax(0, 1fr);
-    gap: 4px;
-    padding: 5px 0;
-    font-size: 10px;
-  }
-  .pemutar-daftar-bab b {
-    font-size: 11px;
-  }
-  .pemutar-daftar-bab small {
-    grid-column: 2;
-    font-size: 9px;
-  }
-  .pemutar-daftar-bab small:empty {
-    display: none;
-  }
-  .pemutar-panel kbd {
-    padding: 0 2px;
-    font-size: 9px;
-  }
-}
-
 .pemutar-volume {
   margin-top: 12px;
   font-size: 13px;
@@ -1564,13 +1200,4 @@
 }
 .pemutar-volume p {
   font-size: 11px;
-}
-@media (max-height: 500px) and (orientation: landscape) {
-  .pemutar-volume {
-    margin-top: 4px;
-    font-size: 10px;
-  }
-  .pemutar-volume p {
-    font-size: 9px;
-  }
 }

@@ -67,12 +67,12 @@
   display: grid;
   gap: 16px;
   padding: 16px;
-  font-size: clamp(16px, 1.15vw, 20px);
+  font-size: clamp(16px, calc(var(--layar-l, 100vw) * 0.0115), 20px);
 }
 .e3-jawaban p {
   margin: 4px 0 0;
 }
-@media (max-width: 760px), (max-height: 500px) {
+@media (max-width: 760px) {
   .e3-bagan {
     overflow: visible;
   }
@@ -117,7 +117,7 @@
   width: 36%;
   transform: none;
 }
-@media (max-width: 760px), (max-height: 500px) {
+@media (max-width: 760px) {
   .episode-3 .pemutar-panggung:has([data-objek='sitrat-ikhtisar']) .pemutar-soal {
     right: 1%;
     top: 20%;
@@ -156,7 +156,7 @@
   transform: none;
   --maskot: 9cqw;
 }
-@media (max-width: 760px), (max-height: 500px) {
+@media (max-width: 760px) {
   .episode-3 .pemutar-panggung:has(.pemutar-poe) .pemutar-narator {
     --maskot: 70px;
   }
@@ -167,7 +167,7 @@
   border: 3px dashed var(--color-paper);
   border-radius: 18px;
 }
-@media (max-width: 760px), (max-height: 500px) {
+@media (max-width: 760px) {
   .episode-3 .tok-zat {
     width: 80px;
     padding: 3px;
@@ -198,7 +198,7 @@
   transform: translateX(-50%);
 }
 
-@media (max-width: 760px), (max-height: 500px) {
+@media (max-width: 760px) {
   .episode-3 .pemutar-panggung:has([data-tanya-tahap]) .pemutar-soal {
     top: 12%;
     left: auto;

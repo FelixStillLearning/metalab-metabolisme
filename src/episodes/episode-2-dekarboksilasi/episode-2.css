@@ -38,7 +38,7 @@
   gap: 16px;
   list-style: none;
   padding: 16px;
-  font-size: clamp(16px, 1.15vw, 20px);
+  font-size: clamp(16px, calc(var(--layar-l, 100vw) * 0.0115), 20px);
 }
 .e2-jawaban p {
   margin: 4px 0 0;
@@ -62,7 +62,7 @@
 .episode-2 [data-objek='jumlah-piruvat'] polygon:not([data-bayangan]) {
   fill: var(--color-accent);
 }
-@media (max-width: 760px), (max-height: 500px) {
+@media (max-width: 760px) {
   .e2-bagan {
     overflow: visible;
   }
@@ -79,21 +79,4 @@
   left: auto;
   right: 5%;
   transform: none;
-}
-@media (max-height: 500px) and (orientation: landscape) {
-  .episode-2 .e2-konteks-isi {
-    transform: translateY(-190px);
-  }
-}
-
-@media (max-height: 500px) and (orientation: landscape) {
-  .episode-2 [data-jalur-reaksi] > [data-judul-jalur] {
-    translate: 0 80px;
-  }
-  .episode-2 [data-objek='petunjuk-elektron'] > g:first-child {
-    translate: 0 480px;
-  }
-  .episode-2 [data-objek='hitung-karbon'] {
-    translate: 0 -30px;
-  }
 }

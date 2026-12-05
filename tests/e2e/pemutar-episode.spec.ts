@@ -112,7 +112,8 @@ test('HP miring: panggung dan kontrol muat di layar', async ({ page }, info) => 
   await expect(gelembung(page)).toHaveText(KALIMAT_2)
   await expect(page.locator('[data-pendamping]')).toBeVisible()
   await expect(page.locator('[data-pendamping]')).toBeInViewport({ ratio: 1 })
-  expect((await page.locator('.pemutar-maskot').boundingBox())!.width).toBeGreaterThanOrEqual(130)
+  // Susunan desktop diperkecil ke tinggi 360: maskot tetap sekitar sepertiga tinggi layar
+  expect((await page.locator('.pemutar-maskot').boundingBox())!.width).toBeGreaterThanOrEqual(110)
 })
 
 test('desktop: kedua maskot cukup besar dan muat di layar', async ({ page }, info) => {
@@ -209,21 +210,24 @@ test('viewport memenuhi layar dan pemutar menjaga area aman notch', async ({ pag
     /viewport-fit=cover/,
   )
   await page.setViewportSize({ width: 844, height: 390 })
+  const [lebar, tinggi] = await page.evaluate(() => [innerWidth, innerHeight])
   for (const sisi of ['kiri', 'kanan']) {
+    // Di HP miring pemutar diperkecil sebesar --skala; area aman ditulis dalam ukuran sebelum skala
     await page.locator('.pemutar').evaluate((el, sisi) => {
       const gaya = (el as HTMLElement).style
-      gaya.setProperty('--aman-kiri', sisi === 'kiri' ? '44px' : '0px')
-      gaya.setProperty('--aman-kanan', sisi === 'kanan' ? '44px' : '0px')
-      gaya.setProperty('--aman-bawah', '21px')
+      const px = (n: number) => `calc(${n}px / var(--skala, 1))`
+      gaya.setProperty('--aman-kiri', px(sisi === 'kiri' ? 44 : 0))
+      gaya.setProperty('--aman-kanan', px(sisi === 'kanan' ? 44 : 0))
+      gaya.setProperty('--aman-bawah', px(21))
     }, sisi)
     const panggung = (await page.locator('[data-panggung]').boundingBox())!
     const bilah = (await page.locator('.pemutar-bilah').boundingBox())!
     const kiri = sisi === 'kiri' ? 44 : 0
-    const kanan = sisi === 'kanan' ? 800 : 844
-    expect(panggung.x).toBeGreaterThanOrEqual(kiri)
+    const kanan = sisi === 'kanan' ? lebar - 44 : lebar
+    expect(panggung.x).toBeGreaterThanOrEqual(kiri - 0.5)
     expect(panggung.x + panggung.width).toBeLessThanOrEqual(kanan)
-    expect(panggung.y + panggung.height).toBeLessThanOrEqual(369)
-    expect(bilah.x).toBeGreaterThanOrEqual(kiri)
+    expect(panggung.y + panggung.height).toBeLessThanOrEqual(tinggi - 21)
+    expect(bilah.x).toBeGreaterThanOrEqual(kiri - 0.5)
     expect(bilah.x + bilah.width).toBeLessThanOrEqual(kanan)
     expect(Math.abs(panggung.width / panggung.height - 16 / 9)).toBeLessThan(0.01)
   }
@@ -250,11 +254,12 @@ test('pengaturan HP miring terbaca penuh tanpa menggulir pada setiap episode', a
         lebar: el.clientWidth,
         isiLebar: el.scrollWidth,
       }))
-      expect((await panel.boundingBox())!.width).toBeLessThanOrEqual(width / 2)
+      const lebarHalaman = await page.evaluate(() => innerWidth)
+      expect((await panel.boundingBox())!.width).toBeLessThanOrEqual(lebarHalaman / 2)
       expect(ukuran.isi, `episode ${episode}, ${width}`).toBeLessThanOrEqual(ukuran.tinggi)
       expect(ukuran.isiLebar).toBeLessThanOrEqual(ukuran.lebar)
       for (const item of await panel.locator('label, li, button').all())
-        await expect(item).toBeInViewport({ ratio: 1 })
+        await expect(item).toBeInViewport({ ratio: 0.99 })
       if (episode === 0) await page.screenshot({ path: info.outputPath(`pengaturan-${width}.png`) })
       await panel.getByRole('button', { name: 'Tutup pengaturan' }).click()
     }
