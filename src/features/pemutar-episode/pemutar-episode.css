@@ -240,7 +240,9 @@
 /* Tombol di akhir adegan, di atas gelembung narator */
 .pemutar-akhir {
   position: absolute;
-  top: 69%;
+  display: flex;
+  gap: 1.2cqw;
+  top: 75%;
   left: 50%;
   translate: -50% 0;
 }
@@ -341,6 +343,22 @@
   height: var(--maskot);
 }
 
+.pemutar-narator[data-mulai] .pemutar-maskot {
+  animation: pemutar-maskot-masuk 420ms var(--ease-letup) both;
+}
+
+.pemutar[data-tenang] .pemutar-narator[data-mulai] .pemutar-maskot {
+  animation: none;
+}
+
+@keyframes pemutar-maskot-masuk {
+  from {
+    opacity: 0;
+    scale: 0.85;
+    translate: 0 4%;
+  }
+}
+
 .pemutar-pendamping {
   width: var(--pendamping);
   height: var(--pendamping);
@@ -356,6 +374,10 @@
   color: var(--color-ink);
   font: 700 clamp(14px, 1.65cqw, 28px) / 1.35 var(--font-head);
   transform: rotate(-0.6deg);
+}
+
+.pemutar-gelembung[data-panjang] {
+  font-size: clamp(13px, 1.35cqw, 23px);
 }
 
 /* Ekor menunjuk ke narator */

@@ -16,14 +16,14 @@ import { say } from './naskah'
 async function bersihAnim(p: Panggung, g: number) {
   p.fx.replaceChildren()
   // Jarak lencana 140 (prototype 120): lencana gambar lebih lebar dari lencana kode
-  const used = [0, 1].map((i) => hide(badge(p, 170 + i * 140, 620, 'ATP', p.fx)))
-  const lu = hide(kinetik(p, 240, 560, '−2 DIPAKAI', 36, 'var(--color-hot)'))
+  const used = [0, 1].map((i) => hide(badge(p, 730 + i * 140, 350, 'ATP', p.fx)))
+  const lu = hide(kinetik(p, 800, 290, '−2 DIPAKAI', 36, 'var(--color-hot)'))
   bunyi('muncul')
   await Promise.all([...used.map((u) => to(u, { o: 1 }, 500)), to(lu, { o: 1 }, 500)])
   await say(p, 'e1-e-02', { tambah: -600 })
 
-  const made = [0, 1, 2, 3].map((i) => hide(badge(p, 460 + i * 140, 620, 'ATP', p.fx)))
-  const lm = hide(kinetik(p, 670, 560, '+4 TERBENTUK', 36, 'var(--color-ok)'))
+  const made = [0, 1, 2, 3].map((i) => hide(badge(p, 530 + i * 180, 550, 'ATP', p.fx)))
+  const lm = hide(kinetik(p, 800, 475, '+4 TERBENTUK', 36, 'var(--color-ok)'))
   bunyi('atp')
   await Promise.all([...made.map((m) => to(m, { o: 1 }, 500)), to(lm, { o: 1 }, 500)])
   await say(p, 'e1-e-03', { tambah: -600 })
@@ -33,7 +33,7 @@ async function bersihAnim(p: Panggung, g: number) {
 
   for (let i = 0; i < 2; i++) {
     bunyi('geser')
-    await to(made[i], { x: used[i]._x, y: 620 }, 700)
+    await to(made[i], { x: used[i]._x, y: 350 }, 700)
     bunyi('tempel')
     await Promise.all([to(made[i], { o: 0, s: 0.6 }, 300), to(used[i], { o: 0 }, 300)])
   }
@@ -41,10 +41,10 @@ async function bersihAnim(p: Panggung, g: number) {
   await Promise.all([
     to(lu, { o: 0 }, 300),
     to(lm, { o: 0 }, 300),
-    to(made[2], { x: 340, y: 620, s: 1.2 }, 700),
-    to(made[3], { x: 500, y: 620, s: 1.2 }, 700),
+    to(made[2], { x: 680, y: 460, s: 1.2 }, 700),
+    to(made[3], { x: 920, y: 460, s: 1.2 }, 700),
   ])
-  const net = hide(kinetik(p, 420, 480, 'ATP BERSIH = 4 − 2 = 2', 44, 'var(--color-paper)'))
+  const net = hide(kinetik(p, 800, 350, 'ATP BERSIH = 4 − 2 = 2', 44, 'var(--color-paper)'))
   if (g === 2) {
     bunyi('tepat')
     tandaiAmati('benar')
@@ -63,7 +63,7 @@ async function bersihAnim(p: Panggung, g: number) {
   await to(net, { s: 1 }, 300)
   await say(p, 'e1-e-07')
 
-  // Kartu Jelaskan tetap di tengah; persamaan di atasnya, dua ATP bersih di sisi kanan.
+  // Kartu Jelaskan tetap di tengah; persamaan di atasnya, dua ATP bersih di bawah kartu.
   for (const o of [...used, lu, lm, ...made.slice(0, 2)]) o.remove()
   const hp = matchMedia(HP_MIRING).matches
   const skala = p.svg.getBoundingClientRect().width / 1600
@@ -71,7 +71,9 @@ async function bersihAnim(p: Panggung, g: number) {
   bunyi('geser')
   await Promise.all([
     to(net, { x: 800, y: hp ? 108 / skala : 210, s: hp ? 0.4 / skala : 1 }, 600),
-    ...made.slice(2).map((m, i) => to(m, { x: 1490, y: 420 + i * 140 }, 600)),
+    ...made
+      .slice(2)
+      .map((m, i) => to(m, { x: hp ? 1490 : 680 + i * 240, y: hp ? 420 + i * 140 : 700 }, 600)),
   ])
 }
 

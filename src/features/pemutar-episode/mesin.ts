@@ -276,9 +276,9 @@ export async function comic(
 }
 
 // Letupan H02 di belakang objek yang terbelah
-export function burstBehind(p: Panggung, g: Objek, sisi = 160) {
+export function burstBehind(p: Panggung, g: Objek, sisi = 160, batasSisi = 180) {
   if (tenangAktif()) return
-  sisi = Math.min(sisi, 180)
+  sisi = Math.min(sisi, batasSisi)
   const burst = obj(g._x, g._y, p.world)
   burst.dataset.effect = 'split-burst'
   p.world.insertBefore(burst, g)
@@ -322,11 +322,17 @@ const LATAR = {
   preserveAspectRatio: 'none',
 }
 
-export async function pasangLatar(p: Panggung, href: string, nama: string) {
+export async function pasangLatar(
+  p: Panggung,
+  href: string,
+  nama: string,
+  ms = 600,
+  ease: Kurva = 'pose',
+) {
   const latar = obj(0, 0, p.latar)
   latar.dataset.latar = nama
   el('image', { href, ...LATAR }, latar)
   hide(latar)
   usePemutar.setState({ latar: href })
-  await to(latar, { o: 1 }, 600)
+  await to(latar, { o: 1 }, ms, ease)
 }

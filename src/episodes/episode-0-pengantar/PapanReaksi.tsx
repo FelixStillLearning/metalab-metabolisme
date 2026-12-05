@@ -86,8 +86,6 @@ export default function PapanReaksi() {
   const energi = soal > awal + 1 || (soal === awal + 1 && terjawab)
   const perubahan = soal === awal + 2 && terjawab
   const aktif = (indeks: number) => soal === awal + indeks && !terjawab
-  const rumus = (sisi: typeof r.bahan) =>
-    sisi.map((m) => `${m.jumlah === 1 ? '' : `${m.jumlah} `}${m.rumus}`).join(' + ')
   const kelompok = (sisi: typeof r.bahan, offset: number) => (
     <div className="e0-kelompok-zat">
       {sisi.map((m, i) => {
@@ -152,7 +150,7 @@ export default function PapanReaksi() {
               ? a
                 ? 'Fotosintesis · Anabolisme'
                 : 'Respirasi aerob · Katabolisme'
-              : '? Pilih nama reaksi'}
+              : '(Pilih nama reaksi)'}
           </b>
         </div>
       </header>
@@ -173,7 +171,7 @@ export default function PapanReaksi() {
             <small>{a ? 'Energi masuk' : 'Energi keluar'}</small>
             <div>
               <img src={energi ? (a ? cahaya : atp) : kosong} alt="" />
-              <b>{energi ? (a ? 'Cahaya (foton)' : 'Energi kimia · ATP') : '? Pilih energi'}</b>
+              <b>{energi ? (a ? 'Cahaya (foton)' : 'Energi kimia · ATP') : ' (Pilih energi)'}</b>
             </div>
             {!a && energi && <img className="e0-simbol-kimia" src={kimia} alt="" />}
           </div>
@@ -185,11 +183,6 @@ export default function PapanReaksi() {
           <h3>Hasil</h3>
           {kelompok(r.hasil, 2)}
         </div>
-      </div>
-      <div className="e0-persamaan">
-        <span>{rumus(r.bahan)}</span>
-        <b aria-hidden="true">→</b>
-        <span>{rumus(r.hasil)}</span>
       </div>
       <div
         className="e0-isian e0-isian-perubahan"
@@ -205,13 +198,12 @@ export default function PapanReaksi() {
             ? a
               ? 'Sederhana → kompleks · Endergonik'
               : 'Kompleks → sederhana · Eksergonik'
-            : '? Pilih perubahan senyawa'}
+            : ' (Pilih perubahan senyawa)'}
         </b>
         {perubahan && (
           <span>Dengan bantuan enzim · {a ? 'memerlukan energi' : 'melepas energi ATP'}</span>
         )}
       </div>
-      <small className="e0-catatan-atom">Model glukosa: rangka 6 C · rumus C₆H₁₂O₆</small>
       <span className="sr-only">{SOAL[soal].t}. Jumlah atom tiap sisi: 6 C, 12 H, 18 O.</span>
     </section>
   )
