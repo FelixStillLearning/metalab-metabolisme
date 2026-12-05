@@ -187,10 +187,12 @@ async function flow(p: Panggung, m: Membran, jenis: 'NADH' | 'FADH2', hs: Objek[
       const h = proton(p.world, X[k], 610)
       hs.push(h)
       h.dataset.pompa = k
+      // Panah di samping label kompleks (bukan menembusnya), tepat di bawah tempat H⁺ berhenti
+      const dx = hs.length > 3 ? 55 : -50
       el(
         'path',
         {
-          d: `M${X[k]} 600 L${X[k]} 250 l-12 20 m12-20 l12 20`,
+          d: `M${X[k] + dx} 600 L${X[k] + dx} 280 l-12 20 m12-20 l12 20`,
           fill: 'none',
           stroke: 'var(--color-nad)',
           'stroke-width': 7,
@@ -200,7 +202,7 @@ async function flow(p: Panggung, m: Membran, jenis: 'NADH' | 'FADH2', hs: Objek[
         m.g,
       )
       bunyi('geser')
-      await arrive(p, h, X[k] + (hs.length > 3 ? 65 : -45), 245)
+      await arrive(p, h, X[k] + dx, 245)
     } else {
       await comic(p, 'TANPA POMPA', 530, 530, 'var(--color-fosfat)', p.world)
     }
