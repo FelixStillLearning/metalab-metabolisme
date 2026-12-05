@@ -35,7 +35,7 @@ export const TABEL = [
   },
   {
     nama: 'Hasil',
-    sel: ['2 asam piruvat, 2 ATP', '2 asetil KoA, 2 CO₂', '4 CO₂, 2 ATP', '34 ATP, 12 H₂O'],
+    sel: ['2 asam piruvat, 2 ATP, 2 H₂O', '2 asetil KoA, 2 CO₂', '4 CO₂, 2 ATP', '34 ATP, 12 H₂O'],
   },
   {
     nama: 'Pembawa elektron',
