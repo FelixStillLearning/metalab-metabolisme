@@ -272,7 +272,7 @@ async function bahan(p: Panggung) {
   )
   useJawabanE2.getState().catat('b')
   await Promise.all([say(p, 'tahap'), tampilkanTahap(p)])
-  await Promise.all(molekul.map((m, i) => tempatkan(m, 400, 400 + i * 190)))
+  await Promise.all(molekul.map((m, i) => tempatkan(m, 500, 400 + i * 190)))
   p.fx.replaceChildren()
   return molekul
 }
@@ -289,8 +289,9 @@ async function poe(p: Panggung, k: PoeE2, amati: (pilihan: number) => Promise<vo
       teks,
       gambar: (k === 'c' ? [gambarCo2, gambarO2] : [gambarNad, gambarFad, gambarAdp])[i],
     })),
+    // Digeser ke kanan agar sisi kiri bawah nampan tidak tertutup maskot
     zone: {
-      x: 410,
+      x: 510,
       y: 510,
       w: 400,
       h: 500,
@@ -301,7 +302,7 @@ async function poe(p: Panggung, k: PoeE2, amati: (pilihan: number) => Promise<vo
       [850, 440],
       [850, 560],
     ],
-    slot: () => [410, 330],
+    slot: () => [510, 330],
   })
   tampilkanAmati(isi.zat[pilihan.g])
   await amati(pilihan.g)
@@ -330,7 +331,7 @@ async function poe(p: Panggung, k: PoeE2, amati: (pilihan: number) => Promise<vo
 async function lepas(p: Panggung, molekul: Piruvat[]) {
   usePemutar.setState({ bab: 2 })
   const panduan = hide(jalur(p, 'Piruvat · 3 C', 'Karbon yang keluar', 430, 850))
-  label(p.fx, 450, 210, '1 · Lepas karboksil', 24).dataset.objek = 'judul-tahap'
+  label(p.fx, 550, 210, '1 · Lepas karboksil', 24).dataset.objek = 'judul-tahap'
   await say(p, 'karboksil', '04-penasaran')
   await poe(p, 'c', async (pilihan) => {
     p.fx.replaceChildren()
@@ -366,7 +367,7 @@ async function lepas(p: Panggung, molekul: Piruvat[]) {
     if (pilihan === 2) await say(p, 'energi')
     if (pilihan === 1) await say(p, 'oksigen')
     await camTo(p, 800, 450, 1, 850)
-    await Promise.all(molekul.map((m, i) => to(m.asetil, { x: 400, y: 400 + i * 190 }, 600)))
+    await Promise.all(molekul.map((m, i) => to(m.asetil, { x: 500, y: 400 + i * 190 }, 600)))
     await to(panduan, { o: 0 }, 300)
   })
   panduan.remove()
@@ -378,7 +379,7 @@ async function lepas(p: Panggung, molekul: Piruvat[]) {
 async function oksidasi(p: Panggung, molekul: Piruvat[]) {
   usePemutar.setState({ bab: 3 })
   const panduan = hide(jalur(p, 'Gugus asetil', 'Pembawa elektron', 430, 850))
-  label(p.fx, 450, 210, '2 · Oksidasi → NADH', 24).dataset.objek = 'judul-tahap'
+  label(p.fx, 550, 210, '2 · Oksidasi → NADH', 24).dataset.objek = 'judul-tahap'
   const petunjuk = obj(0, 0, p.world)
   petunjuk.dataset.objek = 'petunjuk-elektron'
   label(petunjuk, 710, 280, 'Elektron → pembawa ?', 24)
@@ -386,7 +387,7 @@ async function oksidasi(p: Panggung, molekul: Piruvat[]) {
     el(
       'path',
       {
-        d: `M510 ${y} H790`,
+        d: `M610 ${y} H790`,
         fill: 'none',
         stroke: 'var(--color-paper)',
         'stroke-width': 5,
@@ -453,7 +454,7 @@ async function oksidasi(p: Panggung, molekul: Piruvat[]) {
     await Promise.all([
       ...nadh.map((n, i) => arc(n, 1420, 340 + i * 160, 70, 850)),
       ...molekul.flatMap((m, i) => [
-        to(m.asetil, { x: 400, y: 400 + i * 190 }, 650),
+        to(m.asetil, { x: 500, y: 400 + i * 190 }, 650),
         to(m.karboksil, { y: 400 + i * 190 }, 650),
       ]),
     ])
