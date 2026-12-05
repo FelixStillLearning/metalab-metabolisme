@@ -50,7 +50,7 @@ test('petunjuk terpisah dari bubble tanpa menghapus umpan balik, juga saat subti
   })
   const { container } = render(
     <>
-      <Gelembung />
+      <Gelembung mulai={false} />
       <PetunjukInteraksi />
     </>,
   )
