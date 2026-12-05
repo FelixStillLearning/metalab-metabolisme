@@ -54,7 +54,9 @@ test('panel pengaturan menjeda dan menyimpan saklar', async ({ page }, info) => 
   await expect(panel.getByRole('switch')).toHaveCount(6)
   for (const n of nama)
     await expect(panel.getByRole('switch', { name: n, exact: true })).toBeVisible()
-  await expect(panel.getByRole('button', { name: /Layar penuh/ })).toBeVisible()
+  await expect(
+    page.locator('.pemutar-bilah').getByRole('button', { name: 'Layar penuh (F)' }),
+  ).toBeVisible()
   await expect(panel.getByText('Soal di episode ini')).toBeVisible()
   const subtitle = panel.getByRole('switch', { name: 'Subtitle', exact: true })
   await expect(subtitle).toBeChecked()

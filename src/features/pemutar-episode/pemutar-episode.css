@@ -587,27 +587,6 @@
   background-image: url('../../assets/images/ui-saklar-hidup.webp');
 }
 
-.pemutar-tombol-panel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 44px;
-  margin-top: 14px;
-  padding: 11px;
-  border: 1px solid #0d25265c;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--color-ink);
-  font: 700 15px/1 var(--font-body);
-  cursor: pointer;
-}
-
-.pemutar-tombol-panel:hover {
-  background: #0d25260d;
-}
-
 .pemutar-daftar-bab {
   margin: 0;
   padding: 0;
