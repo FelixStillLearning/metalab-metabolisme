@@ -1155,10 +1155,12 @@
   pointer-events: none;
 }
 
+/* Kanan atas: titik pertama yang dilihat mata saat adegan meminta jawaban */
 .pemutar-panduan {
   position: absolute;
-  left: max(12px, calc(var(--layar-l, 100vw) * 0.012));
-  top: 76px;
+  right: max(12px, calc(var(--layar-l, 100vw) * 0.012), var(--aman-kanan));
+  /* Sejajar bilah kontrol, di atas isi adegan */
+  top: max(12px, var(--aman-atas));
   width: clamp(260px, calc(var(--layar-l, 100vw) * 0.24), 360px);
 }
 
