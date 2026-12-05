@@ -45,8 +45,8 @@ type Props = {
   narasi: { id: string; teks: string }
 }
 
-// Lembar Hasil seperti sheet() prototype: bagan milik siswa, tebakan POE berpasangan,
-// penjelasan bebas, dan lembar cetak untuk guru. Hanya dibaca dari hasil tersimpan.
+// Isi: bagan milik siswa, tebakan POE berpasangan, penjelasan bebas, dan lembar cetak untuk guru.
+// Halaman hanya membaca hasil tersimpan.
 function LembarHasil({
   label,
   penjelasan: tersimpan,

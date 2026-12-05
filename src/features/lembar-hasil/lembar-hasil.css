@@ -1,5 +1,4 @@
-/* Lembar Hasil. Susunan dari hasil.css prototype desain final; warna disesuaikan dengan latar
-   kertas krem B08 (prototype memakai layar teal). Versi tabel hanya untuk dicetak guru. */
+/* Lembar Hasil. Latar kertas krem; versi tabel hanya untuk dicetak guru. */
 
 .hasil-halaman {
   min-height: 100dvh;
@@ -160,7 +159,6 @@
   font-size: max(13px, 0.95cqw);
 }
 
-/* Kolom penjelasan G13 */
 .hasil textarea {
   width: 100%;
   padding: 0.9cqw 1.1cqw;
@@ -203,7 +201,7 @@
   flex: none;
 }
 
-/* Tombol kedua: tombol pilihan G04 */
+/* Tombol kedua: gambar tombol pilihan */
 .hasil-tombol {
   border-image: url('../../assets/images/interaksi-tombol-pilihan.webp') 0 90 0 90 fill / 0 14px
     stretch;
@@ -214,7 +212,6 @@
   color: var(--color-atp);
 }
 
-/* Bagan */
 .dg text {
   fill: var(--color-ink);
   font-family: var(--font-body);
@@ -283,7 +280,7 @@
   animation: none;
 }
 
-/* HP (tegak, juga miring): satu kolom yang digulir, latar B08 versi tegak */
+/* HP (tegak, juga miring): satu kolom yang digulir, latar kertas krem versi tegak */
 @media (max-width: 760px), (max-height: 500px) {
   .hasil {
     width: 100%;

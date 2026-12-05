@@ -26,8 +26,8 @@ type Penyimpanan = {
   simpanPenjelasan: (teks: string) => void
 }
 
-// Draf putaran baru tidak mengganti hasil sampai siswa masuk Lembar Hasil.
-// Putar ulang otomatis tidak menulis apa pun, agar tebakan POE asli siswa tetap utuh.
+// Hasil putaran baru menggantikan yang lama setelah siswa masuk Lembar Hasil.
+// Putar ulang otomatis tidak menulis apa pun, supaya tebakan POE asli siswa tetap utuh.
 export const useJawaban = create<Penyimpanan>()(
   persist(
     (set) => {

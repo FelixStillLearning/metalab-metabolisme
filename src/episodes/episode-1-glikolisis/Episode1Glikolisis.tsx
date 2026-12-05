@@ -26,7 +26,7 @@ async function episode(p: Panggung) {
   await soalG(p, piruvat)
   await soalH(p, piruvat)
   bunyi('selesai')
-  // Semua bab selesai; draf putaran ini menjadi hasil tersimpan (putar ulang otomatis tidak menulis)
+  // Semua bab selesai: putaran ini menjadi hasil tersimpan (putar ulang otomatis tidak menulis)
   usePemutar.setState({ bab: BAB.length, kalimat: '' })
   useJawaban.getState().selesaikan()
 }

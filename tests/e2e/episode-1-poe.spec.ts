@@ -16,12 +16,10 @@ test.beforeEach(async ({ page }, info) => {
   await page.goto('/#/episode/1?cepat')
   await page.getByRole('button', { name: 'Mulai episode' }).click()
 
-  // Selesaikan soal a
   const glukosa = page.getByRole('button', { name: 'Glukosa (6 atom C)', exact: true })
   await expect(glukosa).toBeVisible({ timeout: 15000 })
   await glukosa.click()
 
-  // Selesaikan soal b
   const duaTahap = page.getByRole('button', { name: '2 tahap', exact: true })
   await expect(duaTahap).toBeVisible({ timeout: 15000 })
   await duaTahap.click()
@@ -30,7 +28,6 @@ test.beforeEach(async ({ page }, info) => {
 test('POE c: tebak, amati investasi energi, pembelahan 6C jadi 2 PGAL, dan jelaskan', async ({
   page,
 }) => {
-  // Masuk tahap Tebak
   const judulTebak = page.getByRole('heading', {
     name: 'Berapa ATP yang dibutuhkan untuk memecah glukosa?',
   })
@@ -42,14 +39,12 @@ test('POE c: tebak, amati investasi energi, pembelahan 6C jadi 2 PGAL, dan jelas
 
   await expect(page.locator('[data-petunjuk]')).toHaveText('Ketuk atau seret ATP ke glukosa.')
   await expect(page.locator('.pemutar-ajakan')).toHaveCount(0)
-  // Taruh 2 ATP
   await page.getByRole('button', { name: 'ATP 1', exact: true }).click()
   await page.getByRole('button', { name: 'ATP 2', exact: true }).click()
   await expect(page.locator('#cnt')).toHaveText('2 ATP')
   await expect(page.locator('.tok.placed .pemutar-ajakan')).toHaveCount(0)
   await expect(page.locator('[data-petunjuk]')).toHaveText('Pilih alasan tebakanmu.')
 
-  // Pilih alasan
   const alasan2 = page.getByRole('button', {
     name: 'Glukosa perlu dua fosfat agar terbelah, dan tiap ATP memberi satu fosfat.',
   })
@@ -68,10 +63,8 @@ test('POE c: tebak, amati investasi energi, pembelahan 6C jadi 2 PGAL, dan jelas
   await expect(tombolKunci).toBeEnabled()
   await expect(page.locator('[data-petunjuk]')).toContainText('Ketuk Kunci tebakan')
 
-  // Kunci tebakan
   await tombolKunci.click()
 
-  // Masuk tahap Amati
   await expect(page.locator('.poe-steps span.on')).toHaveText('Amati', { timeout: 15000 })
   await expect(page.locator('[data-petunjuk]')).toHaveCount(0)
   await expect(page.locator('.gtag')).toContainText('Tebakanmu: 2 ATP')
@@ -86,7 +79,6 @@ test('POE c: tebak, amati investasi energi, pembelahan 6C jadi 2 PGAL, dan jelas
   // Total karbon tetap 6 (3 C pada masing-masing PGAL)
   await expect(page.locator('[data-molecule="pgal"] [data-carbon]')).toHaveCount(6)
 
-  // Masuk tahap Jelaskan
   await expect(page.locator('.poe-steps span.on')).toHaveText('Jelaskan', { timeout: 15000 })
   const judulJelaskan = page.getByRole('heading', {
     name: 'Alasan mana yang menjelaskan apa yang baru kamu lihat?',
@@ -110,7 +102,6 @@ test('POE c: tebak, amati investasi energi, pembelahan 6C jadi 2 PGAL, dan jelas
   await alasanBenar.click()
   await expect(page.locator('.poe-feedback')).toContainText('Dua ATP memberi dua fosfat')
 
-  // Lanjutkan video
   const tombolLanjut = page.getByRole('button', { name: 'Lanjutkan video' })
   await expect(tombolLanjut).toBeVisible()
   expect(berisi(await kotak(page, '.poe-card-explain'), (await tombolLanjut.boundingBox())!)).toBe(
@@ -153,7 +144,7 @@ const gabungan = async (page: Page, pemilih: string): Promise<Kotak> => {
 }
 const bertumpuk = (a: Kotak, b: Kotak) =>
   a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height
-// Bagian dalam zona G02: bingkai kertasnya 8,2% dari lebar dan tinggi gambar
+// Bagian dalam zona glukosa: bingkai kertasnya 8,2% dari lebar dan tinggi gambar
 const dalamZona = (z: Kotak): Kotak => ({
   x: z.x + z.width * 0.082,
   y: z.y + z.height * 0.082,
@@ -239,7 +230,7 @@ for (const n of [1, 2, 3]) {
       FOSFAT,
       { polling: 'raf', timeout: 25000 },
     )
-    // Seperti prototype, glukosa terbelah saat KRAAK! masih tampil, bukan sesudahnya
+    // Glukosa terbelah saat KRAAK! masih tampil, bukan sesudahnya
     await page.waitForFunction(
       () =>
         !!document.querySelector('[data-word="KRAAK!"]') &&
@@ -248,7 +239,6 @@ for (const n of [1, 2, 3]) {
       { polling: 'raf', timeout: 15000 },
     )
 
-    // Tahap Amati, setelah glukosa terbelah
     await expect(page.locator('[data-molecule="pgal"]')).toHaveCount(2, { timeout: 25000 })
     // Label muncul setelah kedua PGAL berhenti bergerak
     await expect(page.locator('svg text', { hasText: 'PGAL · 3 C' })).toHaveCount(2)
@@ -289,7 +279,7 @@ for (const n of [1, 2, 3]) {
       })
       .toBe(true)
 
-    // Lencana pembawa memakai gambar E01/E02 (bayangannya di gambar), ikatan fosfatnya tanpa bayangan
+    // Lencana pembawa memakai gambar dengan bayangan di dalamnya, ikatan fosfatnya tanpa bayangan
     await expect(page.locator('[data-carrier] > [data-bayangan]')).toHaveCount(0)
     for (const c of await page.locator('[data-carrier]').all()) {
       const jenis = await c.getAttribute('data-carrier')
@@ -336,7 +326,7 @@ for (const n of [1, 2, 3]) {
     await expect(page.locator('svg path[stroke-dasharray]')).toHaveCount(0)
 
     if (n !== 2) return
-    // Chip tahap G07 memakai gambar tahap yang aktif
+    // Chip tahap memakai gambar tahap yang aktif
     await expect(page.locator('.poe-steps img')).toHaveAttribute('src', /tahap-poe-jelaskan/)
 
     // Kartu Jelaskan dengan umpan balik dan tombol Lanjutkan tetap utuh di layar
@@ -428,7 +418,7 @@ test('POE c: chip tahap, label, zona glukosa, token, dan kartu tebakan tidak ber
   })
 })
 
-// Seret seperti dragPredict() prototype: lepas di zona = masuk, di luar zona = keluar atau kembali
+// Lepas di zona = masuk, di luar zona = keluar atau kembali
 async function seret(page: Page, dari: Kotak, ke: { x: number; y: number }) {
   await page.mouse.move(dari.x + dari.width / 2, dari.y + dari.height / 2)
   await page.mouse.down()

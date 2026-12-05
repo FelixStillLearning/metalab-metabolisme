@@ -1,6 +1,5 @@
-// Primitif kertas potong dari prototype desain final: tepi bergerigi dengan benih tetap,
-// jadi bentuk yang sama selalu tergambar sama. Bayangan kertas berupa salinan bentuk yang
-// digeser di belakangnya, bukan filter SVG; hanya bentuk yang di prototype berbayangan memakainya.
+// Primitif kertas potong: tepi bergerigi dengan benih tetap, jadi bentuk yang sama selalu tergambar sama.
+// Bayangan berupa salinan bentuk yang digeser di belakangnya (bukan filter SVG), hanya untuk bentuk berbayangan.
 
 const NS = 'http://www.w3.org/2000/svg'
 const WARNA_BAYANGAN = '#0d2526'

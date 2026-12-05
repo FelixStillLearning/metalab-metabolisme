@@ -1,4 +1,4 @@
-// Narasi utama Episode 1, disalin dari naskah narasi versi 1 (ID sama dengan nama berkas rekaman).
+// Narasi utama Episode 1. ID sama dengan nama berkas rekaman.
 // Kalimat yang berubah dicatat juga di riwayat naskah agar rekaman ikut diperbarui.
 import type { Panggung } from '../../features/pemutar-episode/mesin'
 import { ucapKalimat } from '../../features/pemutar-episode/ucapKalimat'
@@ -128,8 +128,8 @@ export const NASKAH = {
 
 export type IdNaskah = keyof typeof NASKAH
 
-// Seperti say() di prototype: kalimat tampil paling sedikit 1,6 detik atau 55 ms per huruf,
-// dan adegan menunggu sampai narasinya juga selesai. Putar ulang otomatis tanpa narasi suara.
+// Kalimat tampil minimal 1,6 detik atau 55 ms per huruf, dan adegan menunggu narasi selesai.
+// Putar ulang otomatis berjalan tanpa narasi suara.
 export async function say(
   p: Panggung,
   id: IdNaskah,

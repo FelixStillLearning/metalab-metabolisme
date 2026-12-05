@@ -42,7 +42,7 @@ type Props = {
 // Sama dengan media query ajakan putar HP di pemutar-episode.css
 const TEGAK = '(orientation: portrait) and (max-width: 760px)'
 
-// Bintik kertas latar dari prototype [x, y, jari-jari]
+// Bintik kertas latar [x, y, jari-jari]
 const PARTIKEL = [
   [250, 240, 6],
   [1450, 300, 5],
@@ -89,7 +89,7 @@ function PemutarEpisode({
   const sudahMulai = useRef(false)
   const dijedaPanel = useRef(false)
 
-  // Jeda hanya berlaku setelah episode dimulai, seperti prototype
+  // Jeda hanya berlaku setelah episode dimulai
   const aturJeda = (v: boolean) => {
     if (sudahMulai.current && v !== usePemutar.getState().dijeda) jedaSemua(v)
   }

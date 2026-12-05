@@ -86,7 +86,7 @@ test('Escape menutup panel dan fokus kembali', async ({ page }, info) => {
 test('HP tegak menampilkan ajakan putar HP', async ({ page }, info) => {
   test.skip(info.project.name !== 'hp-tegak', 'khusus HP tegak')
   await expect(page.getByRole('heading', { name: 'Putar HP-mu' })).toBeVisible()
-  // Ikon I18 versi kertas komik, ditempel sekali lalu diam
+  // Ikon versi kertas komik, ditempel sekali lalu diam
   const ikon = page.getByRole('img', { name: 'Putar HP' })
   await expect(ikon).toBeVisible()
   await expect(ikon).toHaveAttribute('src', /ui-putar-hp.*\.webp/)

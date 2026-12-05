@@ -30,7 +30,6 @@ test.beforeEach(async ({ page }, info) => {
   await page.getByRole('button', { name: 'Kunci tebakan, lanjutkan video' }).click()
   await page.getByRole('button', { name: ALASAN_C }).click({ timeout: 25000 })
   await page.getByRole('button', { name: 'Lanjutkan video' }).click()
-  // Soal d
   await tombol(page, 'NAD⁺ 1').click({ timeout: 15000 })
   await tombol(page, 'NAD⁺ 2').click()
   for (let i = 1; i <= 4; i++) await tombol(page, `Fosfat ${i}`).click({ timeout: 15000 })

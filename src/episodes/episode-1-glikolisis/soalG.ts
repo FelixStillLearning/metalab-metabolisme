@@ -47,8 +47,8 @@ const piruvatKecil: IsiChip = (g) => {
   )
 }
 
-// Seperti chG() prototype: [id, label, benar]; chip bergambar dengan label di bawahnya.
-// Gambar CO₂ (D18) 1 C + 2 O, O₂ (D19) 2 O, H₂O (D20) 1 O + 2 H.
+// [id, label, benar]; chip bergambar dengan label di bawahnya.
+// Gambar CO₂ 1 C + 2 O, O₂ 2 O, H₂O 1 O + 2 H.
 const ITEM: [string, string, boolean, IsiChip][] = [
   ['pir', '2 asam piruvat', true, piruvatKecil],
   ['nadh', '2 NADH', true, gambar(gambarNadh, 128, 52)],

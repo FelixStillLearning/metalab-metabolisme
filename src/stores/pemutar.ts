@@ -44,13 +44,13 @@ export type PoeTebakState = {
   judul: string
   reasons: string[]
   right: number
-  // cap = keterangan di bawah zona; nampan = zona memakai gambar nampan G01, bukan zona taruh G02
+  // cap = keterangan di bawah zona; nampan = zona memakai gambar nampan, bukan zona taruh
   zone: { x: number; y: number; w: number; h: number; name: string; cap?: string; nampan?: boolean }
   supply: [number, number][]
   // Pilihan satu zat; tanpa ini token tetap dihitung sebagai ATP.
   zat?: { teks: string; gambar?: string }[]
   slot: (i: number, n: number) => [number, number]
-  // Posisi kiri-atas kartu dalam persen, seperti cardAt di prototype
+  // Posisi kiri-atas kartu dalam persen
   kartu?: [number, number]
   placed: number[]
   alasan: number | null
@@ -62,7 +62,7 @@ export type PoeTebakState = {
 export type PoeAmatiState = {
   tahap: 'amati'
   gtagText: string
-  // Jumlah tebakan dan satuannya, mis. "2 ATP", untuk penanda G14 setelah vonis
+  // Jumlah tebakan dan satuannya, mis. "2 ATP", untuk penanda setelah vonis
   tebakan: string
   statusTebakan?: 'benar' | 'salah' | null
   catatan?: string

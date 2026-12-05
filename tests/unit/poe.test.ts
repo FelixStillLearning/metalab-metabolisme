@@ -39,7 +39,6 @@ test('mintaTebak menahan penguncian sampai ada token dan alasan dipilih', async 
   expect(state.tahap).toBe('tebak')
   expect(state.placed.length).toBe(0)
 
-  // Belum bisa kunci jika belum ada token dan alasan
   state.kunci()
   expect(usePemutar.getState().poe).not.toBeNull()
 
@@ -50,7 +49,6 @@ test('mintaTebak menahan penguncian sampai ada token dan alasan dipilih', async 
   expect((usePemutar.getState().poe as PoeTebakState).placed.length).toBe(2)
   expect((usePemutar.getState().poe as PoeTebakState).alasan).toBe(1)
 
-  // Kunci tebakan
   state.kunci()
   const hasil = await janji
   expect(hasil.g).toBe(2)
@@ -97,7 +95,6 @@ test('mintaJelaskan memberi umpan balik dan selesai saat alasan tepat dipilih la
   state = usePemutar.getState().poe as PoeJelaskanState
   expect(state.explainDone).toBe(true)
 
-  // Tekan lanjut
   state.lanjut()
   const pilihanPertama = await janji
   expect(pilihanPertama).toBe(0) // Pilihan pertama dicatat

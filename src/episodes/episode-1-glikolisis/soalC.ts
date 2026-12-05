@@ -37,9 +37,8 @@ export async function soalC(
   penanda: Objek[],
 ): Promise<[Separuh, Separuh]> {
   usePemutar.setState({ bab: 2 })
-  // Panah dan judul tahap soal b dipudarkan sebelum tebakan (prototype: saat Amati) karena
-  // bingkai zona dan kartu menimpanya. Glukosa bergeser ke kanan bawah: di atasnya ada
-  // petunjuk, di kirinya maskot.
+  // Panah dan judul tahap soal b dipudarkan sebelum tebakan karena bingkai zona dan kartu
+  // menimpanya. Glukosa bergeser ke kanan bawah: di atasnya ada petunjuk, di kirinya maskot.
   for (const m of penanda) void to(m, { o: 0 }, 180).then(() => m.remove())
   bunyi('geser')
   await Promise.all([to(glu, { x: 480, y: 500 }, 700), say(p, 'e1-c-01')])
@@ -49,7 +48,7 @@ export async function soalC(
     judul: 'Berapa ATP yang dibutuhkan untuk memecah glukosa?',
     reasons,
     right: 2,
-    // Bagian dalam bingkai G02 (8,2% tiap sisi) memuat judul zona, baris ATP, cincin, dan label
+    // Bagian dalam bingkai zona (8,2% tiap sisi) memuat judul zona, baris ATP, cincin, dan label
     zone: { x: 480, y: 475, w: 380, h: 490, name: 'glukosa' },
     supply: [
       [820, 370],
@@ -62,7 +61,6 @@ export async function soalC(
   useJawaban.getState().catatPoe('c', { tebakan: P.g, alasan: P.r })
   tampilkanAmati(P.g, 'ATP')
 
-  // Animasi Amati: Investasi energi
   bunyi('geser')
   await Promise.all([camTo(p, 800, 450, 1, 700), to(glu, { x: 800, y: 450, s: 1.25 }, 700)])
 
@@ -111,7 +109,7 @@ export async function soalC(
     await comic(p, 'KLIK', targetX + side * 25, glu._y - 130, 'var(--color-fosfat)', p.world)
 
     speedLines(p, a, side)
-    // Prototype: ke (170 | 1430, 800), kini tertutup maskot yang diperbesar; berhenti di atasnya
+    // Di (170 | 1430, 800) tertutup maskot yang diperbesar, jadi berhenti di atasnya
     sisa.push(a)
     bunyi('geser')
     void to(a, { x: side < 0 ? 250 : 1350, y: 420, o: 0.8 }, 700, 'busur')
@@ -158,7 +156,7 @@ export async function soalC(
 
   bunyi('belah')
   burstBehind(p, glu, 260, 260)
-  // Tidak ditunggu, seperti prototype: glukosa terbelah bersamaan dengan letupan dan KRAAK!
+  // Tidak ditunggu: glukosa terbelah bersamaan dengan letupan dan KRAAK!
   void comic(p, 'KRAAK!', glu._x, 310, 'var(--color-hot)', p.world)
 
   glu.cross.remove()
@@ -195,7 +193,6 @@ export async function soalC(
   // Pendamping dari kalimat hitung karbon pamit: di HP ia tertutup kartu.
   usePemutar.setState({ pendamping: null })
 
-  // Tahap Jelaskan
   const x = await mintaJelaskan(p.signal, {
     g: P.g,
     r: P.r,

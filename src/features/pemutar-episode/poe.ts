@@ -21,7 +21,7 @@ export function mintaTebak(
     kartu?: [number, number]
   },
 ): Promise<HasilTebak> {
-  // Putar ulang otomatis: jumlah benar dengan alasan kedua, seperti dragPredict() prototype
+  // Putar ulang otomatis: jumlah benar dengan alasan kedua
   if (kendali.otomatis) {
     const { right, slot } = konfigurasi
     return Promise.resolve({
@@ -104,7 +104,7 @@ export function mintaTebak(
     }
 
     bunyi('muncul')
-    // Pose maskot per tahap seperti poeStep() di prototype
+    // Pose maskot per tahap
     usePemutar.setState({ pose: '04-penasaran', poe: pasangState })
   })
 }
@@ -122,7 +122,7 @@ export function tampilkanAmati(tebakan: number | string, unit = 'ATP') {
   })
 }
 
-// Vonis tebakan di penanda G14; teksTambahan menerangkan yang belum tepat
+// Vonis tebakan; teksTambahan menerangkan yang belum tepat
 export function tandaiAmati(status: 'benar' | 'salah', teksTambahan?: string) {
   usePemutar.setState((s) => {
     if (!s.poe || s.poe.tahap !== 'amati') return s

@@ -63,7 +63,7 @@ export function membran(p: Panggung) {
   const sintase = obj(1320, Y, g)
   sintase.dataset.objek = 'atp-sintase'
   el('image', { href: badan, x: -103.2, y: -115, width: 212.88, height: 425.76 }, sintase)
-  // Pivot C12: badan887×1774, kepala(435,435) pada posisi(-5,885), skala0.24.
+  // Titik putar ATP sintase: gambar 887 × 1774, kepala 435 × 435 di (-5, 885), skala 0,24.
   const rotor = obj(0, 201.8, sintase)
   rotor.dataset.objek = 'kepala-sintase'
   el('image', { href: kepala, x: -104.4, y: -104.4, width: 216, height: 216 }, rotor)

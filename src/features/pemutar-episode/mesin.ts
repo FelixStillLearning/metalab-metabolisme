@@ -1,5 +1,5 @@
-// Mesin gerak adegan episode. Angka durasi, kurva, dan jarak disalin dari prototype desain final;
-// gerak dijalankan GSAP agar semua animasi dan jeda ikut berhenti saat timeline global dijeda.
+// Mesin gerak adegan episode. Gerak dijalankan GSAP supaya semua animasi dan jeda
+// ikut berhenti saat timeline global dijeda.
 import { gsap } from 'gsap'
 import { CustomEase } from 'gsap/CustomEase'
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
@@ -89,7 +89,7 @@ const pasang = (g: Objek, vars: gsap.TweenVars) => gsap.set(g, { ...vars, immedi
 
 export function obj(x: number, y: number, parent: Element): Objek {
   const g = Object.assign(el('g', {}, parent), { _x: x, _y: y, _s: 1, _r: 0, _o: 1 })
-  // Titik putar = titik (0, 0) objek, seperti translate() rotate() scale() di prototype
+  // Titik putar = titik (0, 0) objek
   pasang(g, { svgOrigin: '0 0', x, y })
   return g
 }
@@ -123,7 +123,7 @@ export function hide(g: Objek) {
 const keadaan = (g: Objek) => ({ x: g._x, y: g._y, rotation: g._r, scale: g._s, opacity: g._o })
 
 // Selalu mulai dari nilai _x.._o, bukan dari tampilan sekarang: adegan sering menyiapkan
-// keadaan awal (mis. huruf kecil dan turun) tanpa menggambarnya dulu, seperti prototype.
+// keadaan awal (mis. huruf kecil dan turun) tanpa menggambarnya dulu.
 export async function to(g: Objek, p: Gerak = {}, ms = 700, ease: Kurva = 'pose') {
   const dari = keadaan(g)
   Object.assign(g, {
@@ -182,7 +182,7 @@ export async function shake(p: Panggung, g: Objek, amp = 3.2, ms = 720) {
   lines.remove()
 }
 
-// Garis gerak H01 di belakang objek; gambarnya tebal di kiri, jadi dibalik saat objek ke kanan
+// Garis gerak di belakang objek; gambarnya tebal di kiri, jadi dibalik saat objek ke kanan
 export function speedLines(p: Panggung, g: Objek, dir: number) {
   if (tenangAktif()) return
   const trails = obj(0, 0, g)
@@ -225,7 +225,7 @@ export async function arrive(p: Panggung, g: Objek, x: number, y: number) {
 export async function arc(g: Objek, x: number, y: number, lift: number, ms: number) {
   if (tenangAktif()) return to(g, { x, y }, ms)
   const path = `M${g._x},${g._y} Q${(g._x + x) / 2},${Math.min(g._y, y) - lift} ${x},${y}`
-  // resolution 1: kemajuan mengikuti parameter kurva seperti prototype, bukan kecepatan rata
+  // resolution 1: kemajuan mengikuti parameter kurva, bukan kecepatan rata
   await gsap.to(g, {
     motionPath: { path, resolution: 1 },
     duration: durasi(ms) / 1000,
@@ -275,7 +275,7 @@ export async function comic(
   g.remove()
 }
 
-// Letupan H02 di belakang objek yang terbelah
+// Letupan di belakang objek yang terbelah
 export function burstBehind(p: Panggung, g: Objek, sisi = 160, batasSisi = 180) {
   if (tenangAktif()) return
   sisi = Math.min(sisi, batasSisi)
@@ -301,7 +301,7 @@ export const keLayar = (p: Panggung, x: number, y: number): [number, number] => 
   p.cam._y + y * p.cam._s,
 ]
 
-// Tulisan besar di lapisan efek, seperti kinetic() di prototype
+// Tulisan besar di lapisan efek
 export function kinetik(p: Panggung, x: number, y: number, t: string, size: number, fill: string) {
   const g = obj(x, y, p.fx)
   const e = teks(g, 0, 0, t, size, fill, 400)

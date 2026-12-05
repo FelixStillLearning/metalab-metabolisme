@@ -11,7 +11,7 @@ import { usePemutar } from '../../stores/pemutar'
 
 const GAMBAR_TAHAP = { tebak: tahapTebak, amati: tahapAmati, jelaskan: tahapJelaskan }
 
-// Tanda H08/H09 di depan kalimat vonis
+// Tanda di depan kalimat vonis
 const Tanda = ({ tepat }: { tepat: boolean }) => (
   <img className="poe-tanda" src={tepat ? centang : silang} alt="" width={24} height={24} />
 )
@@ -41,7 +41,7 @@ export function PoeAdegan() {
   const { poe, dijeda } = usePemutar()
   const pertama = useRef<HTMLButtonElement>(null)
   const tanggapan = useRef<HTMLDivElement>(null)
-  // Seret token seperti dragPredict() prototype; posisi dalam satuan adegan 1600x900
+  // Seret token; posisi dalam satuan adegan 1600x900
   const wadahToken = useRef<HTMLDivElement>(null)
   const tarik = useRef<{ i: number; x0: number; y0: number; geser: boolean } | null>(null)
   const abaikanKlik = useRef(false)
@@ -81,7 +81,7 @@ export function PoeAdegan() {
 
   return (
     <div className="pemutar-poe" aria-label="Aktivitas POE">
-      {/* Chip tahap G07: satu gambar per tahap aktif; teksnya untuk pembaca layar */}
+      {/* Chip tahap: satu gambar per tahap aktif; teksnya untuk pembaca layar */}
       <div className="poe-steps" aria-label="Tahap POE">
         <img src={GAMBAR_TAHAP[poe.tahap]} alt="" width={360} height={60} />
         {langkah.map((l, i) => (

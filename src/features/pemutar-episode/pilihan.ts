@@ -8,7 +8,7 @@ export function mintaPilihan(
   benar: number,
   salah: (index: number) => void | Promise<void>,
 ) {
-  // Putar ulang otomatis langsung memakai jawaban benar, seperti quickPick() prototype
+  // Putar ulang otomatis langsung memakai jawaban benar
   if (kendali.otomatis) return Promise.resolve()
   return new Promise<void>((selesai, gagal) => {
     let aktif = true
@@ -71,9 +71,9 @@ export function mintaPilihan(
   })
 }
 
-// Ketuk tiap objek satu per satu, urutan bebas, seperti tapEach() di prototype.
+// Ketuk tiap objek satu per satu, urutan bebas.
 // ketuk(i) dijalankan sekali per sasaran; selesai setelah semua ketukan selesai.
-// Pengecoh (ketuk kumpulkan, soal g prototype) tidak terkumpul: salah(i) memberi umpan balik.
+// Pengecoh tidak terkumpul: salah(i) memberi umpan balik.
 export async function mintaKetukSemua(
   signal: AbortSignal,
   judul: string,
