@@ -367,7 +367,6 @@
   aspect-ratio: auto;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: start;
-  background-size: cover;
 }
 .episode-0-hasil .hasil-sisi {
   overflow: visible;
