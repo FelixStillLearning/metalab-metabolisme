@@ -235,6 +235,8 @@ async function poe(p: Panggung, k: PoeE4, amati: () => Promise<void>) {
       [850, 620],
     ],
     slot: () => [400, 450],
+    // Kartu sedikit ke kanan agar kompleks IV (x 1000) tidak tertutup saat memilih kompleks
+    ...(k === 'c' && { kartu: [65, 20] as [number, number] }),
   })
   tampilkanAmati(isi.zat[v.g])
   await amati()
@@ -457,7 +459,8 @@ function teksSel(parent: Element, x: number, y: number, teks: string) {
     { 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 700, fill: 'var(--color-ink)' },
     parent,
   )
-  const kata = teks.split(' ')
+  // Pecah di koma lebih dulu agar satu zat tidak terbelah ke dua baris
+  const kata = teks.includes(',') ? teks.split(/(?<=,) /) : teks.split(' ')
   const baris: string[] = ['']
   for (const k of kata) {
     if ((baris.at(-1)! + ' ' + k).length > 18) baris.push(k)
