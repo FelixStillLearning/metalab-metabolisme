@@ -789,6 +789,15 @@
   width: min(66%, 900px);
 }
 
+/* Selama kartu lengkapi tampil, molekul adegan disembunyikan agar tidak mengintip di belakang kartu */
+[data-adegan],
+[data-lapisan='fx'] {
+  transition: opacity 0.25s ease;
+}
+.pemutar-panggung:has(.pemutar-lengkapi) :is([data-adegan], [data-lapisan='fx']) {
+  opacity: 0;
+}
+
 .pemutar-panggung:has(.pemutar-lengkapi) .pemutar-narator {
   --pendamping: clamp(128px, 12cqw, 200px);
 }
