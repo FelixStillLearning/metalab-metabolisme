@@ -126,10 +126,17 @@
 .e0-molekul > b {
   font: 700 clamp(12px, 1.2cqw, 19px)/1.2 var(--font-body);
 }
+/* Di tengah cincin karbon, agar tinggi bagan tidak berubah */
 .e0-rangka {
-  margin-top: -3px;
-  font: 600 clamp(10px, 0.9cqw, 15px)/1.2 var(--font-body);
-  opacity: 0.8;
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 0.9em);
+  translate: -50% -50%;
+  white-space: nowrap;
+  text-align: center;
+  font: 700 clamp(9px, 0.8cqw, 13px)/1.1 var(--font-body);
+  opacity: 0.85;
+  pointer-events: none;
 }
 .e0-tambah {
   position: absolute;

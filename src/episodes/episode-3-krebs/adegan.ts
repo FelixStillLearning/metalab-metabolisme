@@ -191,14 +191,15 @@ async function bahan(p: Panggung) {
   await Promise.all([
     to(a.g, { x: 730, y: 410 }, 1400, 'kamera'),
     to(b.g, { x: 880, y: 410 }, 1400, 'kamera'),
-    to(air, { x: 800, y: 460, o: 0 }, 1400),
+    to(air, { x: 800, y: 495, o: 0 }, 1400),
   ])
   air.remove()
   const kx = a.g._x + a.badan._x + k._x
   const ky = a.g._y + a.badan._y + k._y
   p.world.append(k)
   await to(k, { x: kx, y: ky }, 0)
-  const sitrat = rangka(p, 6, 'Sitrat', 800, 460)
+  // Cukup rendah agar label Sitrat tidak menempel di bawah kartu soal 8 tahap
+  const sitrat = rangka(p, 6, 'Sitrat', 800, 495)
   sitrat.atom.forEach((c) => c.remove())
   sitrat.ikatan.replaceChildren()
   sitrat.atom.splice(0, 6, ...a.atom, ...b.atom)

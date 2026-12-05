@@ -1,4 +1,5 @@
 import { expect, type Page } from '@playwright/test'
+import { skalaLayar } from './skala.js'
 
 // Latar lebar di belakang panggung sejajar dengan latar adegan dan menutup seluruh layar,
 // jadi layar yang lebih lebar atau lebih tinggi dari 16:9 tidak menyisakan bilah polos.
@@ -7,9 +8,12 @@ export async function latarMemenuhiLayar(page: Page, nama: string) {
   await expect(lapisan).toHaveCSS('background-image', new RegExp(`latar-${nama}-lebar`))
   await expect(lapisan).toHaveCSS('opacity', '1')
   const gambar = (await page.locator(`[data-latar="${nama}"] image`).boundingBox())!
+  const k = await skalaLayar(page)
   const [lebar, tinggi] = (await lapisan.evaluate((el) => getComputedStyle(el).backgroundSize))
     .split(' ')
     .map(parseFloat)
+    // background-size dihitung dalam ukuran pemutar sebelum diperkecil
+    .map((n) => n * k)
   const layar = page.viewportSize()!
   expect(Math.abs(lebar - gambar.width)).toBeLessThan(1)
   expect(Math.abs(tinggi - gambar.height)).toBeLessThan(1)

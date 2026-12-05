@@ -144,7 +144,7 @@ export default function HasilEpisode2() {
       }}
       rute={{ episode: '/episode/2', lanjut: '/episode/2/penutup' }}
       narasi={{
-        id: 'e2-hasil',
+        id: 'e2-hasil-01',
         teks: 'Ini bagan dekarboksilasimu. Bandingkan tebakan awal dengan hasil pengamatan dan jelaskan ke mana keenam karbon berpindah.',
       }}
     />
