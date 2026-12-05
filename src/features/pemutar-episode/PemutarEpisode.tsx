@@ -1,5 +1,5 @@
 import { gsap } from 'gsap'
-import { ArrowLeft, Pause, Play, Settings } from 'lucide-react'
+import { ArrowLeft, Maximize, Pause, Play, Settings } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useReducedMotion } from 'motion/react'
 import { Link } from 'react-router'
@@ -305,6 +305,16 @@ function PemutarEpisode({
             judul
           )}
         </span>
+        {document.fullscreenEnabled && (
+          <button
+            type="button"
+            className="pemutar-ib"
+            aria-label="Layar penuh (F)"
+            onClick={layarPenuh}
+          >
+            <Maximize aria-hidden="true" />
+          </button>
+        )}
         <button
           ref={tombolPengaturan}
           type="button"
@@ -327,7 +337,6 @@ function PemutarEpisode({
       <PanelPengaturan
         buka={panelBuka}
         tutup={() => aturPanel(false)}
-        layarPenuh={layarPenuh}
         bab={bab}
         status={status}
         saklarPertama={saklarPertama}

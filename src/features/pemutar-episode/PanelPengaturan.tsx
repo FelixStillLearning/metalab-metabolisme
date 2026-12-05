@@ -1,4 +1,4 @@
-import { Maximize, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { useEffect, type RefObject } from 'react'
 import { tenangAktif, usePengaturan, type KunciSaklar } from '../../stores/pengaturan'
 import type { Bab, StatusBab } from './PemutarEpisode'
@@ -21,14 +21,13 @@ const balik = (kunci: KunciSaklar) => usePengaturan.getState().atur(kunci, !nila
 type Props = {
   buka: boolean
   tutup: () => void
-  layarPenuh: () => void
   bab: Bab[]
   status: StatusBab[]
   saklarPertama: RefObject<HTMLInputElement | null>
 }
 
 // Panel dari kanan; video berhenti selama terbuka (diatur PemutarEpisode)
-function PanelPengaturan({ buka, tutup, layarPenuh, bab, status, saklarPertama }: Props) {
+function PanelPengaturan({ buka, tutup, bab, status, saklarPertama }: Props) {
   // Berlangganan seluruh store agar saklar ikut berubah saat ditekan lewat keyboard
   usePengaturan()
 
@@ -79,10 +78,6 @@ function PanelPengaturan({ buka, tutup, layarPenuh, bab, status, saklarPertama }
           <VolumeSuara />
         </div>
       </div>
-      <button type="button" className="pemutar-tombol-panel" onClick={layarPenuh}>
-        <Maximize aria-hidden="true" className="size-[18px]" />
-        Layar penuh <kbd aria-hidden="true">F</kbd>
-      </button>
       <section className="pemutar-bab-panel">
         <h3>Soal di episode ini</h3>
         <ol className="pemutar-daftar-bab">
