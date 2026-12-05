@@ -795,7 +795,8 @@
   transition: opacity 0.25s ease;
 }
 .pemutar-panggung:has(.pemutar-lengkapi) :is([data-adegan], [data-lapisan='fx']) {
-  opacity: 0;
+  /* GSAP menulis opacity langsung di elemen kamera; tanpa !important aturan ini kalah */
+  opacity: 0 !important;
 }
 
 .pemutar-panggung:has(.pemutar-lengkapi) .pemutar-narator {
