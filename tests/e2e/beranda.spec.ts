@@ -28,9 +28,7 @@ test('beranda menampilkan judul, logo, dan gambar sel', async ({ page }) => {
   }
 })
 
-test('latar lembaran kertas generated dengan teks gelap, partikel, dan glukosa', async ({
-  page,
-}) => {
+test('latar lembaran kertas dengan teks gelap, partikel, dan glukosa', async ({ page }) => {
   await page.goto('/')
   const latar = await page.locator('main').evaluate((el) => getComputedStyle(el).backgroundImage)
   expect(latar).toMatch(/^url\(.*latar-beranda.*\.webp/)
