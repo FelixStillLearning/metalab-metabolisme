@@ -375,8 +375,11 @@ test('jawaban mengisi kotak saat narasi pertanyaan masih berjalan dan petunjuk d
   await expect(page.locator('[data-isian="nama"]')).toHaveAttribute('data-aktif', 'true')
   const panduan = (await page.locator('.pemutar-panduan').boundingBox())!
   const bilah = (await page.locator('.pemutar-bilah').boundingBox())!
-  expect(panduan.y).toBeGreaterThanOrEqual(bilah.y + bilah.height)
-  expect(Math.abs(panduan.x - bilah.x)).toBeLessThan(8)
+  // Petunjuk di kanan atas, sejajar bilah kontrol dengan jarak tepi yang sama
+  const lebar = await page.evaluate(() => innerWidth)
+  expect(Math.abs(panduan.y - bilah.y)).toBeLessThan(8)
+  expect(Math.abs(lebar - panduan.x - panduan.width - bilah.x)).toBeLessThan(8)
+  expect(panduan.x).toBeGreaterThan(bilah.x + bilah.width)
 
   const posisiAwal = (await page.locator('.e0-reaksi').boundingBox())!.y
   await pilihan.click()

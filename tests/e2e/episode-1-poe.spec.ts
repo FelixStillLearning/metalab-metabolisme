@@ -343,8 +343,9 @@ for (const n of [1, 2, 3]) {
       const petunjuk = await kotak(page, '.pemutar-panduan')
       expect(bertumpuk(kartu, petunjuk), pesan).toBe(false)
       const kontrol = await kotak(page, '.pemutar-bilah')
-      expect(Math.abs(petunjuk.x - kontrol.x), pesan).toBeLessThan(2)
-      expect(petunjuk.y, pesan).toBeGreaterThanOrEqual(kontrol.y + kontrol.height)
+      // Petunjuk di kanan atas, sejajar bilah kontrol dengan jarak tepi yang sama
+      expect(Math.abs(width - petunjuk.x - petunjuk.width - kontrol.x), pesan).toBeLessThan(2)
+      expect(Math.abs(petunjuk.y - kontrol.y), pesan).toBeLessThan(2)
       await expect(page.locator('.poe-card-explain .poe-reasons')).toHaveCSS(
         'flex-direction',
         'column',
