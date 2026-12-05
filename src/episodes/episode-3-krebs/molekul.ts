@@ -15,13 +15,15 @@ export function label(parent: Element, x: number, y: number, value: string, size
   g.setAttribute('transform', `translate(${x} ${y})`)
   return g
 }
+// Pusat dan skala roda siklus Krebs; nomor tahap, model samping, dan sasaran ketuk ikut ini
+export const RODA = { x: 560, y: 440, s: 1.15 }
 export const posisi = (i: number): [number, number] => {
   const a = -Math.PI / 2 + (i * Math.PI) / 4
-  return [500 + Math.cos(a) * 120, 450 + Math.sin(a) * 120]
+  return [RODA.x + Math.cos(a) * 120 * RODA.s, RODA.y + Math.sin(a) * 120 * RODA.s]
 }
 export const posisiSamping = (i: number): [number, number] => {
   const a = -Math.PI / 2 + (i * Math.PI) / 4
-  return [500 + Math.cos(a) * 215, 450 + Math.sin(a) * 215]
+  return [RODA.x + Math.cos(a) * 232, RODA.y + Math.sin(a) * 232]
 }
 export function garisTahap(p: Panggung, tahap: number) {
   const [x1, y1] = posisi(tahap - 1)
@@ -46,10 +48,11 @@ export function garisTahap(p: Panggung, tahap: number) {
   })
 }
 export function rodaKrebs(p: Panggung) {
-  const g = obj(500, 450, p.world)
+  const g = obj(RODA.x, RODA.y, p.world)
   g.dataset.objek = 'roda-krebs'
-  el('image', { href: roda, x: -160, y: -160, width: 320, height: 320 }, g)
-  const penanda = hide(obj(0, -75, g))
+  const r = 160 * RODA.s
+  el('image', { href: roda, x: -r, y: -r, width: 2 * r, height: 2 * r }, g)
+  const penanda = hide(obj(0, -75 * RODA.s, g))
   penanda.dataset.objek = 'penanda-roda'
   el('circle', { r: 9, fill: '#ed8877', stroke: 'var(--color-ink)', 'stroke-width': 2 }, penanda)
   return {
@@ -60,7 +63,7 @@ export function rodaKrebs(p: Panggung) {
         garis.dataset.aktif = String(garis.dataset.garisTahap === String(i + 1))
       })
       const a = -Math.PI / 2 + (i * Math.PI) / 4
-      return to(penanda, { x: Math.cos(a) * 75, y: Math.sin(a) * 75, o: 1 }, 350)
+      return to(penanda, { x: Math.cos(a) * 75 * RODA.s, y: Math.sin(a) * 75 * RODA.s, o: 1 }, 350)
     },
   }
 }

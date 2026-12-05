@@ -103,8 +103,9 @@ export function strip(
 }
 
 export function label(parent: Element, x: number, y: number, value: string, size = 22) {
-  const group = el('g', { transform: `translate(${x} ${y}) rotate(${jitter(1.6)})` }, parent)
-  const w = value.length * size * 0.57 + 24
+  const group = el('g', { transform: `translate(${x} ${y})` }, parent)
+  // Huruf kapital lebih lebar dari huruf kecil
+  const w = [...value].reduce((n, c) => n + (/[A-Z]/.test(c) ? 0.72 : 0.57), 0) * size + 24
   const h = size * 1.7
   cut(
     group,

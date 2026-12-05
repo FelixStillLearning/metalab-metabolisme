@@ -45,6 +45,7 @@ import {
   simpanTahap,
   garisTahap,
   posisiSamping,
+  RODA,
   gambar,
   lepasCo2,
   posisi,
@@ -270,13 +271,13 @@ async function poe(p: Panggung, k: PoeE3, amati: () => Promise<void>) {
     reasons: isi.alasan,
     right: 1,
     zat: isi.zat.map((teks) => ({ teks })),
-    zone: { x: 500, y: 450, w: 180, h: 180, name: 'roda siklus Krebs' },
+    zone: { x: RODA.x, y: RODA.y, w: 180 * RODA.s, h: 180 * RODA.s, name: 'roda siklus Krebs' },
     supply: [
       [850, 300],
       [850, 460],
       [850, 620],
     ],
-    slot: () => [500, 450],
+    slot: () => [RODA.x, RODA.y],
   })
   tampilkanAmati(isi.zat[pilihan.g])
   await amati()
@@ -434,7 +435,7 @@ async function tempatkan(p: Panggung, roda: Roda) {
   for (const z of ZAT) {
     bab(z.k)
     const href = { 'H₂O': h2o, ATP: atp, NADH: nadh, 'FADH₂': fadh2 }[z.nama]
-    const token = gambar(p.fx, href, 1100, 230, 180, 90)
+    const token = gambar(p.fx, href, 1100, 400, 180, 90)
     label(token, 0, 75, z.nama, 26)
     await say(
       p,
@@ -451,7 +452,7 @@ async function tempatkan(p: Panggung, roda: Roda) {
       })),
       async (i) => {
         await roda.aktif(i)
-        const g = gambar(p.fx, href, 1100, 230, 100, 50)
+        const g = gambar(p.fx, href, 1100, 400, 100, 50)
         g.dataset.penandaTahap = String(i + 1)
         const [x, y] = posisi(i)
         await arc(g, x, y, 90, 650)
@@ -499,7 +500,7 @@ async function duaPutaran(p: Panggung, roda: Roda) {
   for (let k = 0; k < 2; k++) {
     lingkup.querySelector('text')!.textContent = `Putaran ${k + 1} mulai`
     bunyi('geser')
-    await to(asetil[k], { x: 500, y: 480, o: 0 }, 800)
+    await to(asetil[k], { x: RODA.x, y: RODA.y + 30, o: 0 }, 800)
     for (let i = 0; i < 8; i++) {
       await roda.aktif(i)
       lingkup.querySelector('text')!.textContent = `Putaran ${k + 1} · tahap ${i + 1}`
