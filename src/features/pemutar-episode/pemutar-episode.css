@@ -722,6 +722,18 @@
     stretch;
 }
 
+/* Salinan 1px lebih kecil menutup celah antarpotongan border-image (lihat .tombol-utama). */
+.pemutar-pilihan::after,
+.chip::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -2;
+  pointer-events: none;
+  border-image: url('../../assets/images/interaksi-tombol-pilihan.webp') 0 90 0 90 fill / 0 14px
+    stretch;
+}
+
 @media (hover: hover) {
   :is(.pemutar-pilihan, .chip):hover:not(:disabled, [aria-pressed='true']) {
     filter: drop-shadow(0 3px 0 #0d25264d);
@@ -734,7 +746,9 @@
 }
 
 :is(.pemutar-pilihan, .chip)[aria-pressed='true']::before,
-:is(.pemutar-pilihan, .chip):active:not(:disabled)::before {
+:is(.pemutar-pilihan, .chip)[aria-pressed='true']::after,
+:is(.pemutar-pilihan, .chip):active:not(:disabled)::before,
+:is(.pemutar-pilihan, .chip):active:not(:disabled)::after {
   filter: brightness(0.35) sepia(1) saturate(4) hue-rotate(175deg);
 }
 
