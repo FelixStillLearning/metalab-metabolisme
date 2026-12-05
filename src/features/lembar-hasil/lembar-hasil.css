@@ -222,6 +222,13 @@
   flex-wrap: wrap;
   gap: 0.7cqw;
   margin-top: auto;
+  /* Lembar yang panjang (E4) digulir di kolom ini; tombol tetap terlihat di bawah */
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding-top: 1.2cqw;
+  /* Warna kertas latar-hasil, bukan --color-paper yang lebih terang */
+  background: linear-gradient(to bottom, transparent, #f3e5cc 1.2cqw);
 }
 
 .hasil-aksi > * {
