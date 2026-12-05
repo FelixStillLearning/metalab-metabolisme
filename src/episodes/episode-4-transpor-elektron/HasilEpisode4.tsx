@@ -84,6 +84,10 @@ export default function HasilEpisode4() {
           aria-label="Bagan dan jawaban Aktivitas 1.10–1.11"
         >
           <Rantai />
+          {/* Judul di luar wadah geser agar tidak ikut tergeser dan terpotong di HP tegak */}
+          <p className="e4-tabel-judul" aria-hidden="true">
+            Aktivitas 1.11 · Perbandingan empat tahap
+          </p>
           <div
             className="e4-tabel-scroll"
             tabIndex={0}

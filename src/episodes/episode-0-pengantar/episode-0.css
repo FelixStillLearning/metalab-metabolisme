@@ -126,6 +126,11 @@
 .e0-molekul > b {
   font: 700 clamp(12px, 1.2cqw, 19px)/1.2 var(--font-body);
 }
+.e0-rangka {
+  margin-top: -3px;
+  font: 600 clamp(10px, 0.9cqw, 15px)/1.2 var(--font-body);
+  opacity: 0.8;
+}
 .e0-tambah {
   position: absolute;
   left: -14px;

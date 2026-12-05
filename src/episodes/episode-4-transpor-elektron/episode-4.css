@@ -129,9 +129,20 @@
   min-width: 720px;
   font-size: 15px;
 }
-.e4-tabel caption {
+.e4-tabel caption,
+.e4-tabel-judul {
   padding: 12px;
   font-weight: 700;
+  text-align: center;
+}
+/* Di lembar layar judul tampil sebagai .e4-tabel-judul; caption tetap dibaca pembaca layar */
+.e4-tabel-scroll caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .e4-tabel th,
 .e4-tabel td {
