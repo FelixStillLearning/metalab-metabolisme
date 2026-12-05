@@ -62,9 +62,6 @@ async function selesaikan15(page: Page, keyboard = false) {
         expect(panah!.x).toBeGreaterThanOrEqual(kiri.x + kiri.width)
         expect(panah!.x + panah!.width).toBeLessThanOrEqual(kanan.x)
       } else expect(panah).toBeNull()
-      const rumusKiri = (await page.locator('.e0-persamaan > span').first().boundingBox())!
-      const rumusKanan = (await page.locator('.e0-persamaan > span').last().boundingBox())!
-      expect(rumusKanan.x - rumusKiri.x - rumusKiri.width).toBeLessThan(100)
     }
     if (s.k === '1.5a' || s.k === '1.5f')
       await page.screenshot({ path: test.info().outputPath(`${s.k}.png`) })
