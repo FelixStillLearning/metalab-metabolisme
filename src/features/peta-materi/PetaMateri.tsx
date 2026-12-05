@@ -181,10 +181,6 @@ function PetaMateri() {
                   </li>
                 ))}
               </ol>
-              <p className="font-bold text-pretty">
-                Glukosa → 2 asam piruvat → 2 asetil KoA → NADH, FADH<sub>2</sub>, CO<sub>2</sub> →
-                34 ATP + H<sub>2</sub>O
-              </p>
             </div>
           </Collapsible.Panel>
         </Collapsible.Root>
