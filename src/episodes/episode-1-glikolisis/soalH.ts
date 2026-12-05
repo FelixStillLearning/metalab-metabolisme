@@ -58,13 +58,13 @@ export async function soalH(p: Panggung, piruvat: Objek[]) {
   useJawaban.getState().catat('h', kalimat)
 
   p.fx.replaceChildren()
-  const k = hide(kinetik(p, 800, 350, 'GLIKOLISIS', 72, 'var(--color-paper)'))
+  const k = hide(kinetik(p, 800, 290, 'GLIKOLISIS', 72, 'var(--color-paper)'))
   p.world.append(...piruvat)
   piruvat.forEach(hide)
   bunyi('muncul')
   await Promise.all([
     to(k, { o: 1 }, 600),
-    ...piruvat.map((r, i) => to(r, { x: 800, y: 500 + i * 160, s: 0.9, o: 1 }, 600)),
+    ...piruvat.map((r, i) => to(r, { x: 800, y: 420 + i * 150, s: 0.85, o: 1 }, 600)),
   ])
   await say(p, 'e1-h-03', { pendamping: '07-bangga' })
   // Kedua piruvat bergerak ke kanan sambil memudar sampai hilang.
