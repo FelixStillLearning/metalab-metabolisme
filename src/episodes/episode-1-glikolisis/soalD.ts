@@ -38,20 +38,13 @@ export async function soalD(p: Panggung, [m1, m2]: [Separuh, Separuh]) {
     ph.label = label(ph, ph.side * 75, 138, 'PGAL · 3 C', 20)
   }
   const tempat = p.svg.querySelector<Objek>('[data-objek="label-sitosol"]')!
-  const hp = matchMedia('(max-height: 500px) and (orientation: landscape)').matches
-  // Desktop lebih ke kiri; di HP atom C tetap di luar popup petunjuk.
-  const geser = hp ? 0 : 160
+  const geser = 160
   bunyi('geser')
   await Promise.all([
     camTo(p, 1000, 460, 1.15, 1100),
     to(m1, { x: 1055 - geser }, 1100),
     to(m2, { x: 905 - geser }, 1100),
   ])
-  if (hp) {
-    const [x, y] = keLayar(p, 1270, 125)
-    await to(tempat, { x, y }, 0)
-    tempat.style.display = 'inline'
-  }
   await say(p, 'e1-d-01')
 
   // Dua elektron muncul dekat PGAL masing-masing, lalu bergerak menuju NAD+.

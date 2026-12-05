@@ -3,7 +3,7 @@
 }
 
 .volume-panel {
-  width: min(280px, calc(100vw - 24px));
+  width: min(280px, calc(var(--layar-l, 100vw) - 24px));
   padding: 20px;
   border: 2px solid var(--color-ink);
   border-radius: 10px;

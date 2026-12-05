@@ -1,12 +1,13 @@
 import { gsap } from 'gsap'
 import { ArrowLeft, Maximize, Pause, Play, Settings } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useReducedMotion } from 'motion/react'
 import { Link } from 'react-router'
 import logo from '../../assets/images/logo-metalab.webp'
 import organelMitokondria from '../../assets/images/organel-mitokondria.webp'
 import ikonPutarHp from '../../assets/images/ui-putar-hp.webp'
 import TombolSuara from '../../components/TombolSuara'
+import { useSkalaHp } from '../../hooks/useSkalaHp'
 import { bunyi, musik } from '../../lib/suara'
 import { usePemutar } from '../../stores/pemutar'
 import { usePengaturan } from '../../stores/pengaturan'
@@ -144,6 +145,8 @@ function PemutarEpisode({
     if (panelBuka) saklarPertama.current?.focus()
   }, [panelBuka])
 
+  const skala = useSkalaHp()
+
   const aturPanel = (buka: boolean) => {
     setPanelBuka(buka)
     if (buka) {
@@ -228,7 +231,13 @@ function PemutarEpisode({
   )
 
   return (
-    <div className="pemutar" data-dijeda={dijeda || undefined} data-tenang={diam || undefined}>
+    <div
+      className="pemutar"
+      data-skala={skala ? '' : undefined}
+      style={skala ? ({ '--skala': skala } as CSSProperties) : undefined}
+      data-dijeda={dijeda || undefined}
+      data-tenang={diam || undefined}
+    >
       {latarLebar && (
         <div className="pemutar-latar" style={{ backgroundImage: `url(${latarLebar})` }} />
       )}

@@ -144,12 +144,12 @@
   display: grid;
   gap: 16px;
   padding: 16px;
-  font-size: clamp(16px, 1.15vw, 20px);
+  font-size: clamp(16px, calc(var(--layar-l, 100vw) * 0.0115), 20px);
 }
 .e4-jawaban p {
   margin-top: 4px;
 }
-@media (max-width: 760px), (max-height: 500px) {
+@media (max-width: 760px) {
   .episode-4 .pemutar-sampul-aksi {
     flex-wrap: nowrap;
   }
@@ -161,7 +161,7 @@
     --maskot: 88px;
   }
   .episode-4 .pemutar-panduan {
-    width: min(220px, 34vw);
+    width: min(220px, calc(var(--layar-l, 100vw) * 0.34));
   }
   .episode-4 .pemutar-panduan-kartu {
     font-size: 12px;

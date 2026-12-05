@@ -21,6 +21,24 @@
   background: url('../../assets/images/latar-hasil.webp') center / 100% 100% no-repeat;
 }
 
+/* HP miring: lembar disusun setinggi 720px seperti laptop lalu diperkecil pas ke layar.
+   --skala diisi LembarHasil. */
+.hasil-halaman[data-skala] {
+  position: fixed;
+  inset: 0;
+  overflow: hidden auto;
+}
+/* Lembar yang lebih tinggi dari layar (E0) tetap bisa digulir */
+.hasil-halaman[data-skala] .hasil {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(calc(100vw / var(--skala)), 1280px);
+  translate: -50% 0;
+  scale: var(--skala);
+  transform-origin: top center;
+}
+
 .hasil-kepala {
   grid-column: 2;
 }
@@ -281,7 +299,7 @@
 }
 
 /* HP (tegak, juga miring): satu kolom yang digulir, latar kertas krem versi tegak */
-@media (max-width: 760px), (max-height: 500px) {
+@media (max-width: 760px) {
   .hasil {
     width: 100%;
     aspect-ratio: auto;
@@ -382,17 +400,6 @@
     font-size: 15px;
   }
 }
-
-/* HP miring: bagan setinggi layar, tidak selebar layar */
-@media (max-height: 500px) and (orientation: landscape) {
-  .hasil-bagan > svg {
-    justify-self: center;
-    width: auto;
-    max-width: 100%;
-    height: 85dvh;
-  }
-}
-
 /* Versi cetak untuk guru */
 .hasil-cetak {
   display: none;

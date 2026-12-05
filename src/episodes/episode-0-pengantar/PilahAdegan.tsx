@@ -208,8 +208,11 @@ export default function PilahAdegan() {
                 onPointerMove={(e) => {
                   const a = awal.current
                   if (a?.id === e.pointerId && !dijeda) {
-                    e.currentTarget.style.transform = `translate(${e.clientX - a.x}px, ${e.clientY - a.y}px)`
-                    e.currentTarget.dataset.seret = 'true'
+                    // Pemutar diperkecil di HP: geseran jari dibagi skalanya
+                    const el = e.currentTarget
+                    const k = el.offsetWidth / el.getBoundingClientRect().width || 1
+                    el.style.transform = `translate(${(e.clientX - a.x) * k}px, ${(e.clientY - a.y) * k}px)`
+                    el.dataset.seret = 'true'
                   }
                 }}
                 onPointerUp={lepas}
