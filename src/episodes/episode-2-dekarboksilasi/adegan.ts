@@ -382,7 +382,6 @@ async function oksidasi(p: Panggung, molekul: Piruvat[]) {
   label(p.fx, 550, 210, '2 · Oksidasi → NADH', 24).dataset.objek = 'judul-tahap'
   const petunjuk = obj(0, 0, p.world)
   petunjuk.dataset.objek = 'petunjuk-elektron'
-  label(petunjuk, 710, 280, 'Elektron → pembawa ?', 24)
   for (const y of [400, 590]) {
     el(
       'path',
@@ -399,7 +398,11 @@ async function oksidasi(p: Panggung, molekul: Piruvat[]) {
     elektron(petunjuk, 690, y)
   }
   bunyi('muncul')
-  await to(hide(petunjuk), { o: 1 }, 450)
+  // CO₂ tahap sebelumnya tertutup kartu tebakan di kanan: disembunyikan sampai Amati
+  await Promise.all([
+    to(hide(petunjuk), { o: 1 }, 450),
+    ...molekul.map((m) => to(m.karboksil, { o: 0 }, 450)),
+  ])
   await say(p, 'oksidasi', '04-penasaran')
   const nadh: ReturnType<typeof badge>[] = []
   await poe(p, 'b·2', async (pilihan) => {
@@ -409,7 +412,7 @@ async function oksidasi(p: Panggung, molekul: Piruvat[]) {
     await Promise.all(
       molekul.flatMap((m, i) => [
         to(m.asetil, { x: 430, y: 330 + i * 200 }, 600),
-        to(m.karboksil, { y: 330 + i * 200 }, 600),
+        to(m.karboksil, { y: 330 + i * 200, o: 1 }, 600),
       ]),
     )
     await camTo(p, 700, 420, 1.2, 850)

@@ -235,6 +235,8 @@ async function poe(p: Panggung, k: PoeE4, amati: () => Promise<void>) {
       [850, 620],
     ],
     slot: () => [400, 450],
+    // Kartu sedikit ke kanan agar kompleks IV (x 1000) tidak tertutup saat memilih kompleks
+    ...(k === 'c' && { kartu: [65, 20] as [number, number] }),
   })
   tampilkanAmati(isi.zat[v.g])
   await amati()
