@@ -74,6 +74,9 @@ export default function PilahAdegan() {
       return
     }
     const ke = tujuan.getBoundingClientRect()
+    // Di HP pemutar diperkecil (--skala); salinan di body digambar seukuran asli lalu diperkecil sama
+    const k = parseFloat(getComputedStyle(tujuan).getPropertyValue('--skala')) || 1
+    const akhir = Math.min(1, ke.width / dari.width)
     const keping = document.createElement('div')
     keping.className = 'e0-kartu-ciri e0-kartu-terbang'
     keping.textContent = soal.kartu[i]
@@ -81,16 +84,18 @@ export default function PilahAdegan() {
     Object.assign(keping.style, {
       left: `${dari.x}px`,
       top: `${dari.y}px`,
-      width: `${dari.width}px`,
-      height: `${dari.height}px`,
+      width: `${dari.width / k}px`,
+      height: `${dari.height / k}px`,
     })
+    if (k !== 1) keping.style.setProperty('--layar-l', `calc(100vw / ${k})`)
     document.body.append(keping)
     terbang.current = keping
     setMelayang(i)
+    gsap.set(keping, { transformOrigin: '0 0', scale: k })
     gsap.to(keping, {
-      x: ke.x + ke.width / 2 - dari.x - dari.width / 2,
-      y: ke.y + ke.height / 2 - dari.y - dari.height / 2,
-      scale: Math.min(1, ke.width / dari.width),
+      x: ke.x + ke.width / 2 - (dari.width * akhir) / 2 - dari.x,
+      y: ke.y + ke.height / 2 - (dari.height * akhir) / 2 - dari.y,
+      scale: k * akhir,
       opacity: 0.45,
       duration: durasi(360) / 1000,
       ease: 'keluar',
