@@ -3,7 +3,9 @@
   display: none;
 }
 .episode-0 .pemutar-soal {
-  width: min(76%, 1000px);
+  /* Digeser ke kanan agar tepi kiri kartu tidak menutupi maskot */
+  left: 54%;
+  width: min(70%, 920px);
   bottom: 20%;
   padding: 20px 28px;
 }
@@ -793,11 +795,9 @@
   padding: 3px;
   text-align: left;
 }
+/* Satu baris per jawaban agar kelima baris selesai di atas maskot */
 .e0-riwayat li {
-  padding: 8px 16px;
-  min-height: 44px;
-  display: grid;
-  gap: 2px;
+  padding: 5px 14px;
   border-image: url('../../assets/images/interaksi-sel-tabel-terisi.webp') 100 200 fill / 10px 18px
     stretch;
   color: var(--color-ink);
@@ -805,6 +805,9 @@
 }
 .e0-riwayat li > b {
   font-size: 0.85em;
+}
+.e0-riwayat li > b::after {
+  content: ': ';
 }
 .e0-riwayat:focus-visible {
   outline: 3px solid var(--color-accent);
