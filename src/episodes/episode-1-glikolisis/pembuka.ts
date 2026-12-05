@@ -1,6 +1,5 @@
 // Pembuka Episode 1: sel utuh, glukosa masuk, penanda menunjuk mitokondria lalu sitoplasma,
-// kemudian panel zoom membawa kamera ke panggung sitosol. Gerak sel, glukosa, dan kamera dari
-// intro() prototype; penanda dan panel zoom tambahan dari rancangan episode.
+// kemudian panel zoom membawa kamera ke panggung sitosol.
 import gambarLatar from '../../assets/images/latar-sitosol-lebar.webp'
 import gambarPanel from '../../assets/images/organel-panel-zoom.webp'
 import gambarPenanda from '../../assets/images/organel-penanda-zoom.webp'
@@ -21,9 +20,9 @@ import { bunyi } from '../../lib/suara'
 import { glukosa } from './molekul'
 import { say } from './naskah'
 
-// Koordinat panggung 1600 x 900. Sel C01 (1200 x 800) digambar 1100 x 733 berpusat di (800, 450).
+// Koordinat panggung 1600 x 900. Gambar sel 1200 x 800 ditampilkan 1100 x 733 berpusat di (800, 450).
 export const SITOPLASMA = [560, 620] as const
-// Mitokondria besar di bawah inti: pusatnya di piksel (744, 590) gambar C01, kira-kira 290 x 185
+// Mitokondria besar di bawah inti: pusatnya di piksel (744, 590) gambar sel, kira-kira 290 x 185
 export const TITIK_MITOKONDRIA = [932, 624] as const
 // Sisi penanda dan panel zoom; bingkai garis putusnya cukup mengurung mitokondria itu
 const SISI = 440
@@ -75,7 +74,6 @@ export async function pembuka(p: Panggung) {
     to(sel, { o: 0.25 }, 1800),
   ])
 
-  // Pindah ke panggung sitosol (labScene() di prototype)
   await pasangLatar(p, gambarLatar, 'sitosol')
   p.world.replaceChildren()
   await to(p.cam, { x: 0, y: 0, s: 1 }, 0)

@@ -12,7 +12,7 @@ import atp from '../../assets/images/pembawa-atp.webp'
 import { useAdeganE0 } from './adegan'
 import { SOAL, reaksi } from './isi'
 
-// Jendela kelompok pada D24/D25; ATP D25 ditampilkan terpisah sebagai penanda energi.
+// Jendela kelompok pada gambar reaksi; ATP ditampilkan terpisah sebagai penanda energi.
 const POTONGAN = {
   a: [
     [20, 130, 650, 465],

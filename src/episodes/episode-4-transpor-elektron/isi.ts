@@ -13,7 +13,7 @@ export type ButirE4 = (typeof BUTIR)[number]
 export type PoeE4 = 'c' | 'h'
 export const JALUR = { NADH: ['I', 'III', 'IV'], FADH2: ['II', 'III', 'IV'] } as const
 export const MEMOMPA = ['I', 'III', 'IV'] as const
-// Konversi mengikuti model perhitungan buku/kunci Aktivitas1.10.
+// Konversi mengikuti model perhitungan buku/kunci Aktivitas 1.10.
 export const PANEN = { NADH: 10, FADH2: 2, perNADH: 3, perFADH2: 2 }
 export const ATP_TRANSPOR = PANEN.NADH * PANEN.perNADH + PANEN.FADH2 * PANEN.perFADH2
 export const ATP_TOTAL = 2 + 0 + 2 + ATP_TRANSPOR

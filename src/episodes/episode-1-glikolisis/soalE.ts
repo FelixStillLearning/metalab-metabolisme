@@ -11,11 +11,10 @@ import { usePemutar } from '../../stores/pemutar'
 import { badge } from './molekul'
 import { say } from './naskah'
 
-// Amati soal e, seperti bersihAnim() di prototype: 2 dipakai, 4 terbentuk, 2 menggantikan
-// yang dipakai, tersisa 2 ATP bersih
+// Amati soal e: 2 dipakai, 4 terbentuk, 2 menggantikan yang dipakai, tersisa 2 ATP bersih
 async function bersihAnim(p: Panggung, g: number) {
   p.fx.replaceChildren()
-  // Jarak lencana 140 (prototype 120): lencana gambar lebih lebar dari lencana kode
+  // Jarak lencana 140: lencana gambar lebih lebar dari lencana kode
   const used = [0, 1].map((i) => hide(badge(p, 730 + i * 140, 350, 'ATP', p.fx)))
   const lu = hide(kinetik(p, 800, 290, '−2 DIPAKAI', 36, 'var(--color-hot)'))
   bunyi('muncul')

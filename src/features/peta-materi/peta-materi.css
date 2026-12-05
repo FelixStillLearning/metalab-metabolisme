@@ -1,4 +1,4 @@
-/* Peta materi bergaya kertas komik (acuan frame 02):
+/* Peta materi bergaya kertas komik:
    kartu = lembar kertas lurus dengan bayangan geser.
    Jalur materi digeser ke samping; kartu tidak dikecilkan agar muat di layar.
    Gerak: kartu ditempel berurutan saat halaman dibuka; laci aerob meluncur keluar
@@ -82,7 +82,7 @@
   outline-offset: 6px;
 }
 
-/* Kartu yang sedang dibuka diberi garis putus di sekelilingnya, seperti di acuan */
+/* Kartu yang sedang dibuka diberi garis putus di sekelilingnya */
 .peta-materi .peta-pemicu[data-panel-open]::after {
   content: '';
   position: absolute;
@@ -415,7 +415,7 @@
   }
 }
 
-/* HP tegak: susunan menurun seperti mockup HP; di layar sempit geser ke samping kurang efektif.
+/* HP tegak: susunan menurun; di layar sempit geser ke samping kurang efektif.
    Kartu setinggi isinya, episode muncul di bawah kartu aerob. */
 @media (orientation: portrait) and (max-width: 767px) {
   .peta-materi .peta-jalur {
@@ -553,7 +553,7 @@
     animation: peta-masuk 340ms var(--ease-busur) calc((3 - var(--i)) * 40ms) forwards;
   }
 
-  /* Kartu samping tanpa memudar (permintaan pengembang). interpolate-size membuat lebar auto
+  /* Kartu samping tanpa memudar. interpolate-size membuat lebar auto
      (HP miring) ikut beranimasi bila didukung browser. */
   .peta-materi {
     interpolate-size: allow-keywords;

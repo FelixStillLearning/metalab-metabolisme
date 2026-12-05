@@ -1,4 +1,4 @@
-// Molekul Episode 1 dari prototype desain final. Jumlah atom karbon harus bisa dihitung di layar.
+// Molekul Episode 1. Jumlah atom karbon harus bisa dihitung di layar.
 import { gsap } from 'gsap'
 import {
   disc,
@@ -37,7 +37,7 @@ export type Pembawa = Objek & {
   ps: Fosfat[]
 }
 
-// Cincin enam karbon. Dua ikatan silang (cross) diputus saat glukosa terbelah menjadi
+// Cincin enam karbon. Dua ikatan silang diputus saat glukosa terbelah menjadi
 // dua separuh tiga karbon, jadi 6 C = 3 C + 3 C di setiap momen.
 export function glukosa(p: Panggung, x: number, y: number): Glukosa {
   const g = obj(x, y, p.world) as Glukosa
@@ -100,7 +100,7 @@ export function oksigen(p: Panggung, x: number, y: number) {
   return g
 }
 
-// H₂O (D20): 1 O + 2 H tergambar di gambarnya
+// H₂O: 1 O + 2 H tergambar di gambarnya
 export function air(p: Panggung, x: number, y: number) {
   const g = obj(x, y, p.world)
   g.dataset.molecule = 'h2o'
@@ -109,7 +109,7 @@ export function air(p: Panggung, x: number, y: number) {
   return g
 }
 
-// Satu elektron (E09)
+// Satu elektron
 export function elektron(parent: Element, x: number, y: number) {
   const g = obj(x, y, parent)
   g.dataset.electron = ''
@@ -136,7 +136,7 @@ export function phos(parent: Element, x: number, y: number) {
   return p
 }
 
-// Lencana pembawa E01, E02, E04, E05 dari gambar; fosfat tetap digambar kode agar terhitung
+// Lencana pembawa dari gambar; fosfat tetap digambar kode agar terhitung
 const GAMBAR_PEMBAWA = {
   ATP: gambarAtp,
   ADP: gambarAdp,

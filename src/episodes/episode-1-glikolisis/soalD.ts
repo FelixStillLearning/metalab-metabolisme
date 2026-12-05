@@ -64,7 +64,7 @@ export async function soalD(p: Panggung, [m1, m2]: [Separuh, Separuh]) {
       return e
     }),
   )
-  // NAD⁺ atas mulai di y 330 (prototype 250) agar tidak tertutup petunjuk ketuk di HP miring
+  // NAD⁺ atas mulai di y 330 agar tidak tertutup petunjuk ketuk di HP miring
   const nads = [badge(p, 1400 - geser, 330, 'NAD⁺'), badge(p, 1400 - geser, 610, 'NAD⁺')]
   for (const n of nads) void to(hide(n), { o: 1 }, 500)
 

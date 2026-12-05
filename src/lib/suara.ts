@@ -118,7 +118,7 @@ export function bunyi(slot: SlotSuara) {
 type MusikLatar = 'musik-latar' | 'musik-opening' | 'musik-menu'
 
 // Musik latar halaman dan episode: berbunyi selama diminta, saklar musik hidup, dan suara tidak dibisukan.
-// Tetap berbunyi saat episode dijeda, seperti prototype.
+// Tetap berbunyi saat episode dijeda.
 let musikDiminta: MusikLatar | null = null
 let musikBerbunyi: MusikLatar | null = null
 

@@ -1,6 +1,5 @@
-// Peta penutup Episode 1: empat tahap respirasi aerob di jalur kertas B09. Status simpul ditulis
-// tetap untuk akhir Episode 1 (belum membaca progres tersimpan). Dua asam piruvat berangkat
-// dari simpul glikolisis menuju mitokondria di simpul berikutnya.
+// Peta penutup Episode 1: empat tahap respirasi aerob di jalur kertas. Status simpul tetap
+// untuk akhir Episode 1 (belum membaca progres tersimpan).
 import { useState } from 'react'
 import { Link } from 'react-router'
 import gambarBintang from '../../assets/images/efek-bintang-sorot.webp'
@@ -27,7 +26,7 @@ import { say } from './naskah'
 
 const GAMBAR_SIMPUL = { selesai: simpulSelesai, menyala: simpulMenyala, belum: simpulBelum }
 
-// Pusat empat lingkaran kertas di gambar B09 yang digambar 1600 x 900 (jari-jari sekitar 139)
+// Pusat empat lingkaran kertas di gambar jalur 1600 x 900 (jari-jari sekitar 139)
 const Y = 396
 const TAHAP = [
   { nama: 'Glikolisis', x: 205, status: 'selesai' },
@@ -35,7 +34,7 @@ const TAHAP = [
   { nama: 'Siklus Krebs', x: 994, status: 'belum' },
   { nama: 'Transpor Elektron', x: 1390, status: 'belum' },
 ] as const
-// Mitokondria C03 di tepi atas simpul 2, di bawah bilah kontrol HP; asam piruvat berhenti di depannya
+// Mitokondria di tepi atas simpul 2, di bawah bilah kontrol HP; asam piruvat berhenti di depannya
 const MITOKONDRIA = [602, 222] as const
 
 async function penutup(p: Panggung) {

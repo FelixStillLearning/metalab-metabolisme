@@ -60,7 +60,7 @@ export async function soalAB(p: Panggung) {
   usePemutar.setState({ bab: 1 })
   // Panah dan judul tahap dipudarkan di awal adegan c agar tidak menimpa molekul
   const penanda: Objek[] = [obj(0, 0, p.world)]
-  // Prototype mulai di x 420, menempel atom C glukosa (x 400, jari-jari 21); diberi celah
+  // Mulai di x 420, menempel atom C glukosa (x 400, jari-jari 21); diberi celah
   for (const d of ['M450 440 L660 440', 'M940 440 L1180 440']) {
     el(
       'path',
@@ -93,7 +93,7 @@ export async function soalAB(p: Panggung) {
     },
   )
   useJawaban.getState().catat('b', '2 tahap: investasi energi dan pembentukan energi')
-  // Judul tepat di atas titik tengah panahnya (prototype: y 260, jauh dari panah di y 440)
+  // Judul tepat di atas titik tengah panahnya
   for (const [x, judul] of [
     [555, 'Investasi energi'],
     [1060, 'Pembentukan energi'],

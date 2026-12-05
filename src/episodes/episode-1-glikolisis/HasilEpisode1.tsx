@@ -11,8 +11,8 @@ import { NASKAH } from './naskah'
 import { ALASAN_C } from './soalC'
 import { ALASAN_E } from './soalE'
 
-// Jawaban singkat di bagan, seperti PIN prototype. Video baru berlanjut setelah jawaban benar,
-// jadi teks pin tetap; pin hanya tampil untuk butir yang ada di hasil tersimpan.
+// Jawaban singkat di bagan. Video baru berlanjut setelah jawaban benar, jadi teks pin tetap;
+// pin hanya tampil untuk butir yang ada di hasil tersimpan.
 const PIN: Record<ButirJawaban, string[]> = {
   a: ['Glukosa, 6 atom C'],
   b: ['2 fase: investasi energi', 'lalu pembentukan energi'],
@@ -23,8 +23,7 @@ const PIN: Record<ButirJawaban, string[]> = {
   h: ['Glikolisis: glukosa dipecah menjadi 2 asam piruvat di sitosol, tanpa oksigen.'],
 }
 
-// Molekul diam memakai gambar Generate: glukosa 6 C (D01), PGAL 3 C + 1 P (D04),
-// asam piruvat 3 C (D06)
+// Molekul diam memakai gambar: glukosa 6 C, PGAL 3 C + 1 P, asam piruvat 3 C.
 const mol = (href: string, x: number, y: number, w: number, h: number, data: object) => (
   <image href={href} x={x - w / 2} y={y - h / 2} width={w} height={h} {...data} />
 )

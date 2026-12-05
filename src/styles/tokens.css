@@ -1,4 +1,4 @@
-/* Token gaya Kertas komik. Nilai diambil dari prototype desain final.
+/* Token gaya Kertas komik.
    static: semua token tetap ada di hasil build, karena SVG dan animasi memakainya lewat var() dari JS. */
 @theme static {
   /* Latar layar dan kertas */

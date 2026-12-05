@@ -13,7 +13,7 @@ const POTONGAN = [
   '.',
 ]
 
-// Urutan pilihan diacak sekali dan tetap; pengecoh tempat dan kondisi dari prototype
+// Urutan pilihan diacak sekali dan tetap
 const RUMPANG: Rumpang[] = [
   {
     opsi: ['2 asetil KoA (2 C)', '2 asam piruvat (3 C)', '6 CO₂'],

@@ -1,5 +1,4 @@
-/* Pemutar episode. Ukuran, warna, dan susunan diambil dari prototype desain final (shell.css,
-   komik.css, maskot.css). Adegan 16:9 memenuhi layar; teks di dalamnya memakai cqw agar ikut
+/* Pemutar episode. Adegan 16:9 memenuhi layar; teks di dalamnya memakai cqw supaya ikut
    skala adegan. Kontrol selalu diam di tempat. */
 
 .pemutar {
@@ -318,7 +317,7 @@
     --pendamping 300ms var(--ease-pose);
 }
 
-/* Ukuran lama (prototype) selama siswa diberi tugas, supaya pilihan di kiri bawah tidak tertutup */
+/* Ukuran kecil selama siswa diberi tugas, supaya pilihan di kiri bawah tidak tertutup */
 .pemutar-narator[data-tugas] {
   --maskot: 200px;
   --pendamping: 128px;
@@ -364,7 +363,7 @@
   height: var(--pendamping);
 }
 
-/* Gelembung G05: kedua ujung bulat tetap utuh, bagian tengah memanjang mengikuti kalimat */
+/* Gelembung kalimat: kedua ujung bulat tetap utuh, bagian tengah memanjang mengikuti kalimat */
 .pemutar-gelembung {
   position: relative;
   margin-bottom: 18px;
@@ -562,7 +561,7 @@
   font: 700 11px/1 var(--font-body);
 }
 
-/* Saklar I29: gambar mati dan hidup */
+/* Saklar: gambar mati dan hidup */
 .pemutar-saklar {
   display: flex;
   align-items: center;
@@ -816,7 +815,7 @@
   white-space: nowrap;
 }
 
-/* Chip tahap G07 */
+/* Chip tahap */
 .poe-steps {
   position: absolute;
   top: 11%;
@@ -843,7 +842,7 @@
   pointer-events: auto;
 }
 
-/* Vonis dan jumlah tebakan bertumpuk, memakai penanda G14 yang sudah ada. */
+/* Vonis dan jumlah tebakan bertumpuk, memakai penanda vonis yang sudah ada. */
 .gtag.ok,
 .gtag.no {
   display: flex;
@@ -873,9 +872,9 @@
 
 .poe-zone {
   position: absolute;
-  /* Seperti prototype: x, y zona adalah titik tengahnya */
+  /* x, y zona adalah titik tengahnya */
   transform: translate(-50%, -50%);
-  /* Zona taruh G02; nampan ATP bersih G01 untuk soal e */
+  /* Zona taruh; nampan ATP bersih untuk soal e */
   background: url('../../assets/images/interaksi-zona.webp') center / 100% 100% no-repeat;
   pointer-events: none;
   display: flex;
@@ -898,7 +897,7 @@
   color: var(--color-paper);
 }
 
-/* Token sedang diseret di atas zona, seperti .zone.over prototype */
+/* Token sedang diseret di atas zona */
 .poe-zone[data-over]::after {
   content: '';
   position: absolute;
@@ -918,7 +917,7 @@
   transform: translate(-50%, -50%);
   /* Ikut skala adegan: jarak token 120 satuan (7,5cqw), jadi token tidak saling menempel
      dan token di zona tidak menutupi atom C glukosa */
-  /* Token ATP E01; jarak token soal e 100 satuan (6,25cqw), jadi lebarnya di bawah itu */
+  /* Token ATP; jarak token soal e 100 satuan (6,25cqw), jadi lebarnya di bawah itu */
   width: clamp(36px, 5.4cqw, 96px);
   height: max(30px, 2.7cqw);
   padding: 0;
@@ -952,7 +951,7 @@
   object-fit: contain;
 }
 
-/* Kartu soal G03, seperti kartu soal a/b */
+/* Kartu soal, seperti kartu soal a/b */
 .card {
   position: absolute;
   border-image: url('../../assets/images/interaksi-kartu-soal.webp') 100 fill / 24px stretch;
@@ -965,7 +964,7 @@
 }
 
 .poe-card {
-  /* Posisi bawaan seperti cardAt [62, 20] prototype; soal e memakai [3, 7] */
+  /* Posisi bawaan 62% dari kiri dan 20% dari atas; soal e memakai 3% dan 7% */
   left: var(--kartu-x, 62%);
   top: max(132px, var(--kartu-y, 20%));
   width: 34%;
@@ -989,7 +988,7 @@
   gap: 8px;
 }
 
-/* Ruang teks alasan POE di atas lapisan kertas G04. */
+/* Ruang teks alasan POE di atas lapisan kertas pilihan. */
 .chip {
   padding: 10px 18px 10px 22px;
   min-height: 44px;
@@ -1128,7 +1127,7 @@
   }
 }
 
-/* ---------- ajakan putar HP (I18) ---------- */
+/* ---------- ajakan putar HP ---------- */
 
 .pemutar-putar-hp {
   display: none;
@@ -1138,7 +1137,7 @@
   display: block;
   width: 200px;
   height: auto;
-  /* I18 versi kertas komik: ditempel sekali seperti sampul, lalu diam */
+  /* Versi kertas komik: ditempel sekali seperti sampul, lalu diam */
   animation: sampul-tempel 520ms var(--ease-letup) backwards;
 }
 

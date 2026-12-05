@@ -34,7 +34,7 @@ function Gelembung({ mulai }: { mulai: boolean }) {
   const subtitle = usePengaturan((s) => s.subtitle)
   const tampilSubtitle =
     subtitle && !!kalimat && state.poe?.tahap !== 'tebak' && state.poe?.tahap !== 'jelaskan'
-  // Gelembung muncul seperti say() di prototype: 280 ms, naik 10 px dari miring -1 derajat
+  // Gelembung muncul 280 ms, naik 10 px dari miring -1 derajat
   const masuk = tenangAktif()
     ? undefined
     : ({ animationDuration: `${durasi(280)}ms` } as CSSProperties)
