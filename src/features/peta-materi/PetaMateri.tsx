@@ -77,7 +77,7 @@ function PetaMateri() {
         <h1 className="peta-judul font-head text-[28px] font-extrabold text-paper sm:text-5xl">
           Peta materi
         </h1>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <TombolSuara />
           <PengaturVolume />
           <TombolLayarPenuh />
