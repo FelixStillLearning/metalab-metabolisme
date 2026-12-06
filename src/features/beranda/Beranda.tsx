@@ -94,7 +94,7 @@ function Beranda() {
   return (
     <main
       style={gaya(gambarLatar)}
-      className="beranda relative isolate grid min-h-dvh grid-cols-1 content-start gap-6 overflow-hidden bg-screen bg-(image:--latar-hp) bg-cover bg-center bg-no-repeat px-4 py-6 landscape:grid-cols-[6fr_5fr] landscape:content-center landscape:items-center landscape:gap-x-[4vw] landscape:gap-y-[2dvh] landscape:bg-(image:--latar) landscape:px-[7vw] landscape:py-[5dvh]"
+      className="beranda relative isolate grid min-h-dvh grid-cols-1 content-start gap-6 overflow-hidden bg-screen bg-(image:--latar-hp) bg-cover bg-center bg-no-repeat px-4 py-6 landscape:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] landscape:content-center landscape:items-center landscape:gap-x-[4vw] landscape:gap-y-[2dvh] landscape:bg-(image:--latar) landscape:px-[7vw] landscape:pt-[max(72px,5dvh)] landscape:pb-[5dvh]"
     >
       <div className="absolute top-4 right-4 z-30 flex gap-2">
         <TombolSuara saatDinyalakan={putarUlangSemua} />
@@ -166,8 +166,8 @@ function Beranda() {
           />
         </div>
 
-        <div className="flex flex-col gap-2 portrait:mt-4">
-          <div className="w-full">
+        <div className="@container flex min-w-0 flex-col gap-2 portrait:mt-4">
+          <div className="relative w-full">
             <div className="sel-masuk relative -rotate-5">
               <img
                 src={garisGerak}
@@ -210,7 +210,7 @@ function Beranda() {
                 alt="Sel hewan dengan inti sel dan mitokondria"
                 width={1200}
                 height={800}
-                className="relative h-auto w-full motion-safe:animate-bernapas landscape:max-h-[80dvh] landscape:object-contain"
+                className="relative h-auto w-full motion-safe:animate-bernapas landscape:max-h-[46dvh] [@media(orientation:landscape)_and_(max-height:500px)]:max-h-[70dvh] landscape:object-contain"
               />
               <img
                 src={glukosa}
@@ -230,16 +230,16 @@ function Beranda() {
                 style={gaya({ '--tunda': '1400ms', '--durasi': '5.5s', '--dy': '10px' })}
                 className="glukosa absolute top-[0%] right-[4%] w-[13%] rotate-[12deg]"
               />
-              <button
-                type="button"
-                aria-label="Letupkan sel"
-                onClick={ketukSel}
-                className="absolute inset-[8%] z-10 cursor-pointer rounded-[45%]"
-              />
             </div>
+            <button
+              type="button"
+              aria-label="Letupkan sel"
+              onClick={ketukSel}
+              className="absolute inset-[8%] z-10 cursor-pointer rounded-[45%]"
+            />
           </div>
 
-          <div className="flex items-start gap-4 [@media(orientation:landscape)_and_(max-height:500px)]:hidden landscape:absolute landscape:right-[3vw] landscape:bottom-[3dvh] landscape:z-20 landscape:flex-row-reverse">
+          <div className="flex items-start gap-4 [@media(orientation:landscape)_and_(max-height:500px)]:hidden landscape:flex-row-reverse landscape:justify-start">
             <div className="relative shrink-0">
               <img
                 src={maskot}
@@ -247,7 +247,7 @@ function Beranda() {
                 data-hiasan="maskot"
                 width={418}
                 height={418}
-                className="maskot h-auto w-[170px] landscape:w-[min(40dvh,380px)]"
+                className="maskot h-auto w-[min(170px,47vw)] landscape:w-[min(40dvh,380px,66cqw)]"
               />
               <button
                 type="button"
@@ -256,12 +256,12 @@ function Beranda() {
                 className="absolute inset-0 cursor-pointer rounded-[30%]"
               />
             </div>
-            <div aria-live="polite">
+            <div aria-live="polite" className="min-w-0">
               <p
                 key={ketukan}
                 data-hiasan="gelembung"
                 style={tunda(ketukan ? 0 : 2100)}
-                className="gelembung tempel relative max-w-[10em] rounded-sm landscape:mt-[min(3dvh,28px)] bg-paper px-5 py-3 font-head text-[18px] leading-tight font-extrabold text-ink shadow-kertas landscape:text-[clamp(18px,min(1.9vw,3.4dvh),32px)]"
+                className="gelembung tempel relative max-w-[10em] wrap-anywhere rounded-sm landscape:mt-[min(3dvh,28px)] bg-paper px-5 py-3 font-head text-[18px] leading-tight font-extrabold text-ink shadow-kertas landscape:text-[clamp(18px,min(1.9vw,3.4dvh),32px)]"
               >
                 {KALIMAT[ketukan % KALIMAT.length]}
               </p>
