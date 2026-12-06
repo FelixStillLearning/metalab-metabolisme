@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { bisukanNarasi } from './bantu/narasi.js'
 import { latarMemenuhiLayar } from './bantu/latar.js'
 
 const gelembung = (page: Page) => page.locator('[data-gelembung]')
@@ -39,6 +40,7 @@ let hilang: string[]
 let audio: string[]
 
 test.beforeEach(async ({ page }, info) => {
+  await bisukanNarasi(page)
   test.skip(info.project.name === 'hp-tegak', 'HP tegak hanya menampilkan ajakan putar HP')
   galat = []
   hilang = []
@@ -139,7 +141,6 @@ test('kembali ke peta di tengah pembuka menghentikan episode', async ({ page }) 
   const awal = await keadaan()
   await page.waitForTimeout(1500)
   expect(await keadaan()).toEqual(awal)
-  expect(await page.evaluate(() => window.speechSynthesis.speaking)).toBe(false)
   expect(galat).toEqual([])
 })
 

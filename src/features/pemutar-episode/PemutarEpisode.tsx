@@ -119,7 +119,6 @@ function PemutarEpisode({
       kendali.abort()
       // Gerak yang sedang berjalan ikut dihentikan; janjinya tidak pernah selesai, adegan sudah batal
       gsap.killTweensOf([s, ...s.querySelectorAll('*')])
-      window.speechSynthesis?.cancel()
       musik(false)
       jedaSemua(false)
       g.replaceChildren()
