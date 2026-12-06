@@ -24,7 +24,14 @@ export default function PilahAdegan() {
     [],
   )
   const kartu = useRef<HTMLDivElement>(null)
-  const awal = useRef<{ id: number; x: number; y: number; index: number } | null>(null)
+  const awal = useRef<{
+    id: number
+    x: number
+    y: number
+    index: number
+    asal: DOMRect
+    batas: DOMRect
+  } | null>(null)
   const zona = useRef<Array<HTMLElement | null>>([])
   const tombol = useRef<HTMLButtonElement>(null)
   const sisa = soal?.kartu.map((_, i) => i).filter((i) => !soal.terpasang.includes(i)) ?? []
@@ -123,7 +130,14 @@ export default function PilahAdegan() {
     )
       return
     kartu.current = e.currentTarget
-    awal.current = { id: e.pointerId, x: e.clientX, y: e.clientY, index: i }
+    awal.current = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      index: i,
+      asal: e.currentTarget.getBoundingClientRect(),
+      batas: e.currentTarget.closest('.e0-pilah')!.getBoundingClientRect(),
+    }
     e.currentTarget.setPointerCapture(e.pointerId)
   }
   const lepas = (e: PointerEvent<HTMLElement>) => {
@@ -202,6 +216,9 @@ export default function PilahAdegan() {
               </button>
             ))}
           </div>
+          <p className="e0-umpan-balik" role="status">
+            {soal.pesan || 'Seret ke salah satu sisi, atau ketuk ◀ / ▶.'}
+          </p>
           <div className="e0-tumpukan-kartu">
             {sisa.map((i) => (
               <div
@@ -215,8 +232,17 @@ export default function PilahAdegan() {
                   if (a?.id === e.pointerId && !dijeda) {
                     // Pemutar diperkecil di HP: geseran jari dibagi skalanya
                     const el = e.currentTarget
-                    const k = el.offsetWidth / el.getBoundingClientRect().width || 1
-                    el.style.transform = `translate(${(e.clientX - a.x) * k}px, ${(e.clientY - a.y) * k}px)`
+                    const k = el.offsetWidth / a.asal.width || 1
+                    // Kartu tetap utuh di tepi area aman. Pelepasan tetap memakai titik jari.
+                    const x = Math.max(
+                      a.batas.left - a.asal.left,
+                      Math.min(e.clientX - a.x, a.batas.right - a.asal.right),
+                    )
+                    const y = Math.max(
+                      a.batas.top - a.asal.top,
+                      Math.min(e.clientY - a.y, a.batas.bottom - a.asal.bottom),
+                    )
+                    el.style.transform = `translate(${x * k}px, ${y * k}px)`
                     el.dataset.seret = 'true'
                   }
                 }}
@@ -249,9 +275,6 @@ export default function PilahAdegan() {
               </div>
             ))}
           </div>
-          <p className="e0-umpan-balik" role="status">
-            {soal.pesan || 'Seret ke salah satu sisi, atau ketuk ◀ / ▶.'}
-          </p>
         </div>
       )}
     </section>

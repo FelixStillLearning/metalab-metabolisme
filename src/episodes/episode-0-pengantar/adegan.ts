@@ -100,7 +100,7 @@ export async function jalankanEpisode0(p: Panggung) {
     await katakan(p, `e0-${s.k}-jawab`, s.narasi)
   }
   useAdeganE0.setState({ soal: 6, terjawab: false })
-  usePemutar.setState({ bab: 6, kalimat: '' })
+  usePemutar.setState({ bab: 6, kalimat: '', pose: '04-penasaran' })
   bunyi('geser')
   await pasangLatar(p, terbelah, 'terbelah')
   const kiri = rangka(p, 310, false),
