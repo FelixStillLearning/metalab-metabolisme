@@ -4,3 +4,73 @@
   width: 15%;
   transform: rotate(10deg);
 }
+
+.episode-1 .pemutar-panggung:has(.poe-zone[data-nampan]) .pemutar-narator {
+  --maskot: 11cqw;
+  z-index: 3;
+}
+
+.episode-1
+  .pemutar-panggung:has(.poe-zone[data-nampan])
+  .pemutar-narator:not(:has(.pemutar-gelembung)) {
+  left: 38.5%;
+  bottom: 30%;
+  width: auto;
+  transform: none;
+}
+
+.episode-1
+  .pemutar-panggung:has(.poe-zone[data-nampan])
+  .pemutar-narator:not(:has(.pemutar-gelembung))
+  .pemutar-maskot {
+  scale: -1 1;
+}
+
+.episode-1 .pemutar-panggung:has(.poe-zone[data-nampan]) [data-objek='label-sitosol'] {
+  display: none;
+}
+
+.episode-1 .pemutar-poe:has(.poe-zone[data-nampan]) .poe-card {
+  max-height: calc(76% - max(132px, var(--kartu-y, 20%)));
+  padding: 16px 20px;
+  gap: 8px;
+  overscroll-behavior: contain;
+}
+
+.episode-1 .pemutar-poe:has(.poe-zone[data-nampan]) .poe-reasons {
+  gap: 5px;
+}
+
+.episode-1 .pemutar-poe:has(.poe-zone[data-nampan]) .chip {
+  padding-block: 6px;
+  line-height: 1.2;
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .episode-1
+    .pemutar-panggung:has(.poe-zone[data-nampan])
+    .pemutar-narator:not(:has(.pemutar-gelembung)) {
+    left: calc(40% - var(--sentuh) / 2);
+    right: auto;
+    bottom: 26%;
+    width: auto;
+    transform: none;
+  }
+
+  .episode-1 .pemutar-poe:has(.poe-zone[data-nampan]) .poe-card {
+    --atas-kartu: calc(max(12px, var(--aman-atas)) + var(--sentuh) + 6px / var(--skala, 1));
+    left: calc((100% - var(--lebar-aman)) / 2 + 10px / var(--skala, 1));
+    right: calc(60% + var(--sentuh) / 2 + 8px / var(--skala, 1));
+    top: var(--atas-kartu);
+    width: auto;
+    max-height: calc(97% - var(--atas-kartu));
+    padding: 12px 16px;
+    gap: 5px;
+  }
+
+  .episode-1 .pemutar-panggung:has([data-persamaan-atp-bersih]) .poe-card-explain {
+    top: 29%;
+    width: min(86%, 980px);
+    max-height: 42%;
+  }
+}
