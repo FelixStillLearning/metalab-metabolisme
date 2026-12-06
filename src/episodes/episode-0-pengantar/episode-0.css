@@ -438,7 +438,7 @@
 .e0-tabel-hasil thead {
   background: var(--color-ok);
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: landscape) and (max-height: 540px) {
   .episode-0-hasil .hasil {
     display: flex;
     flex-direction: column;
@@ -647,4 +647,185 @@
   text-align: center;
   place-content: center;
   font: 700 clamp(13px, calc(var(--layar-l, 100vw) * 0.0115), 18px)/1.3 var(--font-body);
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .episode-0 .pemutar-panggung:has(.e0-reaksi) {
+    display: grid;
+    grid-template: calc(65px / var(--skala, 1)) minmax(0, 1fr) auto auto / 100%;
+    row-gap: calc(3px / var(--skala, 1));
+    padding-bottom: calc(5px / var(--skala, 1));
+  }
+  .episode-0 .e0-reaksi,
+  .episode-0 .pemutar-panggung:has(.e0-reaksi) :is(.pemutar-soal, .pemutar-narator) {
+    position: relative;
+    inset: auto;
+    justify-self: center;
+    transform: none;
+  }
+  .episode-0 .e0-reaksi {
+    grid-area: 2 / 1;
+    width: calc(var(--lebar-aman) - 20px / var(--skala, 1));
+    height: auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 3px;
+  }
+  .episode-0 .e0-isian {
+    padding-block: 3px;
+  }
+  .episode-0 .e0-isian :is(b, small),
+  .episode-0 .e0-isian-perubahan > span,
+  .episode-0 .e0-zat-sisi h3,
+  .episode-0 .e0-molekul > b {
+    font-size: calc(11px / var(--skala, 1));
+  }
+  .episode-0 .e0-model-reaksi {
+    column-gap: 2%;
+  }
+  .episode-0 .pemutar-panggung:has(.e0-reaksi) .pemutar-soal {
+    grid-area: 3 / 1;
+    width: calc(var(--lebar-aman) * 0.86);
+    margin-left: calc(var(--lebar-aman) * 0.09);
+    padding: calc(10px / var(--skala, 1)) calc(12px / var(--skala, 1));
+  }
+  .episode-0 .pemutar-soal h2 {
+    margin-bottom: 4px;
+  }
+  .episode-0 .pemutar-soal .pemutar-pilihan {
+    min-width: var(--sentuh);
+    padding: 4px 8px;
+  }
+  .episode-0 .pemutar-status-pilihan {
+    font-size: var(--teks-hp);
+    line-height: 1.15;
+  }
+  .episode-0 .pemutar-status-pilihan[data-petunjuk-awal] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .episode-0 .pemutar-panggung:has(.e0-reaksi) .pemutar-narator {
+    grid-area: 4 / 1;
+    width: calc(var(--lebar-aman) - 20px / var(--skala, 1));
+    grid-template-columns: 10% 1fr;
+  }
+  .episode-0 .pemutar-panggung:has(.e0-reaksi) .pemutar-maskot {
+    position: absolute;
+    bottom: 0;
+    width: 10%;
+    height: auto;
+  }
+  .episode-0 .pemutar-panggung:has(.e0-reaksi) .pemutar-gelembung {
+    grid-column: 2;
+    font-size: var(--teks-hp);
+    margin: 0;
+    transform: none;
+    padding: calc(10px / var(--skala, 1)) 1.9em;
+  }
+  .episode-0 .e0-pilah {
+    width: calc(var(--lebar-aman) - 20px / var(--skala, 1));
+    left: 50%;
+    translate: -50% 0;
+  }
+  .episode-0 .e0-pilah-kepala {
+    left: auto;
+    right: 0;
+    top: calc(6px / var(--skala, 1));
+    transform: none;
+    width: 45%;
+  }
+  .episode-0 .e0-zona h3,
+  .episode-0 .e0-sel {
+    font-size: var(--teks-hp);
+  }
+  .episode-0 .e0-riwayat li,
+  .episode-0 .e0-zona small {
+    font-size: calc(12px / var(--skala, 1));
+  }
+  .episode-0 .e0-zona small {
+    top: calc(18px / var(--skala, 1));
+  }
+  .episode-0 .e0-riwayat {
+    max-height: 42cqh;
+  }
+  .episode-0 .e0-dek {
+    width: 36%;
+    top: 22%;
+  }
+  .episode-0 .e0-zona {
+    width: 30%;
+  }
+  .episode-0 .e0-zona-kiri {
+    left: 0;
+  }
+  .episode-0 .e0-zona-kanan {
+    right: 0;
+  }
+  .episode-0 .e0-kartu-ciri p,
+  .episode-0 .e0-umpan-balik,
+  .episode-0 .e0-pilah-kepala p {
+    font-size: var(--teks-hp);
+  }
+  .episode-0 .e0-kartu-ciri {
+    grid-template-columns: var(--sentuh) 1fr var(--sentuh);
+  }
+  .episode-0 .e0-kartu-ciri button {
+    width: var(--sentuh);
+    height: var(--sentuh);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 375px) {
+  .episode-0 .pemutar-panggung:has(.e0-reaksi) {
+    grid-template-rows: calc(60px / var(--skala, 1)) minmax(0, 1fr) auto auto;
+  }
+  .episode-0 .pemutar-panggung:has(.e0-reaksi) .pemutar-soal {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 12px;
+    padding-block: calc(9px / var(--skala, 1));
+  }
+  .episode-0 .pemutar-konfirmasi {
+    grid-column: 1 / -1;
+  }
+  .episode-0 .pemutar-status-pilihan:not([data-petunjuk-awal]) {
+    grid-area: 1 / 2;
+    align-self: start;
+    margin: 0;
+  }
+  .episode-0 .e0-reaksi {
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) 36% minmax(0, 1fr);
+    row-gap: calc(5px / var(--skala, 1));
+    column-gap: 1%;
+  }
+  .e0-model-reaksi {
+    display: contents;
+  }
+  .e0-zat-sisi:first-child {
+    grid-area: 1 / 1 / 4 / 2;
+  }
+  .e0-zat-sisi:last-child {
+    grid-area: 1 / 3 / 4 / 4;
+  }
+  .e0-judul-reaksi {
+    grid-area: 1 / 2;
+    gap: 8px;
+  }
+  .e0-judul-reaksi > span {
+    white-space: nowrap;
+  }
+  .e0-tengah-reaksi {
+    grid-area: 2 / 2;
+    flex-direction: row;
+  }
+  .e0-isian-energi .e0-simbol-kimia {
+    bottom: -4px;
+  }
+  .e0-isian-perubahan {
+    grid-area: 3 / 2;
+  }
 }

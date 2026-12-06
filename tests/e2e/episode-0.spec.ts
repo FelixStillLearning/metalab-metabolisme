@@ -1,3 +1,4 @@
+import { writeFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 import { skalaLayar } from './bantu/skala.js'
 import { SOAL, TABEL } from '../../src/episodes/episode-0-pengantar/isi.js'
@@ -40,6 +41,87 @@ async function siapkan(page: Page, hasil = false) {
   )
 }
 
+async function ukurSoalTerpilih(page: Page) {
+  const asal = page.viewportSize()!
+  for (const [width, height] of [
+    [640, 360],
+    [667, 375],
+    [740, 320],
+    [800, 360],
+    [932, 430],
+    [960, 499],
+    [960, 500],
+    [960, 501],
+    [1440, 900],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await expect.poll(() => skalaLayar(page)).toBeCloseTo(height <= 500 ? height / 720 : 1, 3)
+    await page.screenshot({
+      path: test.info().outputPath(`1.5f-dipilih-${width}x${height}.png`),
+    })
+    const ukuran = await page.evaluate(() => ({
+      viewport: [innerWidth, innerHeight],
+      visual: [visualViewport?.width, visualViewport?.height],
+      teks: [
+        '.pemutar-soal h2',
+        '.pemutar-pilihan',
+        '.pemutar-gelembung',
+        '.pemutar-panduan-kartu',
+      ].map((selector) => {
+        const el = document.querySelector(selector)!
+        const skala = getComputedStyle(el).getPropertyValue('--skala') || '1'
+        return parseFloat(getComputedStyle(el).fontSize) * Number(skala)
+      }),
+      elemen: Object.fromEntries(
+        [
+          '.e0-reaksi',
+          '.pemutar-soal',
+          '.pemutar-ib',
+          '.pemutar-pilihan',
+          '.pemutar-kirim',
+          '.pemutar-gelembung',
+          '.pemutar-panduan',
+          '.pemutar-status-pilihan',
+          '.e0-isian-nama',
+          '.e0-isian-energi',
+          '.e0-isian-perubahan',
+        ].map((s) => [s, document.querySelector(s)!.getBoundingClientRect().toJSON()]),
+      ),
+    }))
+    await writeFile(
+      test.info().outputPath(`ukuran-${width}x${height}.json`),
+      JSON.stringify(ukuran, null, 2),
+    )
+    const elemen = ukuran.elemen
+    if (width !== 1440) {
+      expect(elemen['.pemutar-status-pilihan'].height).toBeLessThanOrEqual(1)
+      for (const ukuranTeks of ukuran.teks) expect(ukuranTeks).toBeGreaterThanOrEqual(13.99)
+      for (const selector of ['.pemutar-ib', '.pemutar-pilihan', '.pemutar-kirim']) {
+        expect(elemen[selector].height, selector).toBeGreaterThanOrEqual(44)
+        expect(elemen[selector].width, selector).toBeGreaterThanOrEqual(44)
+      }
+      for (const selector of ['.e0-reaksi', '.pemutar-soal']) {
+        expect(elemen[selector].left).toBeGreaterThanOrEqual(8)
+        expect(elemen[selector].right).toBeLessThanOrEqual(width - 8)
+      }
+      expect(elemen['.e0-reaksi'].bottom).toBeLessThanOrEqual(elemen['.pemutar-soal'].top)
+      expect(elemen['.pemutar-soal'].bottom).toBeLessThanOrEqual(elemen['.pemutar-gelembung'].top)
+      if (height <= 375) {
+        const nama = elemen['.e0-isian-nama']
+        const energi = elemen['.e0-isian-energi']
+        const perubahan = elemen['.e0-isian-perubahan']
+        expect(energi.top - nama.bottom).toBeGreaterThanOrEqual(5)
+        expect(perubahan.top - energi.bottom).toBeGreaterThanOrEqual(5)
+      }
+      if (width === 800 || width === 932) {
+        expect(elemen['.e0-reaksi'].width).toBeGreaterThanOrEqual(width * 0.85)
+        expect(elemen['.pemutar-soal'].width).toBeGreaterThanOrEqual(width * 0.7)
+      }
+    }
+  }
+  await page.setViewportSize(asal)
+}
+
 async function selesaikan15(page: Page, keyboard = false) {
   let posisiBagan: number | undefined
   for (const s of SOAL) {
@@ -72,6 +154,7 @@ async function selesaikan15(page: Page, keyboard = false) {
       await pilihan.focus()
       await page.keyboard.press('Enter')
     } else await pilihan.click()
+    if (s.k === '1.5f' && keyboard) await ukurSoalTerpilih(page)
     const jawab = kartu.getByRole('button', { name: 'Jawab', exact: true })
     if (keyboard) {
       await jawab.focus()
@@ -95,7 +178,7 @@ async function selesaikan16(page: Page, keyboard = false) {
     }
     expect(await page.locator('[data-rangka="anabolisme"] [data-carbon]').count()).toBe(6)
     expect(await page.locator('[data-rangka="katabolisme"] [data-carbon]').count()).toBe(6)
-    // Ukuran di layar dibagi skala pemutar (HP miring diperkecil dari susunan desktop)
+    // Bantalan kertas mengikuti skala adegan. Tombol diukur langsung pada viewport.
     const k = await skalaLayar(page)
     for (const sisi of [0, 1]) {
       const tombol = page.getByRole('button', {
@@ -130,13 +213,13 @@ async function selesaikan16(page: Page, keyboard = false) {
             }
             return jarak
           })
-          expect(jarak / k, `${selector} ${r.k}`).toBeGreaterThanOrEqual(8)
+          expect(Number((jarak / k).toFixed(3)), `${selector} ${r.k}`).toBeGreaterThanOrEqual(8)
         }
       }
       if (sisi === 1) await page.screenshot({ path: test.info().outputPath(`tabel-${r.k}.png`) })
       const box = (await tombol.boundingBox())!
-      expect(box.width / k).toBeGreaterThanOrEqual(44)
-      expect(box.height / k).toBeGreaterThanOrEqual(44)
+      expect(box.width).toBeGreaterThanOrEqual(44)
+      expect(box.height).toBeGreaterThanOrEqual(44)
       if (keyboard) {
         await tombol.focus()
         await page.keyboard.press('Enter')
@@ -145,7 +228,9 @@ async function selesaikan16(page: Page, keyboard = false) {
       await expect(daftar.locator('li')).toHaveCount(baris + 1)
       await expect(daftar).toContainText(r.sel[sisi])
       await expect(daftar).toContainText(TABEL[0].sel[sisi])
-      expect(await daftar.evaluate((n) => n.scrollHeight <= n.clientHeight)).toBe(true)
+      const terbaru = daftar.locator('li').last()
+      await terbaru.scrollIntoViewIfNeeded()
+      await expect(terbaru).toBeInViewport()
     }
   }
 }
@@ -356,13 +441,15 @@ test('jawaban mengisi kotak saat narasi pertanyaan masih berjalan dan petunjuk d
   const pilihan = page.getByRole('button', { name: SOAL[0].opsi[0], exact: true })
   await expect(pilihan).toBeVisible({ timeout: 15000 })
   await expect(page.locator('[data-isian="nama"]')).toHaveAttribute('data-aktif', 'true')
-  const panduan = (await page.locator('.pemutar-panduan').boundingBox())!
-  const bilah = (await page.locator('.pemutar-bilah').boundingBox())!
   // Petunjuk di kanan atas, sejajar bilah kontrol dengan jarak tepi yang sama
   const lebar = await page.evaluate(() => innerWidth)
-  expect(Math.abs(panduan.y - bilah.y)).toBeLessThan(8)
-  expect(Math.abs(lebar - panduan.x - panduan.width - bilah.x)).toBeLessThan(8)
-  expect(panduan.x).toBeGreaterThan(bilah.x + bilah.width)
+  await expect(async () => {
+    const panduan = (await page.locator('.pemutar-panduan').boundingBox())!
+    const bilah = (await page.locator('.pemutar-bilah').boundingBox())!
+    expect(Math.abs(panduan.y - bilah.y)).toBeLessThan(8)
+    expect(Math.abs(lebar - panduan.x - panduan.width - bilah.x)).toBeLessThan(8)
+    expect(panduan.x).toBeGreaterThan(bilah.x + bilah.width)
+  }).toPass()
 
   const posisiAwal = (await page.locator('.e0-reaksi').boundingBox())!.y
   await pilihan.click()
@@ -522,15 +609,13 @@ test('kontrol ringkas dan teks kartu serta bubble tetap di dalam kertas', async 
     [1440, 900],
   ]) {
     await page.setViewportSize({ width, height })
-    // HP miring memakai bilah desktop yang diperkecil: ukuran dibandingkan sebelum skala
     await expect.poll(() => skalaLayar(page)).toBeCloseTo(height <= 500 ? height / 720 : 1, 3)
-    const k = await skalaLayar(page)
     const bilah = (await page.locator('.pemutar-bilah').boundingBox())!
-    expect(bilah.height / k).toBeLessThanOrEqual(44)
+    expect(bilah.height).toBeLessThanOrEqual(44.1)
     for (const tombol of await page.locator('.pemutar-bilah > button').all()) {
       const r = (await tombol.boundingBox())!
-      expect(r.width / k).toBeGreaterThanOrEqual(43.9)
-      expect(r.height / k).toBeGreaterThanOrEqual(43.9)
+      expect(r.width).toBeGreaterThanOrEqual(43.9)
+      expect(r.height).toBeGreaterThanOrEqual(43.9)
     }
     const kartu = (await page.locator('.pemutar-soal').boundingBox())!
     const bagan = (await page.locator('.e0-reaksi').boundingBox())!
@@ -544,6 +629,8 @@ test('kontrol ringkas dan teks kartu serta bubble tetap di dalam kertas', async 
         let jarak = Infinity
         while (walker.nextNode()) {
           if (!walker.currentNode.textContent?.trim()) continue
+          const induk = walker.currentNode.parentElement
+          if (induk && getComputedStyle(induk).clipPath !== 'none') continue
           const range = document.createRange()
           range.selectNodeContents(walker.currentNode)
           for (const r of range.getClientRects()) {

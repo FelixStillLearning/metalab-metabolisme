@@ -59,7 +59,9 @@ test('volume yang sama tersedia di peta, episode, hasil, dan penutup', async ({ 
       .getByRole('button', { name: episode ? 'Pengaturan' : 'Atur volume', exact: true })
       .click()
     await expect(volume).toHaveValue('72')
-    const kotak = (await page.locator(episode ? '.pemutar-volume' : '.volume-panel').boundingBox())!
+    const wadah = page.locator(episode ? '.pemutar-volume' : '.volume-panel')
+    await wadah.scrollIntoViewIfNeeded()
+    const kotak = (await wadah.boundingBox())!
     expect(kotak.y).toBeGreaterThanOrEqual(0)
     expect(kotak.y + kotak.height).toBeLessThanOrEqual(page.viewportSize()!.height)
     await page.keyboard.press('Escape')
@@ -82,6 +84,7 @@ test('volume episode diatur langsung dalam pengaturan dan tersimpan setelah relo
   await page.getByRole('button', { name: 'Pengaturan', exact: true }).click()
   const panel = page.getByRole('dialog', { name: 'Pengaturan' })
   const volume = panel.getByRole('slider', { name: /^Volume utama/ })
+  await volume.scrollIntoViewIfNeeded()
   await expect(volume).toBeInViewport()
   await volume.fill('37')
   await expect(panel.getByText('37%', { exact: true })).toBeVisible()

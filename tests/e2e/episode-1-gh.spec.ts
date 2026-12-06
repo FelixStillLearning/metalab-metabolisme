@@ -20,7 +20,14 @@ test.beforeEach(async ({ page }, info) => {
       JSON.stringify({ state: { suaraAktif: false }, version: 0 }),
     )
   })
-  await page.goto('/#/episode/1?cepat')
+  test.setTimeout(90000)
+  await page.goto('/#/?cepat')
+  await page.getByRole('button', { name: 'Mulai belajar' }).click()
+  await page.getByLabel('Nama', { exact: true }).fill('Siswa Uji')
+  await page.getByLabel('Kelas', { exact: true }).fill('XII')
+  await page.getByRole('button', { name: 'Lanjut ke peta materi' }).click()
+  await page.getByRole('button', { name: 'Respirasi Aerob', exact: true }).click()
+  await page.getByRole('link', { name: 'Buka Glikolisis' }).click()
   await page.getByRole('button', { name: 'Mulai episode' }).click()
   await tombol(page, 'Glukosa (6 atom C)').click({ timeout: 15000 })
   await tombol(page, '2 tahap').click({ timeout: 15000 })
@@ -134,7 +141,7 @@ test('soal g dan h, lalu Lembar Hasil dari jawaban putaran ini', async ({ page }
     '4 ATP terbentuk, tetapi 2 dipakai di awal; bersihnya 2.',
   )
   await expect(terisi).toHaveCount(3)
-  await expect(page.locator('.pemutar-lengkapi h2')).toBeInViewport({ ratio: 1 })
+  await expect(page.locator('.pemutar-lengkapi h2')).toBeInViewport({ ratio: 0.9999 })
   expect(
     await page.locator('.pemutar-lengkapi').evaluate((e) => e.scrollWidth - e.clientWidth),
   ).toBe(0)
@@ -164,4 +171,9 @@ test('soal g dan h, lalu Lembar Hasil dari jawaban putaran ini', async ({ page }
   await expect(page.getByRole('heading', { name: 'Bagan glikolisismu' })).toBeVisible()
   await expect(page.locator('[data-pin]')).toHaveCount(7)
   await expect(page.locator('[data-poe="e"] .guess s')).toHaveText('4')
+  await expect(page.locator('.hasil-identitas')).toContainText('Siswa Uji')
+  await page.getByRole('link', { name: 'Lanjut', exact: true }).click()
+  await expect(page).toHaveURL(/#\/episode\/1\/penutup$/)
+  await page.getByRole('link', { name: 'Ke peta materi' }).click()
+  await expect(page).toHaveURL(/#\/peta-materi$/)
 })

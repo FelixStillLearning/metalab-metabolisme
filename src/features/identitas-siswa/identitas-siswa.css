@@ -7,12 +7,12 @@
 
 .siswa-dialog {
   position: fixed;
-  top: 50%;
+  top: calc(var(--atas-dialog, 0px) + var(--tinggi-dialog, 100dvh) / 2);
   left: 50%;
   translate: -50% -50%;
   z-index: 51;
   width: min(460px, calc(100% - 32px));
-  max-height: calc(100dvh - 32px);
+  max-height: calc(var(--tinggi-dialog, 100dvh) - 32px);
   overflow-y: auto;
   padding: clamp(20px, 4vw, 32px);
   border: 2px solid var(--color-ink);

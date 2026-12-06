@@ -1,5 +1,4 @@
 import { expect, test, type Page } from '@playwright/test'
-import { skalaLayar } from './bantu/skala.js'
 import { latarMemenuhiLayar } from './bantu/latar.js'
 import { JAWABAN, POE, RUMPANG } from '../../src/episodes/episode-2-dekarboksilasi/isi.js'
 
@@ -82,10 +81,12 @@ test('E2 alur penuh, dua POE, karbon, hasil/cetak, data terpisah dan replay', as
   await latarMemenuhiLayar(page, 'matriks')
   await page.screenshot({ path: info.outputPath('karboksil-tebak.png') })
   await tebak(page, 'c', 2)
-  await page.waitForFunction(() => document.querySelector('[data-word="KRAAK!"]'), null, {
-    polling: 'raf',
+  // Jeda pada frame letupan sebelum animasi singkat ini sempat selesai.
+  await page.waitForFunction(() => {
+    if (!document.querySelector('[data-word="KRAAK!"]')) return false
+    document.querySelector<HTMLButtonElement>('button[aria-label="Jeda (spasi)"]')!.click()
+    return true
   })
-  await page.getByRole('button', { name: 'Jeda (spasi)' }).click()
   await expect(page.locator('[data-effect="split-burst"]')).toHaveCount(2)
   expect(
     await page
@@ -262,11 +263,10 @@ for (const [karbon, pembawa] of [
       expect(card.y).toBeGreaterThanOrEqual(0)
       expect(card.x + card.width).toBeLessThanOrEqual(668)
       expect(card.y + card.height).toBeLessThanOrEqual(376)
-      const skala = await skalaLayar(page)
       for (const token of await page.locator('.tok').all()) {
         const b = (await token.boundingBox())!
         expect(b.x + b.width).toBeLessThan(card.x)
-        expect(b.height / skala).toBeGreaterThanOrEqual(44)
+        expect(b.height).toBeGreaterThanOrEqual(44)
       }
       if (k === 'c') await page.screenshot({ path: info.outputPath('667-tebak.png') })
       const token = page.getByRole('button', { name: POE[k].zat[index], exact: true })

@@ -1,5 +1,5 @@
 import { Dialog } from '@base-ui/react/dialog'
-import { useId, useState, type ReactElement } from 'react'
+import { useEffect, useId, useRef, useState, type ReactElement } from 'react'
 import { useSiswa } from '../../stores/siswa'
 import './identitas-siswa.css'
 
@@ -11,6 +11,23 @@ function IdentitasSiswa({ pemicu, setelahSimpan }: Props) {
   const [nama, setNama] = useState(siswa.nama)
   const [kelas, setKelas] = useState(siswa.kelas)
   const id = useId()
+  const popup = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const layar = window.visualViewport
+    if (!buka || !layar) return
+    const sesuaikan = () => {
+      popup.current?.style.setProperty('--tinggi-dialog', `${layar.height}px`)
+      popup.current?.style.setProperty('--atas-dialog', `${layar.offsetTop}px`)
+    }
+    sesuaikan()
+    layar.addEventListener('resize', sesuaikan)
+    layar.addEventListener('scroll', sesuaikan)
+    return () => {
+      layar.removeEventListener('resize', sesuaikan)
+      layar.removeEventListener('scroll', sesuaikan)
+    }
+  }, [buka])
 
   return (
     <Dialog.Root
@@ -26,7 +43,7 @@ function IdentitasSiswa({ pemicu, setelahSimpan }: Props) {
       <Dialog.Trigger render={pemicu} />
       <Dialog.Portal>
         <Dialog.Backdrop className="siswa-latar" />
-        <Dialog.Popup className="siswa-dialog">
+        <Dialog.Popup ref={popup} className="siswa-dialog">
           <Dialog.Title>Nama dan kelasmu</Dialog.Title>
           <Dialog.Description>
             Isi untuk dicantumkan di lembar jawaban. Data disimpan di browser ini dan bisa kamu ubah

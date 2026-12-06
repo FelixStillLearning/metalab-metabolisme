@@ -80,3 +80,21 @@
   right: 5%;
   transform: none;
 }
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .episode-2 .pemutar-panggung:has([data-objek='jumlah-piruvat']) .pemutar-narator {
+    width: calc(var(--lebar-aman) - 20px / var(--skala, 1));
+    bottom: 2%;
+    --maskot: 10cqw;
+  }
+  .episode-2 .pemutar-panggung:has([data-objek='jumlah-piruvat']) .pemutar-gelembung {
+    padding-block: 10px;
+    margin-bottom: 0;
+  }
+  .episode-2 [data-objek='label-matriks'] {
+    translate: 0 80px;
+  }
+  .episode-2 .e2-konteks-isi {
+    translate: 0 -100px;
+  }
+}

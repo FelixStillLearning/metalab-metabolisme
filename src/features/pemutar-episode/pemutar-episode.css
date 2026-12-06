@@ -1233,3 +1233,104 @@
 .pemutar-volume p {
   font-size: 11px;
 }
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .pemutar {
+    overflow: clip;
+    --sentuh: calc(44.02px / var(--skala, 1));
+    --teks-hp: calc(14px / var(--skala, 1));
+    --lebar-aman: calc(var(--layar-l, 100vw) - var(--aman-kiri) - var(--aman-kanan));
+  }
+  .pemutar .pemutar-bilah {
+    max-width: calc(var(--lebar-aman) * 0.51);
+  }
+  .pemutar .pemutar-ib {
+    width: var(--sentuh);
+    height: var(--sentuh);
+  }
+  .pemutar .pemutar-ib svg {
+    width: calc(var(--sentuh) * 0.44);
+    height: auto;
+  }
+  .pemutar .pemutar-posisi {
+    min-width: 0;
+    font-size: var(--teks-hp);
+  }
+  .pemutar .pemutar-panduan {
+    width: calc(var(--lebar-aman) * 0.44);
+  }
+  .pemutar .pemutar-panduan-kartu {
+    padding-block: calc(10px / var(--skala, 1));
+  }
+  .pemutar .pemutar-panduan-kartu,
+  .pemutar .pemutar-panggung .pemutar-narator .pemutar-gelembung,
+  .pemutar .pemutar-soal h2,
+  .pemutar .pemutar-opsi .pemutar-pilihan,
+  .pemutar .pemutar-soal .pemutar-kirim,
+  .pemutar .pemutar-kalimat,
+  .pemutar .chip {
+    font-size: var(--teks-hp);
+  }
+  .pemutar
+    .pemutar-panggung
+    :is(
+      .pemutar-pilihan,
+      .pemutar-kirim,
+      .chip,
+      .tok,
+      .pemutar-sasaran,
+      .tombol-utama,
+      .pemutar-kembali
+    ) {
+    min-height: var(--sentuh);
+    min-width: var(--sentuh);
+  }
+  .pemutar .pemutar-panggung .card :is(p, h3, button),
+  .pemutar .pemutar-sampul :is(p, .tombol-utama, .pemutar-kembali) {
+    font-size: var(--teks-hp);
+  }
+  .pemutar .pemutar-sampul-aksi {
+    flex-wrap: nowrap;
+  }
+  .pemutar .pemutar-kembali {
+    align-items: center;
+  }
+  .pemutar .pemutar-akhir {
+    top: auto;
+    bottom: 18%;
+  }
+  .pemutar-poe:has(.tok:not(.tok-zat)) {
+    --jarak-atp: max(0px, var(--sentuh) + 6px - 6.25cqw);
+  }
+  .pemutar-poe .tok:not(.tok-zat, [data-seret]) {
+    margin-left: calc(var(--kolom-atp) * var(--jarak-atp));
+    margin-top: calc(var(--baris-atp) * var(--jarak-atp));
+  }
+  .pemutar-poe:has(.tok:not(.tok-zat)) .poe-zone:not([data-nampan]) {
+    min-width: calc(var(--sentuh) * 3.9);
+  }
+  .pemutar-poe .poe-zone[data-nampan] {
+    min-width: calc(37.5cqw + 6 * var(--jarak-atp));
+    margin-left: calc(3 * var(--jarak-atp));
+  }
+  .pemutar-poe:has([data-nampan]) .tok.placed:not([data-seret]) {
+    margin-left: calc((3 + var(--kolom-atp)) * var(--jarak-atp));
+  }
+  .episode-1 .card.bottom {
+    max-height: 46%;
+  }
+  .pemutar .gtag {
+    top: calc(max(12px, var(--aman-atas)) + var(--sentuh) + 6px);
+    left: max(12px, calc(var(--layar-l, 100vw) * 0.012), var(--aman-kiri));
+  }
+  .pemutar [data-objek='label-sitosol'] text {
+    translate: -380px 100px;
+  }
+  .pemutar[data-skala] .pemutar-panel {
+    zoom: calc(1 / var(--skala));
+    width: min(520px, calc(100vw - env(safe-area-inset-left)));
+    padding-right: max(18px, env(safe-area-inset-right));
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+    --sentuh: 44px;
+  }
+}

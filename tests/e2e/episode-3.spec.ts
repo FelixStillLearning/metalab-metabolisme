@@ -1,5 +1,4 @@
 import { expect, test, type Page } from '@playwright/test'
-import { skalaLayar } from './bantu/skala.js'
 import { JAWABAN, POE, RUMPANG, ZAT, type PoeE3 } from '../../src/episodes/episode-3-krebs/isi.js'
 
 async function mulai(page: Page) {
@@ -62,12 +61,11 @@ async function tempatkan(page: Page) {
     const salah = [1, 2, 3, 4, 5, 6, 7, 8].find((n) => !(z.tahap as readonly number[]).includes(n))!
     await page.getByRole('button', { name: `${z.nama} ke tahap ${salah}`, exact: true }).click()
     await expect(page.locator('[data-gelembung]')).toContainText(z.pesan)
-    const k = await skalaLayar(page)
     for (const n of z.tahap) {
       const b = page.getByRole('button', { name: `${z.nama} ke tahap ${n}`, exact: true })
       const r = (await b.boundingBox())!
-      expect(r.height / k).toBeGreaterThanOrEqual(44)
-      expect(r.width / k).toBeGreaterThanOrEqual(44)
+      expect(r.height).toBeGreaterThanOrEqual(44)
+      expect(r.width).toBeGreaterThanOrEqual(44)
       const sumber = (await page
         .getByRole('button', { name: `Seret ${z.nama} ke tahap`, exact: true })
         .boundingBox())!
@@ -220,10 +218,9 @@ for (const [karbon, putaran] of [
     await mulai(page)
     await expect(page.locator('#poe-tebak-judul')).toBeVisible({ timeout: 15000 })
     const card = (await page.locator('.poe-card').boundingBox())!
-    const k = await skalaLayar(page)
     for (const token of await page.locator('.tok').all()) {
       const b = (await token.boundingBox())!
-      expect(b.height / k).toBeGreaterThanOrEqual(44)
+      expect(b.height).toBeGreaterThanOrEqual(44)
       expect(b.x + b.width).toBeLessThanOrEqual(card.x)
     }
     await page.screenshot({ path: info.outputPath('667-tebak.png') })
@@ -235,12 +232,11 @@ for (const [karbon, putaran] of [
     await page.screenshot({ path: info.outputPath('667-oksaloasetat.png') })
     await jelaskan(page, 'i·1')
     await page.getByRole('button', { name: 'Seret H₂O ke tahap', exact: true }).waitFor()
-    const skala = await skalaLayar(page)
     const bilah = (await page.locator('.pemutar-bilah').boundingBox())!
     const gelembung = (await page.locator('.pemutar-gelembung').boundingBox())!
     for (const b of await page.getByRole('button', { name: /H₂O ke tahap/ }).all()) {
       const r = (await b.boundingBox())!
-      expect(r.height / skala).toBeGreaterThanOrEqual(44)
+      expect(r.height).toBeGreaterThanOrEqual(44)
       // Di bawah bilah kontrol dan di atas gelembung narasi
       expect(r.y).toBeGreaterThanOrEqual(bilah.y + bilah.height)
       expect(r.y + r.height).toBeLessThanOrEqual(gelembung.y)

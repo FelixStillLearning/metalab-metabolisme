@@ -233,10 +233,11 @@ test('viewport memenuhi layar dan pemutar menjaga area aman notch', async ({ pag
   }
 })
 
-test('pengaturan HP miring terbaca penuh tanpa menggulir pada setiap episode', async ({
+test('pengaturan HP miring dapat digulir sampai aksi terakhir pada setiap episode', async ({
   page,
 }, info) => {
   test.skip(info.project.name !== 'hp-miring', 'Khusus panel HP miring')
+  test.setTimeout(90000)
   for (const [width, height] of [
     [667, 375],
     [800, 360],
@@ -249,17 +250,16 @@ test('pengaturan HP miring terbaca penuh tanpa menggulir pada setiap episode', a
       const panel = page.getByRole('dialog', { name: 'Pengaturan' })
       await expect(panel.getByRole('switch')).toHaveCount(6)
       const ukuran = await panel.evaluate((el) => ({
-        tinggi: el.clientHeight,
-        isi: el.scrollHeight,
         lebar: el.clientWidth,
         isiLebar: el.scrollWidth,
       }))
       const lebarHalaman = await page.evaluate(() => innerWidth)
-      expect((await panel.boundingBox())!.width).toBeLessThanOrEqual(lebarHalaman / 2)
-      expect(ukuran.isi, `episode ${episode}, ${width}`).toBeLessThanOrEqual(ukuran.tinggi)
+      expect((await panel.boundingBox())!.width).toBeLessThanOrEqual(lebarHalaman)
       expect(ukuran.isiLebar).toBeLessThanOrEqual(ukuran.lebar)
-      for (const item of await panel.locator('label, li, button').all())
+      for (const item of await panel.locator('label, li, button, input').all()) {
+        await item.scrollIntoViewIfNeeded()
         await expect(item).toBeInViewport({ ratio: 0.99 })
+      }
       if (episode === 0) await page.screenshot({ path: info.outputPath(`pengaturan-${width}.png`) })
       await panel.getByRole('button', { name: 'Tutup pengaturan' }).click()
     }

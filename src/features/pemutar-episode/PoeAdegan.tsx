@@ -43,6 +43,7 @@ export function PoeAdegan() {
   const tanggapan = useRef<HTMLDivElement>(null)
   // Seret token; posisi dalam satuan adegan 1600x900
   const wadahToken = useRef<HTMLDivElement>(null)
+  const zona = useRef<HTMLDivElement>(null)
   const tarik = useRef<{ i: number; x0: number; y0: number; geser: boolean } | null>(null)
   const abaikanKlik = useRef(false)
   const [seret, setSeret] = useState<{ i: number; x: number; y: number; over: boolean } | null>(
@@ -52,12 +53,7 @@ export function PoeAdegan() {
 
   useEffect(() => {
     const isi = tanggapan.current
-    const kartu = isi?.closest<HTMLElement>('.poe-card-explain')
-    if (isi && kartu) {
-      const batasBawah = kartu.getBoundingClientRect().top + kartu.clientTop + kartu.clientHeight
-      const terpotong = isi.getBoundingClientRect().bottom - batasBawah
-      kartu.scrollTop += Math.max(0, terpotong + 12)
-    }
+    isi?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }, [alasanTerpilih])
 
   useEffect(() => {
@@ -70,10 +66,12 @@ export function PoeAdegan() {
     const r = wadahToken.current!.getBoundingClientRect()
     return [((e.clientX - r.left) / r.width) * 1600, ((e.clientY - r.top) / r.height) * 900]
   }
-  const diZona = (x: number, y: number) =>
-    poe.tahap === 'tebak' &&
-    Math.abs(x - poe.zone.x) < poe.zone.w / 2 &&
-    Math.abs(y - poe.zone.y) < poe.zone.h / 2
+  const diZona = (e: PointerEvent) => {
+    const r = zona.current!.getBoundingClientRect()
+    return (
+      e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom
+    )
+  }
 
   const langkah = ['Tebak', 'Amati', 'Jelaskan']
   const langkahAktif =
@@ -94,6 +92,7 @@ export function PoeAdegan() {
       {poe.tahap === 'tebak' && (
         <>
           <div
+            ref={zona}
             className="poe-zone"
             data-nampan={poe.zone.nampan || undefined}
             data-over={seret?.over || undefined}
@@ -125,7 +124,21 @@ export function PoeAdegan() {
                   key={i}
                   type="button"
                   className={`tok${isPlaced ? ' placed' : ''}${zat ? ' tok-zat' : ''}`}
-                  style={{ left: `${x / 16}%`, top: `${y / 9}%` }}
+                  style={
+                    {
+                      left: `${x / 16}%`,
+                      top: `${y / 9}%`,
+                      ...(!zat &&
+                        !diseret && {
+                          '--kolom-atp': isPlaced
+                            ? placedIdx - (poe.placed.length - 1) / 2
+                            : poe.zone.nampan
+                              ? i % 3
+                              : 0,
+                          '--baris-atp': isPlaced ? 0 : poe.zone.nampan ? Math.floor(i / 3) : i - 1,
+                        }),
+                    } as CSSProperties
+                  }
                   data-seret={diseret || undefined}
                   disabled={dijeda}
                   aria-label={`${nama}${isPlaced ? ` di ${poe.zone.name}` : ''}`}
@@ -147,7 +160,7 @@ export function PoeAdegan() {
                     if (!t.geser && Math.hypot(e.clientX - t.x0, e.clientY - t.y0) < 6) return
                     t.geser = true
                     const [sx, sy] = keAdegan(e)
-                    setSeret({ i, x: sx, y: sy, over: diZona(sx, sy) })
+                    setSeret({ i, x: sx, y: sy, over: diZona(e) })
                   }}
                   onPointerUp={(e) => {
                     const t = tarik.current
@@ -156,7 +169,7 @@ export function PoeAdegan() {
                     // Klik sesudah seret tidak dihitung ketukan
                     abaikanKlik.current = true
                     setSeret(null)
-                    if (diZona(...(keAdegan(e) as [number, number])) !== isPlaced) poe.taruhToken(i)
+                    if (diZona(e) !== isPlaced) poe.taruhToken(i)
                   }}
                   onPointerCancel={() => {
                     tarik.current = null
