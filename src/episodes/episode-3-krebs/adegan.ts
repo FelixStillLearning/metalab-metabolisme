@@ -436,6 +436,7 @@ async function tempatkan(p: Panggung, roda: Roda) {
     bab(z.k)
     const href = { 'H₂O': h2o, ATP: atp, NADH: nadh, 'FADH₂': fadh2 }[z.nama]
     const token = gambar(p.fx, href, 1100, 400, 180, 90)
+    token.dataset.objek = 'zat'
     label(token, 0, 75, z.nama, 26)
     await say(
       p,
@@ -466,7 +467,7 @@ async function tempatkan(p: Panggung, roda: Roda) {
         ),
         salah: () => pesan(z.pesan),
       },
-      { teks: `Seret ${z.nama} ke tahap`, gambar: href, posisi: [1100, 230], ukuran: [180, 90] },
+      { teks: `Seret ${z.nama} ke tahap`, gambar: href, posisi: [1100, 400], ukuran: [180, 90] },
     )
     catat(z.k)
     await say(p, `zat-${z.k}-selesai`, z.pesan)
