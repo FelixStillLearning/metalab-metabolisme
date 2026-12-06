@@ -36,15 +36,16 @@
   transform-origin: 0 0;
 }
 
-/* Latar lebar (sumber 1672x941 + 293 px tiap sisi) di belakang panggung. Ukuran dan letaknya sama
-   dengan gambar latar di adegan, jadi bilah di luar 16:9 berisi lanjutan latar yang menyambung. */
+/* Latar lebar (sumber 1672x941 + 293 px atas-bawah, 670 px kiri-kanan) di belakang panggung. Ukuran
+   dan letaknya sama dengan gambar latar di adegan, jadi bilah di luar 16:9 berisi lanjutan latar
+   yang menyambung. */
 .pemutar-latar {
   position: absolute;
   inset: 0;
   background-position: calc(50% + (var(--aman-kiri) - var(--aman-kanan)) / 2)
     calc(50% + (var(--aman-atas) - var(--aman-bawah)) / 2);
   background-repeat: no-repeat;
-  background-size: calc(var(--panggung) * 2258 / 1672) calc(var(--panggung) * 9 / 16 * 1527 / 941);
+  background-size: calc(var(--panggung) * 3012 / 1672) calc(var(--panggung) * 9 / 16 * 1527 / 941);
   animation: pemutar-latar-masuk 600ms both;
 }
 
