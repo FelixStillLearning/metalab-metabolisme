@@ -56,3 +56,7 @@ Mono 44,1 kHz; durasi masing-masing sekitar 480, 260, dan 160 ms. Filter 100–6
 - `musik-menu`: berkas pengguna `edu_bio_menu_theme.mp3`, untuk Peta Materi.
 
 MP3 disalin dari berkas yang diberikan pengguna; OGG dikonversi memakai Vorbis kualitas 4. Musik berulang selama halaman terbuka, mengikuti saklar musik, bisu, dan volume utama.
+
+## Narasi rekaman (6 Desember 2026)
+
+Berkas `src/assets/audio/narasi/<id>.mp3` (MP3 mono 44,1 kHz, 128 kbps) dibuat tim dengan ElevenLabs dari naskah narasi proyek. Nama berkas sama dengan id kalimat di kode. Paket akun dan ketentuan penggunaan ElevenLabs saat pembuatan belum dicatat.
