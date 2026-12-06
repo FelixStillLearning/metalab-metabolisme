@@ -1,5 +1,5 @@
 import { Collapsible } from '@base-ui/react/collapsible'
-import { ArrowLeft, ArrowRight, ChevronRight, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import aerob from '../../assets/images/bagian-aerob.webp'
@@ -45,7 +45,6 @@ function PetaMateri() {
     musik(true, 'musik-menu')
     return () => musik(false)
   }, [])
-  const tombolAerob = useRef<HTMLButtonElement>(null)
   const laci = useRef<HTMLDivElement>(null)
 
   const ubah = (buka: boolean) => {
@@ -121,7 +120,6 @@ function PetaMateri() {
         <Collapsible.Root open={terbuka} onOpenChange={ubah} className="peta-aerob">
           <h2 className="flex">
             <Collapsible.Trigger
-              ref={tombolAerob}
               aria-label="Respirasi Aerob"
               className="peta-kertas peta-kartu peta-pemicu group cursor-pointer text-left"
               style={urutan(1)}
@@ -145,22 +143,9 @@ function PetaMateri() {
 
           <Collapsible.Panel ref={laci} keepMounted className="peta-kertas peta-laci">
             <div className="peta-laci-isi">
-              {/* Tombol tutup di kiri: di HP laci lebih lebar dari layar, tepi kanannya tidak terlihat */}
-              <div className="flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => {
-                    ubah(false)
-                    tombolAerob.current?.focus()
-                  }}
-                  className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-paper px-3 font-head font-extrabold shadow-kertas-sm"
-                >
-                  Tutup episode <X aria-hidden="true" className="size-5" />
-                </button>
-                <p className="font-head text-xl font-extrabold text-balance">
-                  Respirasi Aerob: dari glukosa sampai ATP
-                </p>
-              </div>
+              <p className="font-head text-xl font-extrabold text-balance">
+                Respirasi Aerob: dari glukosa sampai ATP
+              </p>
               <ol aria-label="Episode respirasi aerob" className="peta-episode">
                 {EPISODE.map(({ judul, tempat, ikon }, i) => (
                   <li key={judul} className="peta-kertas peta-kartu" style={urutan(i)}>
