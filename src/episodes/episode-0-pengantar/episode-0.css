@@ -390,6 +390,11 @@
 .episode-0-hasil .hasil-sisi {
   overflow: visible;
 }
+/* Seluruh lembar E0 yang digulir, bukan kolom kanan. Tombol sticky di sini terdorong menutupi
+   kotak penjelasan (lembar HP diperkecil dengan scale), jadi tombol ikut alur biasa. */
+.episode-0-hasil .hasil-aksi {
+  position: static;
+}
 .e0-rangkuman-hasil {
   display: grid;
   gap: 20px;

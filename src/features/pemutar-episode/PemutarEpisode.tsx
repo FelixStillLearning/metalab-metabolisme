@@ -19,6 +19,7 @@ import PanelPengaturan from './PanelPengaturan'
 import LengkapiAdegan from './LengkapiAdegan'
 import PilihanAdegan from './PilihanAdegan'
 import PoeAdegan, { HasilTebakan } from './PoeAdegan'
+import { pantauPetunjuk } from './suaraPetunjuk'
 import './pemutar-episode.css'
 
 export type Bab = { k: string; t: string; poe?: boolean }
@@ -120,7 +121,6 @@ function PemutarEpisode({
       kendali.abort()
       // Gerak yang sedang berjalan ikut dihentikan; janjinya tidak pernah selesai, adegan sudah batal
       gsap.killTweensOf([s, ...s.querySelectorAll('*')])
-      window.speechSynthesis?.cancel()
       musik(false)
       jedaSemua(false)
       g.replaceChildren()
@@ -130,6 +130,8 @@ function PemutarEpisode({
   }, [])
 
   // HP diputar ke tegak di tengah episode: dijeda, dan tidak lanjut sendiri saat miring lagi
+  useEffect(pantauPetunjuk, [])
+
   useEffect(() => {
     const tegak = matchMedia(TEGAK)
     const cek = () => {

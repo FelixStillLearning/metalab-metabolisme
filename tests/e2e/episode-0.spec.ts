@@ -1,6 +1,7 @@
 import { writeFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 import { skalaLayar } from './bantu/skala.js'
+import { bisukanNarasi } from './bantu/narasi.js'
 import { SOAL, TABEL } from '../../src/episodes/episode-0-pengantar/isi.js'
 
 const HASIL = {
@@ -285,6 +286,12 @@ test('hasil E0 terbaca, tanpa POE, tabel cetak lengkap, lanjut ke E1 tanpa mengh
   await siapkan(page, true)
   await page.goto('/#/episode/0/hasil')
   await expect(page.locator('.hasil-episode')).toHaveText('Episode 0 · Pengantar metabolisme')
+  // Kotak penjelasan tampil di atas tombol tanpa perlu menggulir
+  const isian = (await page
+    .getByLabel('Apa hubungan bahan dan hasil', { exact: false })
+    .boundingBox())!
+  const aksi = (await page.locator('.hasil-aksi').boundingBox())!
+  expect(isian.y + isian.height).toBeLessThanOrEqual(aksi.y + 1)
   await expect(page.getByRole('heading', { name: /POE|Tebakanmu/ })).toHaveCount(0)
   await expect(page.locator('.hasil .e0-tabel-hasil tbody tr')).toHaveCount(5)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -416,7 +423,7 @@ test('jawaban mengisi kotak saat narasi pertanyaan masih berjalan dan petunjuk d
 }, info) => {
   test.skip(info.project.name !== 'desktop', 'Narasi terkendali pada desktop')
   await siapkan(page)
-  await page.addInitScript((tanya) => {
+  await page.addInitScript(() => {
     localStorage.setItem(
       'metalab-pengaturan',
       JSON.stringify({
@@ -424,25 +431,13 @@ test('jawaban mengisi kotak saat narasi pertanyaan masih berjalan dan petunjuk d
         version: 0,
       }),
     )
-    Object.defineProperty(window, 'SpeechSynthesisUtterance', {
-      value: class {
-        text: string
-        constructor(teks: string) {
-          this.text = teks
-        }
-      },
-    })
-    Object.defineProperty(speechSynthesis, 'getVoices', {
-      value: () => [{ lang: 'id-ID', name: 'Suara uji' }],
-    })
-    Object.defineProperty(speechSynthesis, 'speak', {
-      value: (u: SpeechSynthesisUtterance) => {
-        if (u.text === tanya)
-          (window as unknown as { pertanyaanAktif: boolean }).pertanyaanAktif = true
-        else queueMicrotask(() => u.onend?.(new Event('end') as SpeechSynthesisEvent))
-      },
-    })
-  }, SOAL[0].tanya)
+  })
+  // Rekaman pertanyaan soal a tidak pernah selesai dimuat (narasi masih berjalan); rekaman lain
+  // gagal dimuat sehingga langsung selesai.
+  let pertanyaanAktif = false
+  await bisukanNarasi(page, (r) => {
+    if (r.request().url().includes('e0-1.5a-tanya')) return (pertanyaanAktif = true)
+  })
   await page.goto('/#/episode/0?cepat')
   await page.getByRole('button', { name: 'Mulai episode' }).click()
   const pilihan = page.getByRole('button', { name: SOAL[0].opsi[0], exact: true })
@@ -470,9 +465,7 @@ test('jawaban mengisi kotak saat narasi pertanyaan masih berjalan dan petunjuk d
     .poll(async () => Math.abs((await page.locator('.e0-reaksi').boundingBox())!.y - posisiAwal))
     .toBeLessThan(1)
   await page.screenshot({ path: info.outputPath('isian-terisi-di-tengah.png') })
-  expect(
-    await page.evaluate(() => (window as unknown as { pertanyaanAktif: boolean }).pertanyaanAktif),
-  ).toBe(true)
+  expect(pertanyaanAktif).toBe(true)
   await page.goto('/#/peta-materi')
 })
 

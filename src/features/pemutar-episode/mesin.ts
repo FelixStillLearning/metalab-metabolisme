@@ -322,12 +322,13 @@ export function skalaPanelZoom(p: Panggung) {
 export const camTo = (p: Panggung, x: number, y: number, s: number, ms = 1400) =>
   to(p.cam, { x: 800 - x * s, y: 450 - y * s, s }, ms, 'kamera')
 
-// Latar lebar: sumber 1672x941 diperlebar 293 px di tiap sisi (2258x1527). Bagian tengahnya tepat
-// menutup adegan 1600x900; sisanya ditampilkan .pemutar-latar di bilah layar yang tidak 16:9.
+// Latar lebar: sumber 1672x941 diperlebar 293 px ke atas-bawah dan 670 px ke kiri-kanan (3012x1527).
+// Bagian tengahnya tepat menutup adegan 1600x900; sisanya ditampilkan .pemutar-latar di bilah layar
+// yang tidak 16:9 (cukup sampai sekitar 3,2:1, HP mendatar dengan toolbar browser).
 const LATAR = {
-  x: (-293 * 1600) / 1672,
+  x: (-670 * 1600) / 1672,
   y: (-293 * 900) / 941,
-  width: (2258 * 1600) / 1672,
+  width: (3012 * 1600) / 1672,
   height: (1527 * 900) / 941,
   preserveAspectRatio: 'none',
 }

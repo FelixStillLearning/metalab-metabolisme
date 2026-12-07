@@ -350,22 +350,24 @@
   }
 
   /* Teks tegak disusun berdampingan, bukan bertumpuk, supaya kartu tidak lebih tinggi dari layar */
-  .peta-materi .peta-jalur:has(.peta-pemicu[data-panel-open]) .peta-samping {
-    width: auto;
-    padding: 16px 12px;
-  }
+  @media (orientation: landscape), (min-width: 768px) {
+    .peta-materi .peta-jalur:has(.peta-pemicu[data-panel-open]) .peta-samping {
+      width: auto;
+      padding: 16px 12px;
+    }
 
-  .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-samping {
-    flex-direction: row;
-    align-items: flex-start;
-  }
+    .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-samping {
+      flex-direction: row;
+      align-items: flex-start;
+    }
 
-  .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-samping .peta-nomor {
-    font-size: 28px;
-  }
+    .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-samping .peta-nomor {
+      font-size: 28px;
+    }
 
-  .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-samping .peta-nama {
-    font-size: 20px;
+    .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-samping .peta-nama {
+      font-size: 20px;
+    }
   }
 
   .peta-materi .peta-maskot {

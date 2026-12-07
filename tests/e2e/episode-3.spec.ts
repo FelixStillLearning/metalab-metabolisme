@@ -58,6 +58,14 @@ async function tempatkan(page: Page) {
       }
     }
     await page.getByRole('button', { name: `Seret ${z.nama} ke tahap`, exact: true }).waitFor()
+    // Area seret berada tepat di atas gambar zat yang terlihat
+    const pegangan = (await page
+      .getByRole('button', { name: `Seret ${z.nama} ke tahap`, exact: true })
+      .boundingBox())!
+    const gambarZat = (await page.locator('[data-objek="zat"]').boundingBox())!
+    expect(
+      Math.abs(pegangan.y + pegangan.height / 2 - (gambarZat.y + gambarZat.height / 2)),
+    ).toBeLessThan(gambarZat.height / 2)
     const salah = [1, 2, 3, 4, 5, 6, 7, 8].find((n) => !(z.tahap as readonly number[]).includes(n))!
     await page.getByRole('button', { name: `${z.nama} ke tahap ${salah}`, exact: true }).click()
     await expect(page.locator('[data-gelembung]')).toContainText(z.pesan)

@@ -10,6 +10,7 @@ vi.mock('../../src/lib/suara', () => ({
   putar: vi.fn(),
   siapkan: vi.fn(),
   musik: vi.fn(),
+  bolehBersuaraSendiri: () => false,
 }))
 afterEach(cleanup)
 
@@ -23,7 +24,7 @@ test('suara peta hanya dipicu interaksi buka, tutup, dan kembali', async () => {
   expect(putar).not.toHaveBeenCalled()
   await user.click(screen.getByRole('button', { name: 'Respirasi Aerob' }))
   expect(putar).toHaveBeenLastCalledWith('buka-peta')
-  await user.click(screen.getByRole('button', { name: 'Tutup episode' }))
+  await user.click(screen.getByRole('button', { name: 'Respirasi Aerob' }))
   expect(putar).toHaveBeenLastCalledWith('tutup-peta')
   await user.click(screen.getByRole('link', { name: 'Beranda' }))
   expect(putar).toHaveBeenLastCalledWith('kembali')

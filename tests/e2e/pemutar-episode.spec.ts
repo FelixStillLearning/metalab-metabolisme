@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { bisukanNarasi } from './bantu/narasi.js'
 
 const KALIMAT_1 = /^Kamu makan nasi/
 const KALIMAT_2 = /^Itu mitokondria/
@@ -7,6 +8,7 @@ const gelembung = (page: Page) => page.locator('[data-gelembung]')
 const mulai = (page: Page) => page.getByRole('button', { name: 'Mulai episode' }).click()
 
 test.beforeEach(async ({ page }) => {
+  await bisukanNarasi(page)
   await page.goto('/#/episode/1?cepat')
 })
 

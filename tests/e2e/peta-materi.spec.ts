@@ -42,7 +42,8 @@ test('empat episode baru muncul setelah kartu aerob dibuka, bisa ditutup dengan 
   await expect(daftar.getByRole('link')).toHaveCount(4)
   await expect(daftar.getByText('Belum tersedia', { exact: true })).toHaveCount(0)
   await expect(page.getByText(/Aktivitas/)).toHaveCount(0)
-  await page.getByRole('button', { name: 'Tutup episode', exact: true }).focus()
+  await expect(page.getByRole('button', { name: 'Tutup episode' })).toHaveCount(0)
+  await tombol.focus()
   await page.keyboard.press('Space')
   await expect(daftar).toBeHidden()
   await expect(tombol).toHaveAttribute('aria-expanded', 'false')
@@ -221,7 +222,7 @@ test('laci beranimasi saat ditutup, lalu tersembunyi; tanpa animasi saat gerak d
   const laci = page.locator('.peta-laci')
   await page.getByRole('button', { name: 'Respirasi Aerob', exact: true }).click()
   await tungguGerak(page)
-  await page.getByRole('button', { name: 'Tutup episode', exact: true }).click()
+  await page.getByRole('button', { name: 'Respirasi Aerob', exact: true }).click()
   await expect(laci).toHaveAttribute('data-ending-style', '')
   await expect(laci).toHaveCSS('transition-property', /width|height/)
   // Kartu meluncur masuk kembali ke kartu 2, dimulai dari yang terjauh
@@ -243,7 +244,7 @@ test('laci beranimasi saat ditutup, lalu tersembunyi; tanpa animasi saat gerak d
   expect(pudar).toBe(0)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.getByRole('button', { name: 'Respirasi Aerob', exact: true }).click()
-  await page.getByRole('button', { name: 'Tutup episode', exact: true }).click()
+  await page.getByRole('button', { name: 'Respirasi Aerob', exact: true }).click()
   await expect(laci).toBeHidden({ timeout: 100 })
 })
 
@@ -315,7 +316,7 @@ test('maskot mitokondria di kiri bawah, kalimatnya mengikuti keadaan peta', asyn
   await expect(gelembung).toContainText('Glikolisis')
   // Kalimat berganti tanpa gelembung ditempel ulang (tampak seperti dimuat ulang)
   expect(await gelembung.evaluate((el) => el.getAnimations().length)).toBe(0)
-  await page.getByRole('button', { name: 'Tutup episode', exact: true }).click()
+  await page.getByRole('button', { name: 'Respirasi Aerob', exact: true }).click()
   await expect(gelembung).toContainText('Respirasi Aerob')
   expect(await gelembung.evaluate((el) => el.getAnimations().length)).toBe(0)
 })
@@ -335,7 +336,7 @@ test('saat laci dibuka, kartu 1, 3, dan 4 mengecil menjadi lajur; kembali penuh 
     await expect(judul(n)).toHaveCSS('writing-mode', 'vertical-rl')
     expect(await lebar(n)).toBeLessThan(penuh[i] * 0.8)
   }
-  await page.getByRole('button', { name: 'Tutup episode', exact: true }).click()
+  await page.getByRole('button', { name: 'Respirasi Aerob', exact: true }).click()
   await expect(page.locator('.peta-laci')).toBeHidden()
   for (const [i, n] of nama.entries()) {
     await expect(judul(n)).toHaveCSS('writing-mode', 'horizontal-tb')
@@ -375,7 +376,7 @@ test('akordeon: kartu samping melebar bersamaan dengan laci menyusut, bukan sesu
   await tungguGerak(page)
   const lajur = (await pengantar.boundingBox())!.width
   const lebarLaci = (await laci.boundingBox())!.width
-  await page.getByRole('button', { name: 'Tutup episode', exact: true }).click()
+  await page.getByRole('button', { name: 'Respirasi Aerob', exact: true }).click()
   // Di tengah penutupan: laci masih terlihat tapi sudah menyempit, kartu samping sudah melebar
   await page.waitForTimeout(240)
   expect(await laci.isVisible()).toBe(true)
@@ -409,7 +410,7 @@ test('saat menutup, teks kartu samping tetap tegak sampai kartu penuh, lalu lang
   const judul = page.getByRole('heading', { name: 'Pengantar', exact: true })
   await page.getByRole('button', { name: 'Respirasi Aerob', exact: true }).click()
   await tungguGerak(page)
-  await page.getByRole('button', { name: 'Tutup episode', exact: true }).click()
+  await page.getByRole('button', { name: 'Respirasi Aerob', exact: true }).click()
   // Di tengah penutupan kartu masih sempit: teks belum boleh mendatar (terlipat)
   await page.waitForTimeout(150)
   await expect(page.locator('.peta-laci')).toBeVisible()
@@ -473,7 +474,7 @@ test('membuka kartu 2 tetap menampilkan kartu 1 di kiri pada kedua mode gerak', 
       el.scrollLeft = el.scrollWidth
     })
     await expect.poll(() => jalur.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
-    await page.getByRole('button', { name: 'Tutup episode', exact: true }).click()
+    await page.getByRole('button', { name: 'Respirasi Aerob', exact: true }).click()
     await expect(page.locator('.peta-laci')).toBeHidden()
     await aerob.click()
     await page.waitForTimeout(1100)
