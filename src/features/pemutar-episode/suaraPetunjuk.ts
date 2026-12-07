@@ -83,6 +83,18 @@ export function tulisNarasi(ubah: () => void) {
   }
 }
 
+// Petunjuk yang teksnya disusun dari data (mis. tabel E4) tidak bisa masuk PETUNJUK, jadi ID
+// rekamannya diberikan langsung saat kalimat ditulis.
+let idPetunjuk: string | null = null
+export function tulisPetunjuk(id: string, ubah: () => void) {
+  idPetunjuk = id
+  try {
+    ubah()
+  } finally {
+    idPetunjuk = null
+  }
+}
+
 // Memutar rekaman petunjuk tiap kali gelembung berganti ke salah satu teks di atas. Kalimat
 // berikutnya (petunjuk lain atau narasi episode) menghentikannya. Mengembalikan fungsi pelepas.
 export function pantauPetunjuk() {
@@ -96,7 +108,7 @@ export function pantauPetunjuk() {
     if (s.kalimat === lama.kalimat) return
     suara?.abort()
     suara = null
-    const id = PETUNJUK[s.kalimat]
+    const id = idPetunjuk ?? PETUNJUK[s.kalimat]
     if (!id || kendali.otomatis) return
     suara = new AbortController()
     void ucapkan(id, s.kalimat, { signal: suara.signal })

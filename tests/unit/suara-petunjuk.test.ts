@@ -3,6 +3,7 @@ import {
   PETUNJUK,
   pantauPetunjuk,
   tulisNarasi,
+  tulisPetunjuk,
 } from '../../src/features/pemutar-episode/suaraPetunjuk'
 import { usePemutar } from '../../src/stores/pemutar'
 import { usePengaturan } from '../../src/stores/pengaturan'
@@ -82,4 +83,31 @@ test('narasi utama berteks sama dengan petunjuk tidak memutar petunjuk dan mengh
   expect(howl.semua[0].stop).toHaveBeenCalledOnce()
   expect(howl.semua).toHaveLength(1)
   lepas()
+})
+
+test('petunjuk dengan ID langsung diputar walau teksnya tidak ada di daftar', () => {
+  usePengaturan.getState().aturVolume(0.5)
+  usePengaturan.getState().aturSuara(true)
+  usePengaturan.getState().atur('narasi', true)
+  const lepas = pantauPetunjuk()
+
+  tulisPetunjuk('e4-ingat-bahan-krebs', () =>
+    usePemutar.setState({ kalimat: 'Ingat bahan pada Siklus Krebs.' }),
+  )
+  expect(howl.semua).toHaveLength(1)
+  expect(howl.semua[0].src[0]).toMatch(/e4-ingat-bahan-krebs\.mp3/)
+
+  usePemutar.setState({ kalimat: 'Kalimat narasi biasa.' })
+  expect(howl.semua[0].stop).toHaveBeenCalledOnce()
+  expect(howl.semua).toHaveLength(1)
+  lepas()
+})
+
+test('rekaman tabel episode 4 lengkap', () => {
+  const ada = (id: string) => rekaman.includes(`../../src/assets/audio/narasi/${id}.mp3`)
+  for (const b of ['tempat', 'hasil', 'pembawa', 'atp'])
+    expect(ada(`e4-lengkapi-${b}`), b).toBe(true)
+  for (const b of ['bahan', 'tempat', 'oksigen', 'hasil', 'pembawa', 'atp'])
+    for (const k of ['glikolisis', 'dekarboksilasi', 'krebs', 'transpor'])
+      expect(ada(`e4-ingat-${b}-${k}`), `${b}-${k}`).toBe(true)
 })
