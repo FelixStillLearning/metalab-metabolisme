@@ -126,6 +126,9 @@ test('E3 lengkap: delapan tahap, dua POE, zat, hasil/cetak dan replay terpisah',
   await expect(page.locator('[data-model-tahap]')).toHaveCount(8)
   await expect(page.locator('[data-molecule="co2"]')).toHaveCount(2)
   await expect(page.locator('[data-carbon]')).toHaveCount(6)
+  const kartuJelaskan = (await page.locator('.poe-card-explain').boundingBox())!
+  const panduanJelaskan = (await page.locator('.pemutar-panduan').boundingBox())!
+  expect(kartuJelaskan.y).toBeGreaterThanOrEqual(panduanJelaskan.y + panduanJelaskan.height)
   const jejak = await page.evaluate(
     () =>
       (window as unknown as { jejak: { tahap: string; karbon: number; total: number }[] }).jejak,
