@@ -30,7 +30,8 @@ function Gelembung({ mulai }: { mulai: boolean }) {
   const state = usePemutar()
   const { kalimat, pose, pendamping } = state
   const petunjuk = petunjukInteraksi(state)
-  const poseAktif = petunjuk ? '08-menunjuk' : pose
+  const poseAktif =
+    petunjuk && !(state.poe?.tahap === 'tebak' && state.poe.zone.nampan) ? '08-menunjuk' : pose
   const subtitle = usePengaturan((s) => s.subtitle)
   const tampilSubtitle =
     subtitle && !!kalimat && state.poe?.tahap !== 'tebak' && state.poe?.tahap !== 'jelaskan'
