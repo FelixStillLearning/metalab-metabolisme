@@ -227,7 +227,7 @@ async function bahan(p: Panggung) {
   const molekul = [pir, kedua]
   bunyi('geser')
   await Promise.all(molekul.map((m, i) => tempatkan(m, 430, 330 + i * 200, 1.15, 900)))
-  const jumlah = obj(430, 270, p.fx)
+  const jumlah = obj(430, 220, p.fx)
   jumlah.dataset.objek = 'jumlah-piruvat'
   label(jumlah, 0, 0, '2 piruvat · 6 C', 26)
   await say(p, 'substrat-terpilih', '08-menunjuk')
@@ -323,6 +323,7 @@ async function poe(p: Panggung, k: PoeE2, amati: (pilihan: number) => Promise<vo
     right: 0,
     alasanBenar: 1,
     hasil: isi.hasil,
+    pose: '04-penasaran',
   })
   useJawabanE2.getState().catatPoe(k, { tebakan: pilihan.g, alasan: pilihan.r, penjelasan })
   useJawabanE2.getState().catat(k)

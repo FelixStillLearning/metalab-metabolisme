@@ -59,6 +59,13 @@
 .episode-2 .pemutar-panggung:has(.poe-steps) [data-objek='label-matriks'] {
   display: none;
 }
+.episode-2 .pemutar-panggung:has(.poe-card-explain) :is([data-adegan], [data-lapisan='fx']) {
+  opacity: 0 !important;
+  visibility: hidden;
+}
+.episode-2 .pemutar-panggung:has(.poe-zone[data-name='karbon yang keluar']) .pemutar-maskot {
+  translate: -1.5cqw 0;
+}
 .episode-2 [data-objek='jumlah-piruvat'] polygon:not([data-bayangan]) {
   fill: var(--color-accent);
 }
@@ -81,6 +88,10 @@
   transform: none;
 }
 
+.episode-2 .pemutar-panggung:has([data-objek='jumlah-piruvat']) .pemutar-narator {
+  --maskot: 10cqw;
+}
+
 @media (orientation: landscape) and (max-height: 540px) {
   .episode-2 .pemutar-panggung:has([data-objek='jumlah-piruvat']) .pemutar-narator {
     width: calc(var(--lebar-aman) - 20px / var(--skala, 1));
@@ -92,9 +103,6 @@
     margin-bottom: 0;
   }
   .episode-2 [data-objek='label-matriks'] {
-    translate: 0 80px;
-  }
-  .episode-2 .e2-konteks-isi {
-    translate: 0 -100px;
+    translate: 180px -20px;
   }
 }

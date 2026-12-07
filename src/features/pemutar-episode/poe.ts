@@ -1,5 +1,5 @@
 import { bunyi } from '../../lib/suara'
-import { usePemutar, type PoeTebakState } from '../../stores/pemutar'
+import { usePemutar, type PoeTebakState, type PoseMaskot } from '../../stores/pemutar'
 import { kendali } from './mesin'
 import { acak } from './acak'
 
@@ -146,6 +146,7 @@ export function mintaJelaskan(
     right: number
     alasanBenar: number
     hasil: string
+    pose?: PoseMaskot
   },
 ): Promise<number> {
   if (kendali.otomatis) {
@@ -177,7 +178,7 @@ export function mintaJelaskan(
 
     bunyi('muncul')
     usePemutar.setState({
-      pose: '05-menjelaskan',
+      pose: opsi.pose ?? '05-menjelaskan',
       poe: {
         tahap: 'jelaskan',
         judul: 'Alasan mana yang menjelaskan apa yang baru kamu lihat?',
