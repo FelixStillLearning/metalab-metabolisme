@@ -36,11 +36,3 @@ test('tombol peta materi di sampul memutar suara kembali', async () => {
   await userEvent.click(screen.getAllByRole('link', { name: 'Peta materi' })[0])
   expect(bunyi).toHaveBeenCalledExactlyOnceWith('kembali')
 })
-
-test('sampul menampilkan lencana logo di samping tulisan MetaLab', () => {
-  const { container } = sampul()
-  const lencana = container.querySelector<HTMLImageElement>('img[data-logo="lencana"]')
-  expect(lencana?.getAttribute('src')).toMatch(/logo-lencana/)
-  expect(lencana?.getAttribute('alt')).toBe('')
-  expect(screen.getByRole('img', { name: 'MetaLab' })).toBeTruthy()
-})

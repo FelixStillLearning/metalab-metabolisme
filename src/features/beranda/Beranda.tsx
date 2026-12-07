@@ -7,7 +7,6 @@ import letupan from '../../assets/images/efek-letupan.webp'
 import glukosa from '../../assets/images/glukosa.webp'
 import latarHp from '../../assets/images/latar-beranda-hp.webp'
 import latar from '../../assets/images/latar-beranda.webp'
-import logoLencana from '../../assets/images/logo-lencana.webp'
 import logo from '../../assets/images/logo-metalab.webp'
 import maskot from '../../assets/images/maskot-ilmuwan-melambai.webp'
 import sel from '../../assets/images/sel-hewan.webp'
@@ -140,23 +139,14 @@ function Beranda() {
         </div>
 
         <div className="relative z-10 flex flex-col items-start gap-3 landscape:gap-[min(1.6vw,3dvh)]">
-          <div style={tunda(0)} className="tempel flex items-center gap-1.5 landscape:gap-[0.6vw]">
-            <img
-              src={logoLencana}
-              alt=""
-              data-logo="lencana"
-              width={256}
-              height={256}
-              className="size-10 landscape:size-[clamp(45px,min(6.3vw,11.4dvh),123px)]"
-            />
-            <img
-              src={logo}
-              alt="MetaLab"
-              width={840}
-              height={168}
-              className="h-auto w-[min(170px,calc(100vw-252px))] landscape:w-[clamp(150px,min(21vw,38dvh),410px)]"
-            />
-          </div>
+          <img
+            src={logo}
+            alt="MetaLab"
+            width={840}
+            height={168}
+            style={tunda(0)}
+            className="tempel h-auto w-[min(190px,calc(100vw-204px))] landscape:w-[clamp(150px,min(21vw,38dvh),410px)]"
+          />
           <span
             style={tunda(90)}
             className="tempel -rotate-2 rounded-md bg-accent px-3 py-1.5 font-head text-[13px] font-extrabold tracking-wide text-ink shadow-kertas-sm landscape:text-[clamp(12px,1.2vw,24px)]"

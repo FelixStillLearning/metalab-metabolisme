@@ -3,7 +3,6 @@ import { ArrowLeft, Maximize, Pause, Play, Settings } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useReducedMotion } from 'motion/react'
 import { Link } from 'react-router'
-import logoLencana from '../../assets/images/logo-lencana.webp'
 import logo from '../../assets/images/logo-metalab.webp'
 import organelMitokondria from '../../assets/images/organel-mitokondria.webp'
 import ikonPutarHp from '../../assets/images/ui-putar-hp.webp'
@@ -267,10 +266,13 @@ function PemutarEpisode({
               <img src={gambarSampul} alt="" />
             </div>
             <div className="pemutar-sampul-isi">
-              <div className="pemutar-sampul-logo">
-                <img src={logoLencana} alt="" data-logo="lencana" width={256} height={256} />
-                <img src={logo} alt="MetaLab" width={280} height={56} />
-              </div>
+              <img
+                src={logo}
+                alt="MetaLab"
+                className="pemutar-sampul-logo"
+                width={280}
+                height={56}
+              />
               <span className="pemutar-label">{label}</span>
               <h1>{judul}</h1>
               <p>{ringkasan}</p>

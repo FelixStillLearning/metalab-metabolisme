@@ -28,20 +28,6 @@ test('beranda menampilkan judul, logo, dan gambar sel', async ({ page }) => {
   }
 })
 
-test('lencana logo tampil di kiri tulisan MetaLab tanpa menumpuk', async ({ page }) => {
-  await page.goto('/')
-  await tungguMasukSelesai(page)
-  const lencana = page.locator('img[data-logo="lencana"]')
-  await expect(lencana).toBeVisible()
-  await expect
-    .poll(() => lencana.evaluate((el: HTMLImageElement) => el.naturalWidth))
-    .toBeGreaterThan(0)
-  const a = (await lencana.boundingBox())!
-  const b = (await page.getByRole('img', { name: 'MetaLab', exact: true }).boundingBox())!
-  expect(kotakBertumpuk(a, b)).toBe(false)
-  expect(a.x + a.width).toBeLessThanOrEqual(b.x)
-})
-
 test('latar lembaran kertas dengan teks gelap, partikel, dan glukosa', async ({ page }) => {
   await page.goto('/')
   const latar = await page.locator('main').evaluate((el) => getComputedStyle(el).backgroundImage)

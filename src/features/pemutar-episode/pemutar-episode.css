@@ -136,22 +136,12 @@
 }
 
 .pemutar-sampul-logo {
-  display: flex;
-  align-items: center;
-  gap: 0.5cqw;
+  display: block;
+  width: clamp(120px, 13cqw, 200px);
+  height: auto;
   margin-bottom: 0.2cqw;
   filter: drop-shadow(1px 2px 0 #0d252633);
   animation: sampul-tempel 420ms var(--ease-letup) 0ms backwards;
-}
-
-.pemutar-sampul-logo img:first-child {
-  width: clamp(36px, 3.9cqw, 60px);
-  height: auto;
-}
-
-.pemutar-sampul-logo img:last-child {
-  width: clamp(120px, 13cqw, 200px);
-  height: auto;
 }
 
 .pemutar-sampul-gambar {
@@ -440,12 +430,8 @@
     padding-block: 4%;
   }
 
-  .pemutar-sampul-logo img:last-child {
+  .pemutar-sampul-logo {
     width: 16cqw;
-  }
-
-  .pemutar-sampul-logo img:first-child {
-    width: 4.8cqw;
   }
 
   .pemutar-label {
