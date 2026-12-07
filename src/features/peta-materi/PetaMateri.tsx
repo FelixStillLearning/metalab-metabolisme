@@ -16,7 +16,8 @@ import maskot from '../../assets/images/maskot-mitokondria-ramah.webp'
 import TombolSuara from '../../components/TombolSuara'
 import PengaturVolume from '../../components/PengaturVolume'
 import TombolLayarPenuh from '../../components/TombolLayarPenuh'
-import { bunyi, musik, putar, siapkan } from '../../lib/suara'
+import { ucapkan } from '../../lib/narasi'
+import { bolehBersuaraSendiri, bunyi, musik, putar, siapkan } from '../../lib/suara'
 import './peta-materi.css'
 
 const EPISODE = [
@@ -53,6 +54,18 @@ function PetaMateri() {
   }
 
   useEffect(() => siapkan('buka-peta', 'tutup-peta', 'kembali', 'melesat'), [])
+
+  // Narasi gelembung maskot mengikuti keadaan peta
+  useEffect(() => {
+    if (!bolehBersuaraSendiri()) return
+    const kendali = new AbortController()
+    void ucapkan(
+      terbuka ? 'peta-buka' : 'peta-tutup',
+      terbuka ? 'Mulai dari Glikolisis, ya!' : 'Ketuk Respirasi Aerob, yuk!',
+      { signal: kendali.signal },
+    )
+    return () => kendali.abort()
+  }, [terbuka])
 
   // Kembali ke awal setelah akordeon selesai agar kartu Pengantar tetap terlihat di kiri.
   useEffect(() => {

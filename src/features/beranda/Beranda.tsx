@@ -10,6 +10,7 @@ import latar from '../../assets/images/latar-beranda.webp'
 import logo from '../../assets/images/logo-metalab.webp'
 import maskot from '../../assets/images/maskot-ilmuwan-melambai.webp'
 import sel from '../../assets/images/sel-hewan.webp'
+import { ucapkan } from '../../lib/narasi'
 import { bolehBersuaraSendiri, musik, putar, type NamaSuara } from '../../lib/suara'
 import TombolSuara from '../../components/TombolSuara'
 import PengaturVolume from '../../components/PengaturVolume'
@@ -70,6 +71,21 @@ function Beranda() {
   const [ketukan, setKetukan] = useState(0)
   const gambarSel = useRef<HTMLImageElement>(null)
   useSuaraMasuk(putaran)
+
+  // Narasi gelembung (beranda-01..04); kalimat pertama menunggu gelembungnya muncul
+  useEffect(() => {
+    if (!bolehBersuaraSendiri()) return
+    const i = ketukan % KALIMAT.length
+    const kendali = new AbortController()
+    const jadwal = setTimeout(
+      () => void ucapkan(`beranda-0${i + 1}`, KALIMAT[i], { signal: kendali.signal }),
+      ketukan ? 0 : 2100,
+    )
+    return () => {
+      clearTimeout(jadwal)
+      kendali.abort()
+    }
+  }, [ketukan])
 
   const putarUlangSemua = () => {
     setPutaran((n) => n + 1)
