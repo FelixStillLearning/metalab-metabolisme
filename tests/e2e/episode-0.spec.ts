@@ -335,6 +335,13 @@ test('HP 667×375: atom bebas overlap, drag luar zona, jeda dan tombol keyboard'
   await page.getByRole('button', { name: 'Mulai episode' }).click()
   await selesaikan15(page)
   await expect(page.locator('.e0-kartu-ciri:visible').first()).toBeVisible({ timeout: 20000 })
+  for (const [sisi, nama] of ['anabolisme', 'katabolisme'].entries()) {
+    const label = (await page.locator(`[data-sisi="${sisi}"] small`).boundingBox())!
+    const rangka = (await page.locator(`[data-rangka="${nama}"]`).boundingBox())!
+    const kotak = (await page.locator(`[data-sisi="${sisi}"] .e0-sel`).boundingBox())!
+    expect(rangka.y - (label.y + label.height), `jarak label ${nama}`).toBeGreaterThan(2)
+    expect(kotak.y - (rangka.y + rangka.height), `jarak kotak ${nama}`).toBeGreaterThan(2)
+  }
   await page.screenshot({ path: info.outputPath('1.6-sempit.png') })
   const atom = page.locator('[data-rangka="anabolisme"] [data-carbon]')
   const boxes = await atom.evaluateAll((nodes) =>

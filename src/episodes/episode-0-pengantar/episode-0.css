@@ -632,9 +632,11 @@
 }
 .e0-zona h3 {
   font-size: clamp(18px, 1.6cqw, 26px);
+  transform: translateY(-16px);
 }
 .e0-zona small {
   top: 29px;
+  transform: translateY(-16px);
 }
 .e0-sel {
   min-height: 44px;
