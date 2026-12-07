@@ -10,7 +10,8 @@ beforeEach(() => {
   usePemutar.setState({ pilihan: null, dijeda: false, kalimat: '' })
 })
 
-test('penjelasan teks menahan jawaban hingga siswa memilih coba lagi', async () => {
+test('penjelasan teks menahan jawaban lalu membuka pilihan secara otomatis', async () => {
+  vi.useFakeTimers()
   const janji = mintaPilihan(new AbortController().signal, isi, 1, () => {
     usePemutar.setState({ kalimat: 'Perhatikan lagi.' })
   })
@@ -19,10 +20,11 @@ test('penjelasan teks menahan jawaban hingga siswa memilih coba lagi', async () 
   expect(usePemutar.getState().pilihan?.memeriksa).toBe(true)
   await pilih(1)
   expect(usePemutar.getState().pilihan).not.toBeNull()
-  usePemutar.getState().pilihan!.cobaLagi!()
+  await vi.advanceTimersByTimeAsync(5000)
   await salah
   await pilih(1)
   await janji
+  vi.useRealTimers()
 })
 
 test('pengecoh menahan semua sasaran selama penjelasan berlangsung', async () => {

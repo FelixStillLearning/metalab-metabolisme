@@ -277,16 +277,6 @@ export default function PilahAdegan() {
           <p className="e0-umpan-balik" role="status">
             {soal.pesan || 'Seret ke salah satu sisi, atau ketuk ◀ / ▶.'}
           </p>
-          {soal.pesan && (
-            <button
-              type="button"
-              className="tombol-utama"
-              disabled={dijeda}
-              onClick={soal.cobaLagi}
-            >
-              Coba lagi
-            </button>
-          )}
         </div>
       )}
     </section>

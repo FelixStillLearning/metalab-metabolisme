@@ -3,6 +3,7 @@ import { kendali } from '../../features/pemutar-episode/mesin'
 import { bunyi } from '../../lib/suara'
 import { usePemutar } from '../../stores/pemutar'
 import { useJawabanE0 } from '../../stores/jawaban-episode-0'
+import { tungguPenjelasan } from '../../features/pemutar-episode/tungguPenjelasan'
 import type { BarisPilah } from './isi'
 
 type Soal = {
@@ -11,7 +12,6 @@ type Soal = {
   terpasang: number[]
   penempatan: Partial<Record<number, 0 | 1>>
   pesan: string
-  cobaLagi: () => void
   pilih: (kartu: number, sisi: 0 | 1) => boolean
 }
 export const usePilah = create<{ soal: Soal | null }>()(() => ({ soal: null }))
@@ -52,10 +52,6 @@ export function mintaPilah(signal: AbortSignal, baris: BarisPilah) {
         terpasang: [],
         penempatan: {},
         pesan: '',
-        cobaLagi: () => {
-          if (!aktif || usePemutar.getState().dijeda) return
-          usePilah.setState((s) => ({ soal: s.soal && { ...s.soal, pesan: '' } }))
-        },
         pilih: (index, sisi) => {
           if (
             !aktif ||
@@ -77,6 +73,10 @@ export function mintaPilah(signal: AbortSignal, baris: BarisPilah) {
                   : 'Untuk contoh pada tabel ini, tempatnya adalah kloroplas, mitokondria, dan sitoplasma.'
                 : 'Periksa lagi: anabolisme menyusun, katabolisme menguraikan.'
             usePilah.setState((s) => ({ soal: s.soal && { ...s.soal, pesan } }))
+            void tungguPenjelasan(pesan, signal).then(() => {
+              if (aktif && !signal.aborted)
+                usePilah.setState((s) => ({ soal: s.soal && { ...s.soal, pesan: '' } }))
+            })
             return false
           }
           bunyi('tempel')

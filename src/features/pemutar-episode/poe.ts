@@ -2,6 +2,7 @@ import { bunyi } from '../../lib/suara'
 import { usePemutar, type PoeTebakState, type PoseMaskot } from '../../stores/pemutar'
 import { kendali } from './mesin'
 import { acak } from './acak'
+import { tungguPenjelasan } from './tungguPenjelasan'
 
 export type HasilTebak = {
   g: number
@@ -217,16 +218,16 @@ export function mintaJelaskan(
                   ? { ...s.poe, selectedExplain: idx, explainDone: false }
                   : null,
             }))
+            void tungguPenjelasan(opsi.back[urutan[idx]], signal).then(() => {
+              if (!aktif || signal.aborted) return
+              usePemutar.setState((s) => ({
+                poe:
+                  s.poe?.tahap === 'jelaskan' && !s.poe.explainDone
+                    ? { ...s.poe, selectedExplain: null }
+                    : s.poe,
+              }))
+            })
           }
-        },
-        cobaLagi: () => {
-          if (!aktif || usePemutar.getState().dijeda) return
-          usePemutar.setState((s) => ({
-            poe:
-              s.poe?.tahap === 'jelaskan' && !s.poe.explainDone
-                ? { ...s.poe, selectedExplain: null }
-                : s.poe,
-          }))
         },
         lanjut: () => {
           if (!aktif || usePemutar.getState().dijeda) return

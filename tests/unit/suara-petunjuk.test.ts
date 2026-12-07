@@ -7,18 +7,23 @@ import {
 } from '../../src/features/pemutar-episode/suaraPetunjuk'
 import { usePemutar } from '../../src/stores/pemutar'
 import { usePengaturan } from '../../src/stores/pengaturan'
+import { mintaPilihan } from '../../src/features/pemutar-episode/pilihan'
 
 const howl = vi.hoisted(() => ({
-  semua: [] as { src: string[]; stop: ReturnType<typeof vi.fn> }[],
+  semua: [] as { src: string[]; stop: ReturnType<typeof vi.fn>; selesai: () => void }[],
 }))
+
+vi.mock('../../src/lib/suara', () => ({ bunyi: vi.fn() }))
 
 vi.mock('howler', () => ({
   Howl: class {
     src: string[]
+    selesai: () => void
     play = vi.fn()
     stop = vi.fn()
-    constructor(o: { src: string[] }) {
+    constructor(o: { src: string[]; onend: () => void }) {
       this.src = o.src
+      this.selesai = o.onend
       howl.semua.push(this)
     }
   },
@@ -36,6 +41,32 @@ const rekaman = Object.keys(import.meta.glob('../../src/assets/audio/narasi/*.mp
 afterEach(() => {
   howl.semua.length = 0
   usePemutar.setState({ kalimat: '' })
+})
+
+test('jawaban tetap terkunci sampai rekaman petunjuk selesai', async () => {
+  usePengaturan.getState().aturVolume(0.5)
+  usePengaturan.getState().aturSuara(true)
+  usePengaturan.getState().atur('narasi', true)
+  usePemutar.setState({ kalimat: '', dijeda: false, pilihan: null })
+  const acak = vi.spyOn(Math, 'random').mockReturnValue(0.99)
+  const lepas = pantauPetunjuk()
+  const janji = mintaPilihan(
+    new AbortController().signal,
+    { judul: 'Pilih', opsi: [{ teks: 'salah' }, { teks: 'benar' }] },
+    1,
+    () => usePemutar.setState({ kalimat: 'Sitosol adalah tempat glikolisis.' }),
+  )
+  const pilih = usePemutar.getState().pilihan!.pilih
+  const salah = pilih(0)
+  await pilih(1)
+  expect(usePemutar.getState().pilihan?.memeriksa).toBe(true)
+  howl.semua[0].selesai()
+  await salah
+  expect(usePemutar.getState().pilihan?.memeriksa).toBe(false)
+  await pilih(1)
+  await janji
+  lepas()
+  acak.mockRestore()
 })
 
 test('setiap petunjuk ada di episode dan punya rekaman', () => {

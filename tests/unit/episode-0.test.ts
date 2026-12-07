@@ -16,6 +16,7 @@ beforeEach(() => {
 })
 afterEach(() => {
   kendali.otomatis = false
+  vi.useRealTimers()
 })
 
 function isiSemua() {
@@ -74,19 +75,20 @@ test('mulai ulang hanya menghapus draf; replay tidak menulis; data rusak tidak l
 })
 
 test('pemilahan menolak pengecoh, sisi salah, jeda, duplikasi dan callback setelah abort', async () => {
+  vi.useFakeTimers()
   const ctrl = new AbortController()
   const janji = mintaPilah(ctrl.signal, TABEL[2])
   const { pilih, kartu } = usePilah.getState().soal!
   const kiri = kartu.indexOf(TABEL[2].sel[0])
   const kanan = kartu.indexOf(TABEL[2].sel[1])
   expect(pilih(kartu.indexOf(TABEL[2].pengecoh), 0)).toBe(false)
-  usePilah.getState().soal!.cobaLagi()
+  await vi.advanceTimersByTimeAsync(10000)
   expect(pilih(kiri, 1)).toBe(false)
   expect(pilih(-1, 0)).toBe(false)
   usePemutar.setState({ dijeda: true })
   expect(pilih(kiri, 0)).toBe(false)
   usePemutar.setState({ dijeda: false })
-  usePilah.getState().soal!.cobaLagi()
+  await vi.advanceTimersByTimeAsync(10000)
   vi.mocked(bunyi).mockClear()
   expect(pilih(kiri, 0)).toBe(true)
   expect(pilih(kiri, 0)).toBe(false)
@@ -114,13 +116,14 @@ test('draf E0 parsial bertahan saat rehydrate tanpa menjadi hasil lengkap', asyn
 })
 
 test('urutan kartu acak tidak mengubah pemetaan sisi', async () => {
+  vi.useFakeTimers()
   const selesai = mintaPilah(new AbortController().signal, TABEL[1])
   const soal = usePilah.getState().soal!
   const kiri = soal.kartu.indexOf(TABEL[1].sel[0])
   const kanan = soal.kartu.indexOf(TABEL[1].sel[1])
   expect(soal.pilih(kanan, 0)).toBe(false)
   expect(soal.pilih(kanan, 1)).toBe(false)
-  soal.cobaLagi()
+  await vi.advanceTimersByTimeAsync(10000)
   expect(soal.pilih(kanan, 1)).toBe(true)
   expect(soal.pilih(kiri, 0)).toBe(true)
   await selesai

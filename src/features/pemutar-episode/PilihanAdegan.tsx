@@ -125,16 +125,6 @@ function PilihanAdegan() {
         className={molekul ? 'pemutar-pilih-molekul' : 'pemutar-soal'}
         aria-label={pilihan.judul}
       >
-        {pilihan.cobaLagi && (
-          <button
-            type="button"
-            className="tombol-utama"
-            disabled={dijeda}
-            onClick={pilihan.cobaLagi}
-          >
-            Coba lagi
-          </button>
-        )}
         {pilihan.seret && (
           <SeretMolekul
             pilihan={pilihan}

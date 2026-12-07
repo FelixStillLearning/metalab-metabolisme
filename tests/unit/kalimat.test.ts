@@ -15,10 +15,12 @@ beforeEach(() => {
 })
 afterEach(() => {
   kendali.otomatis = false
+  vi.useRealTimers()
   vi.restoreAllMocks()
 })
 
 test('rumpang diisi berurutan; pilihan salah memberi umpan balik dan menahan', async () => {
+  vi.useFakeTimers()
   const selesai = vi.fn()
   const janji = mintaLengkapi(new AbortController().signal, 'Lengkapi', potongan, rumpang)
   void janji.then(selesai)
@@ -33,14 +35,14 @@ test('rumpang diisi berurutan; pilihan salah memberi umpan balik dan menahan', a
   usePemutar.setState({ dijeda: false })
   soal().pilih(1)
   expect(soal().terisi).toEqual([])
-  soal().lanjut!()
+  await vi.advanceTimersByTimeAsync(5000)
   soal().pilih(1)
   expect(soal().terisi).toEqual(['sitosol'])
   expect(soal().opsi).toEqual(['anaerob', 'aerob'])
   soal().pilih(1)
   expect(usePemutar.getState().kalimat).toBe('Tanpa oksigen.')
   expect(selesai).not.toHaveBeenCalled()
-  soal().lanjut!()
+  await vi.advanceTimersByTimeAsync(5000)
   soal().pilih(0)
   expect(await janji).toBe('Glikolisis terjadi di sitosol dalam kondisi anaerob.')
   expect(selesai).toHaveBeenCalledOnce()

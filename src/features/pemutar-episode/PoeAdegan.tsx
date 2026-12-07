@@ -284,20 +284,10 @@ export function PoeAdegan() {
                   </button>
                 </>
               ) : (
-                <>
-                  <p className="poe-verdict no">
-                    <Tanda tepat={false} />
-                    Belum tepat. {poe.back[poe.selectedExplain]} Coba alasan lain.
-                  </p>
-                  <button
-                    type="button"
-                    className="tombol-utama poe-lanjut"
-                    disabled={dijeda}
-                    onClick={poe.cobaLagi}
-                  >
-                    Coba lagi
-                  </button>
-                </>
+                <p className="poe-verdict no">
+                  <Tanda tepat={false} />
+                  Belum tepat. {poe.back[poe.selectedExplain]} Coba alasan lain.
+                </p>
               )}
             </div>
           )}

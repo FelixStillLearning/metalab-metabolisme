@@ -2,6 +2,8 @@ import { bunyi } from '../../lib/suara'
 import { usePemutar } from '../../stores/pemutar'
 import { kendali } from './mesin'
 import { acak } from './acak'
+import { tungguPenjelasan } from './tungguPenjelasan'
+import { tungguSuaraPetunjuk } from './suaraPetunjuk'
 
 export type Rumpang = {
   opsi: string[]
@@ -50,26 +52,25 @@ export function mintaLengkapi(
       if (
         signal.aborted ||
         usePemutar.getState().dijeda ||
-        usePemutar.getState().lengkapi?.lanjut ||
+        usePemutar.getState().lengkapi?.memeriksa ||
         asal === undefined ||
         !r?.opsi[asal]
       )
         return
       if (asal !== r.benar) {
         bunyi('belum-tepat')
-        usePemutar.setState({ kalimat: r.salah[asal] ?? '' })
+        const teks = r.salah[asal] ?? ''
+        usePemutar.setState({ kalimat: teks })
         usePemutar.setState((s) => ({
-          lengkapi: s.lengkapi && {
-            ...s.lengkapi,
-            lanjut: () => {
-              if (usePemutar.getState().dijeda) return
-              usePemutar.setState((state) => ({
-                kalimat: '',
-                lengkapi: state.lengkapi && { ...state.lengkapi, lanjut: undefined },
-              }))
-            },
-          },
+          lengkapi: s.lengkapi && { ...s.lengkapi, memeriksa: true },
         }))
+        void (tungguSuaraPetunjuk() ?? tungguPenjelasan(teks, signal)).then(() => {
+          if (signal.aborted) return
+          usePemutar.setState((s) => ({
+            lengkapi:
+              s.lengkapi?.pilih === pilih ? { ...s.lengkapi, memeriksa: false } : s.lengkapi,
+          }))
+        })
         return
       }
       bunyi('tepat')

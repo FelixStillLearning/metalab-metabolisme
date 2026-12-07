@@ -2,18 +2,8 @@ import { bunyi } from '../../lib/suara'
 import { usePemutar, type SoalPilihan } from '../../stores/pemutar'
 import { kendali } from './mesin'
 import { acak } from './acak'
-
-function tungguDibaca(signal: AbortSignal) {
-  return new Promise<void>((selesai) => {
-    const lanjut = () => {
-      signal.removeEventListener('abort', lanjut)
-      selesai()
-    }
-    if (signal.aborted) return lanjut()
-    signal.addEventListener('abort', lanjut, { once: true })
-    usePemutar.setState((s) => ({ pilihan: s.pilihan && { ...s.pilihan, cobaLagi: lanjut } }))
-  })
-}
+import { tungguPenjelasan } from './tungguPenjelasan'
+import { tungguSuaraPetunjuk } from './suaraPetunjuk'
 
 export function mintaPilihan(
   signal: AbortSignal,
@@ -65,8 +55,10 @@ export function mintaPilihan(
             bunyi('belum-tepat')
             try {
               const balasan = salah(indeks[index])
-              if (balasan) await balasan
-              else if (usePemutar.getState().kalimat) await tungguDibaca(signal)
+              const suara = tungguSuaraPetunjuk()
+              if (balasan || suara) await Promise.all([balasan, suara])
+              else if (usePemutar.getState().kalimat)
+                await tungguPenjelasan(usePemutar.getState().kalimat, signal)
             } catch (e) {
               bersih()
               gagal(e)
@@ -77,7 +69,6 @@ export function mintaPilihan(
                   pilihan: s.pilihan && {
                     ...s.pilihan,
                     memeriksa: false,
-                    cobaLagi: undefined,
                     pesan: 'Belum tepat. Pilih lagi.',
                   },
                 }))
@@ -141,8 +132,10 @@ export async function mintaKetukSemua(
         bunyi('belum-tepat')
         try {
           const balasan = pengecoh!.salah(index)
-          if (balasan) await balasan
-          else if (usePemutar.getState().kalimat) await tungguDibaca(signal)
+          const suara = tungguSuaraPetunjuk()
+          if (balasan || suara) await Promise.all([balasan, suara])
+          else if (usePemutar.getState().kalimat)
+            await tungguPenjelasan(usePemutar.getState().kalimat, signal)
         } catch (e) {
           bersih()
           return gagal(e)
@@ -150,7 +143,7 @@ export async function mintaKetukSemua(
           sibuk = false
           if (aktif)
             usePemutar.setState((s) => ({
-              pilihan: s.pilihan && { ...s.pilihan, memeriksa: false, cobaLagi: undefined },
+              pilihan: s.pilihan && { ...s.pilihan, memeriksa: false },
             }))
         }
         return

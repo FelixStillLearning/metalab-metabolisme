@@ -19,6 +19,7 @@ beforeEach(() => {
 })
 afterEach(() => {
   kendali.otomatis = false
+  vi.useRealTimers()
   vi.restoreAllMocks()
 })
 
@@ -71,6 +72,7 @@ test('tampilkanAmati dan tandaiAmati memperbarui teks dan lencana tebakan', () =
 })
 
 test('mintaJelaskan memberi umpan balik dan selesai saat alasan tepat dipilih lalu lanjut', async () => {
+  vi.useFakeTimers()
   const signal = new AbortController().signal
   const janji = mintaJelaskan(signal, {
     g: 2,
@@ -95,7 +97,7 @@ test('mintaJelaskan memberi umpan balik dan selesai saat alasan tepat dipilih la
   // Pilih yang benar
   state.pilihExplain(1)
   expect((usePemutar.getState().poe as PoeJelaskanState).explainDone).toBe(false)
-  state.cobaLagi!()
+  await vi.advanceTimersByTimeAsync(5000)
   state.pilihExplain(1)
   state = usePemutar.getState().poe as PoeJelaskanState
   expect(state.explainDone).toBe(true)
