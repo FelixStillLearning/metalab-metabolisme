@@ -289,7 +289,7 @@ async function jalur(p: Panggung, m: Membran, hs: Objek[]) {
 }
 async function oksigen(p: Panggung, m: Membran, gradien: Objek[]) {
   bab('i')
-  await Promise.all([to(m.g, { o: 0.12 }, 400), ...gradien.map((h) => to(h, { o: 0 }, 400))])
+  await Promise.all([to(m.g, { o: 0 }, 400), ...gradien.map((h) => to(h, { o: 0 }, 400))])
   label(p.fx, 800, 230, 'DI UJUNG RANTAI: OKSIGEN', 30)
   await say(
     p,
