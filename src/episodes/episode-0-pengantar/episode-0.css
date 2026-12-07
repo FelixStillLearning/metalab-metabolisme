@@ -32,7 +32,9 @@
 .episode-0 .pemutar-narator[data-tugas] .pemutar-gelembung {
   font-size: clamp(13px, 1.3cqw, 20px);
 }
-.episode-0 .pemutar-panggung:has(.e0-pilah) .pemutar-narator:not(:has(.pemutar-gelembung)) {
+.episode-0
+  .pemutar-panggung:has(.e0-pilah)
+  .pemutar-narator:not(:has(.pemutar-gelembung:not([hidden]))) {
   width: auto;
   grid-template-columns: var(--maskot);
   justify-items: center;
@@ -723,7 +725,9 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .episode-0 .pemutar-panggung:has(.e0-pilah) .pemutar-narator:not(:has(.pemutar-gelembung)) {
+  .episode-0
+    .pemutar-panggung:has(.e0-pilah)
+    .pemutar-narator:not(:has(.pemutar-gelembung:not([hidden]))) {
     width: auto;
     grid-template-columns: var(--maskot);
     justify-items: center;
