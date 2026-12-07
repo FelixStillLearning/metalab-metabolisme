@@ -231,6 +231,7 @@ function PetaMateri() {
         ))}
       </section>
 
+      {/* Nanti mengikuti progres siswa bersama konsep kunci */}
       <figure className="peta-maskot">
         <p>{pesanMaskot}</p>
         <img src={maskot} alt="" width={328} height={327} />
