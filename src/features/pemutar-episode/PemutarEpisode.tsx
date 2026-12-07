@@ -342,11 +342,18 @@ function PemutarEpisode({
         </button>
       </div>
 
-      <ol className="pemutar-progres" aria-hidden="true">
-        {status.map((s, j) => (
-          <li key={bab[j].k} data-s={s} />
-        ))}
-      </ol>
+      <div className="pemutar-progres">
+        {babSekarang >= 0 && (
+          <span className="pemutar-progres-label">
+            {babSekarang >= bab.length ? 'Selesai' : `Tahap ${babSekarang + 1} dari ${bab.length}`}
+          </span>
+        )}
+        <ol aria-hidden="true">
+          {status.map((s, j) => (
+            <li key={bab[j].k} data-s={s} />
+          ))}
+        </ol>
+      </div>
 
       <PanelPengaturan
         buka={panelBuka}

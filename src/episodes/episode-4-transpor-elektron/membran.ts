@@ -21,7 +21,7 @@ export function membran(p: Panggung) {
   const g = obj(0, 0, p.world)
   g.dataset.objek = 'rantai-elektron'
   // Di atas label kompleks (I, III, IV) supaya tidak menyatu
-  label(g, 720, 140, 'RUANG ANTARMEMBRAN', 34).dataset.labelAntarmembran = ''
+  label(g, 800, 140, 'RUANG ANTARMEMBRAN', 34).dataset.labelAntarmembran = ''
   label(g, 830, 705, 'MATRIKS', 28).dataset.labelMatriks = ''
   const kompleks = (['I', 'II', 'III', 'IV'] as const).map((k, i) => {
     const c = gambar(

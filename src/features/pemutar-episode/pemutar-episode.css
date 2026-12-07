@@ -608,13 +608,27 @@
 
 .pemutar-progres {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  right: 1%;
+  bottom: 6px;
+  left: 1%;
   z-index: 3;
+  pointer-events: none;
+}
+
+.pemutar-progres-label {
+  display: table;
+  margin: 0 0 5px auto;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 700 clamp(11px, 1cqw, 15px) / 1.2 var(--font-body);
+}
+
+.pemutar-progres ol {
   display: flex;
   gap: 6px;
-  height: 8px;
+  height: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -622,15 +636,19 @@
 
 .pemutar-progres li {
   flex: 1;
-  background: url('../../assets/images/ui-progres.webp') center / 100% 100%;
+  border-radius: 5px;
+  background: #e5d9c2;
+  box-shadow: inset 0 -2px 0 #bcae96;
 }
 
 .pemutar-progres li[data-s='sekarang'] {
-  background-image: url('../../assets/images/ui-progres-sedang.webp');
+  background: #e9ad31;
+  box-shadow: inset 0 -2px 0 #b77917;
 }
 
 .pemutar-progres li[data-s='selesai'] {
-  background-image: url('../../assets/images/ui-progres-selesai.webp');
+  background: #24595c;
+  box-shadow: inset 0 -2px 0 #143b3c;
 }
 
 /* ---------- panel pengaturan ---------- */
@@ -1155,6 +1173,18 @@
 .poe-card .chip,
 .poe-card-explain .chip {
   font-size: clamp(16px, 1.2cqw, 20px);
+}
+
+.card.bottom.poe-card-explain {
+  overflow: hidden;
+}
+
+.poe-explain-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .card p.poe-tadi {
