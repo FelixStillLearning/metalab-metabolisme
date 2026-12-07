@@ -47,11 +47,29 @@ export function mintaLengkapi(
     const pilih = (index: number) => {
       const r = rumpang[terisi.length]
       const asal = urutan[terisi.length]?.[index]
-      if (signal.aborted || usePemutar.getState().dijeda || asal === undefined || !r?.opsi[asal])
+      if (
+        signal.aborted ||
+        usePemutar.getState().dijeda ||
+        usePemutar.getState().lengkapi?.lanjut ||
+        asal === undefined ||
+        !r?.opsi[asal]
+      )
         return
       if (asal !== r.benar) {
         bunyi('belum-tepat')
         usePemutar.setState({ kalimat: r.salah[asal] ?? '' })
+        usePemutar.setState((s) => ({
+          lengkapi: s.lengkapi && {
+            ...s.lengkapi,
+            lanjut: () => {
+              if (usePemutar.getState().dijeda) return
+              usePemutar.setState((state) => ({
+                kalimat: '',
+                lengkapi: state.lengkapi && { ...state.lengkapi, lanjut: undefined },
+              }))
+            },
+          },
+        }))
         return
       }
       bunyi('tepat')

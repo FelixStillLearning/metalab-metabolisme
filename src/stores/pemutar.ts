@@ -19,6 +19,7 @@ export type SoalPilihan = {
   tujuan?: { posisi: [number, number]; ukuran: [number, number] }
   memeriksa?: boolean
   pesan?: string
+  cobaLagi?: () => void
   // posisi dan ukuran dalam satuan adegan 1600x900; selesai = sasaran ketuk-semua yang sudah diketuk
   opsi: {
     teks: string
@@ -37,6 +38,7 @@ export type SoalLengkapi = {
   terisi: string[]
   opsi: string[]
   pilih: (index: number) => void
+  lanjut?: () => void
 }
 
 export type PoeTahap = 'tebak' | 'amati' | 'jelaskan'
@@ -82,6 +84,7 @@ export type PoeJelaskanState = {
   selectedExplain: number | null
   explainDone: boolean
   pilihExplain: (idx: number) => void
+  cobaLagi?: () => void
   lanjut: () => void
 }
 

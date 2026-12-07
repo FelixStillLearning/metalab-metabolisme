@@ -7,7 +7,42 @@ const isi = { judul: 'Pilih', opsi: [{ teks: 'salah' }, { teks: 'benar' }] }
 
 beforeEach(() => {
   vi.spyOn(Math, 'random').mockReturnValue(0.99)
-  usePemutar.setState({ pilihan: null, dijeda: false })
+  usePemutar.setState({ pilihan: null, dijeda: false, kalimat: '' })
+})
+
+test('penjelasan teks menahan jawaban hingga siswa memilih coba lagi', async () => {
+  const janji = mintaPilihan(new AbortController().signal, isi, 1, () => {
+    usePemutar.setState({ kalimat: 'Perhatikan lagi.' })
+  })
+  const pilih = usePemutar.getState().pilihan!.pilih
+  const salah = pilih(0)
+  expect(usePemutar.getState().pilihan?.memeriksa).toBe(true)
+  await pilih(1)
+  expect(usePemutar.getState().pilihan).not.toBeNull()
+  usePemutar.getState().pilihan!.cobaLagi!()
+  await salah
+  await pilih(1)
+  await janji
+})
+
+test('pengecoh menahan semua sasaran selama penjelasan berlangsung', async () => {
+  let lanjut!: () => void
+  const penjelasan = new Promise<void>((resolve) => {
+    lanjut = resolve
+  })
+  const ketuk = vi.fn(async () => {})
+  const janji = mintaKetukSemua(new AbortController().signal, 'Pilih', isi.opsi, ketuk, {
+    indeks: [0],
+    salah: () => penjelasan,
+  })
+  const pilih = usePemutar.getState().pilihan!.pilih
+  const salah = pilih(0)
+  await pilih(1)
+  expect(ketuk).not.toHaveBeenCalled()
+  lanjut()
+  await salah
+  await pilih(1)
+  await janji
 })
 afterEach(() => {
   kendali.otomatis = false

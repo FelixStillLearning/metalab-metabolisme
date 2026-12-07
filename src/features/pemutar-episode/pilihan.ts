@@ -3,6 +3,18 @@ import { usePemutar, type SoalPilihan } from '../../stores/pemutar'
 import { kendali } from './mesin'
 import { acak } from './acak'
 
+function tungguDibaca(signal: AbortSignal) {
+  return new Promise<void>((selesai) => {
+    const lanjut = () => {
+      signal.removeEventListener('abort', lanjut)
+      selesai()
+    }
+    if (signal.aborted) return lanjut()
+    signal.addEventListener('abort', lanjut, { once: true })
+    usePemutar.setState((s) => ({ pilihan: s.pilihan && { ...s.pilihan, cobaLagi: lanjut } }))
+  })
+}
+
 export function mintaPilihan(
   signal: AbortSignal,
   isi: Omit<SoalPilihan, 'pilih'>,
@@ -47,23 +59,25 @@ export function mintaPilihan(
             selesai()
           } else {
             sibuk = true
-            if (isi.konfirmasi)
-              usePemutar.setState((s) => ({
-                pilihan: s.pilihan && { ...s.pilihan, memeriksa: true, pesan: '' },
-              }))
+            usePemutar.setState((s) => ({
+              pilihan: s.pilihan && { ...s.pilihan, memeriksa: true, pesan: '' },
+            }))
             bunyi('belum-tepat')
             try {
-              await salah(indeks[index])
+              const balasan = salah(indeks[index])
+              if (balasan) await balasan
+              else if (usePemutar.getState().kalimat) await tungguDibaca(signal)
             } catch (e) {
               bersih()
               gagal(e)
             } finally {
               sibuk = false
-              if (aktif && isi.konfirmasi)
+              if (aktif)
                 usePemutar.setState((s) => ({
                   pilihan: s.pilihan && {
                     ...s.pilihan,
                     memeriksa: false,
+                    cobaLagi: undefined,
                     pesan: 'Belum tepat. Pilih lagi.',
                   },
                 }))
@@ -93,9 +107,11 @@ export async function mintaKetukSemua(
   }
   return new Promise<void>((selesai, gagal) => {
     let sisa = sasaran.filter((_, i) => bukanPengecoh(i)).length
-    // Pengecoh yang sedang memberi umpan balik; pengecoh lain tetap bisa diketuk
-    const sibuk = new Set<number>()
+    let sibuk = false
+    let aktif = true
     const bersih = () => {
+      if (!aktif) return
+      aktif = false
       signal.removeEventListener('abort', batal)
       usePemutar.setState({ pilihan: null })
     }
@@ -108,7 +124,9 @@ export async function mintaKetukSemua(
     const pilih = async (index: number) => {
       const { pilihan, dijeda } = usePemutar.getState()
       if (
+        !aktif ||
         signal.aborted ||
+        sibuk ||
         dijeda ||
         !pilihan ||
         !pilihan.opsi[index] ||
@@ -116,16 +134,24 @@ export async function mintaKetukSemua(
       )
         return
       if (!bukanPengecoh(index)) {
-        if (sibuk.has(index)) return
-        sibuk.add(index)
+        sibuk = true
+        usePemutar.setState((s) => ({
+          pilihan: s.pilihan && { ...s.pilihan, memeriksa: true },
+        }))
         bunyi('belum-tepat')
         try {
-          await pengecoh!.salah(index)
+          const balasan = pengecoh!.salah(index)
+          if (balasan) await balasan
+          else if (usePemutar.getState().kalimat) await tungguDibaca(signal)
         } catch (e) {
           bersih()
           return gagal(e)
         } finally {
-          sibuk.delete(index)
+          sibuk = false
+          if (aktif)
+            usePemutar.setState((s) => ({
+              pilihan: s.pilihan && { ...s.pilihan, memeriksa: false, cobaLagi: undefined },
+            }))
         }
         return
       }

@@ -209,7 +209,7 @@ export default function PilahAdegan() {
                 key={i}
                 aria-label={`Pilih kartu: ${soal.kartu[i]}`}
                 aria-pressed={index === i}
-                disabled={dijeda || melayang !== null}
+                disabled={dijeda || melayang !== null || !!soal.pesan}
                 onClick={() => setAktif(i)}
               >
                 Kartu {i + 1}
@@ -223,7 +223,9 @@ export default function PilahAdegan() {
                 className="e0-kartu-ciri"
                 data-aktif={i === index || undefined}
                 data-melayang={melayang === i || undefined}
-                onPointerDown={(e) => turun(e, i)}
+                onPointerDown={(e) => {
+                  if (!soal.pesan) turun(e, i)
+                }}
                 onPointerMove={(e) => {
                   const a = awal.current
                   if (a?.id === e.pointerId && !dijeda) {
@@ -249,7 +251,7 @@ export default function PilahAdegan() {
               >
                 <button
                   type="button"
-                  disabled={dijeda || melayang !== null}
+                  disabled={dijeda || melayang !== null || !!soal.pesan}
                   ref={i === index ? tombol : undefined}
                   aria-label={`Taruh di Anabolisme: ${soal.kartu[i]}`}
                   onClick={(e) =>
@@ -261,7 +263,7 @@ export default function PilahAdegan() {
                 <p>{soal.kartu[i]}</p>
                 <button
                   type="button"
-                  disabled={dijeda || melayang !== null}
+                  disabled={dijeda || melayang !== null || !!soal.pesan}
                   aria-label={`Taruh di Katabolisme: ${soal.kartu[i]}`}
                   onClick={(e) =>
                     taruh(i, 1, e.currentTarget.parentElement!.getBoundingClientRect())
@@ -275,6 +277,16 @@ export default function PilahAdegan() {
           <p className="e0-umpan-balik" role="status">
             {soal.pesan || 'Seret ke salah satu sisi, atau ketuk ◀ / ▶.'}
           </p>
+          {soal.pesan && (
+            <button
+              type="button"
+              className="tombol-utama"
+              disabled={dijeda}
+              onClick={soal.cobaLagi}
+            >
+              Coba lagi
+            </button>
+          )}
         </div>
       )}
     </section>

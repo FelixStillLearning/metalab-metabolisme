@@ -11,6 +11,7 @@ type Soal = {
   terpasang: number[]
   penempatan: Partial<Record<number, 0 | 1>>
   pesan: string
+  cobaLagi: () => void
   pilih: (kartu: number, sisi: 0 | 1) => boolean
 }
 export const usePilah = create<{ soal: Soal | null }>()(() => ({ soal: null }))
@@ -51,11 +52,16 @@ export function mintaPilah(signal: AbortSignal, baris: BarisPilah) {
         terpasang: [],
         penempatan: {},
         pesan: '',
+        cobaLagi: () => {
+          if (!aktif || usePemutar.getState().dijeda) return
+          usePilah.setState((s) => ({ soal: s.soal && { ...s.soal, pesan: '' } }))
+        },
         pilih: (index, sisi) => {
           if (
             !aktif ||
             signal.aborted ||
             usePemutar.getState().dijeda ||
+            !!usePilah.getState().soal?.pesan ||
             !Number.isInteger(index) ||
             !kartu[index] ||
             (sisi !== 0 && sisi !== 1) ||

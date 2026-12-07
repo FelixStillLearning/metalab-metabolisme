@@ -125,7 +125,23 @@ function PilihanAdegan() {
         className={molekul ? 'pemutar-pilih-molekul' : 'pemutar-soal'}
         aria-label={pilihan.judul}
       >
-        {pilihan.seret && <SeretMolekul pilihan={pilihan} dijeda={dijeda} sorot={setSasaran} />}
+        {pilihan.cobaLagi && (
+          <button
+            type="button"
+            className="tombol-utama"
+            disabled={dijeda}
+            onClick={pilihan.cobaLagi}
+          >
+            Coba lagi
+          </button>
+        )}
+        {pilihan.seret && (
+          <SeretMolekul
+            pilihan={pilihan}
+            dijeda={dijeda || !!pilihan.memeriksa}
+            sorot={setSasaran}
+          />
+        )}
         {!molekul && <h2>{pilihan.judul}</h2>}
         <div className={pilihan.konfirmasi ? 'pemutar-konfirmasi' : undefined}>
           <div className="pemutar-opsi">

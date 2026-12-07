@@ -191,9 +191,11 @@ export function mintaJelaskan(
         selectedExplain: null,
         explainDone: false,
         pilihExplain: (idx: number) => {
+          const poe = usePemutar.getState().poe
           if (
             !aktif ||
             usePemutar.getState().dijeda ||
+            (poe?.tahap === 'jelaskan' && poe.selectedExplain !== null) ||
             !Number.isInteger(idx) ||
             !opsi.reasons[idx]
           )
@@ -216,6 +218,15 @@ export function mintaJelaskan(
                   : null,
             }))
           }
+        },
+        cobaLagi: () => {
+          if (!aktif || usePemutar.getState().dijeda) return
+          usePemutar.setState((s) => ({
+            poe:
+              s.poe?.tahap === 'jelaskan' && !s.poe.explainDone
+                ? { ...s.poe, selectedExplain: null }
+                : s.poe,
+          }))
         },
         lanjut: () => {
           if (!aktif || usePemutar.getState().dijeda) return

@@ -259,7 +259,7 @@ export function PoeAdegan() {
                 type="button"
                 className="chip"
                 aria-pressed={poe.selectedExplain === i}
-                disabled={poe.explainDone || dijeda}
+                disabled={poe.selectedExplain !== null || dijeda}
                 onClick={() => poe.pilihExplain(i)}
               >
                 {r}
@@ -284,10 +284,20 @@ export function PoeAdegan() {
                   </button>
                 </>
               ) : (
-                <p className="poe-verdict no">
-                  <Tanda tepat={false} />
-                  Belum tepat. {poe.back[poe.selectedExplain]} Coba alasan lain.
-                </p>
+                <>
+                  <p className="poe-verdict no">
+                    <Tanda tepat={false} />
+                    Belum tepat. {poe.back[poe.selectedExplain]} Coba alasan lain.
+                  </p>
+                  <button
+                    type="button"
+                    className="tombol-utama poe-lanjut"
+                    disabled={dijeda}
+                    onClick={poe.cobaLagi}
+                  >
+                    Coba lagi
+                  </button>
+                </>
               )}
             </div>
           )}

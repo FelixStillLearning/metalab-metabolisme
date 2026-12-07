@@ -94,6 +94,9 @@ test('mintaJelaskan memberi umpan balik dan selesai saat alasan tepat dipilih la
 
   // Pilih yang benar
   state.pilihExplain(1)
+  expect((usePemutar.getState().poe as PoeJelaskanState).explainDone).toBe(false)
+  state.cobaLagi!()
+  state.pilihExplain(1)
   state = usePemutar.getState().poe as PoeJelaskanState
   expect(state.explainDone).toBe(true)
 
