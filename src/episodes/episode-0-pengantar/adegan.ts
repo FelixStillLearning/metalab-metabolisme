@@ -117,11 +117,13 @@ export async function jalankanEpisode0(p: Panggung) {
     await Promise.all([kiri(i + 1), kanan(i + 1)])
     await wait(p, 220)
   }
+  p.fx.dataset.penutupHasil = ''
   await katakan(
     p,
     'e0-selesai-01',
     'Respirasi aerob termasuk katabolisme. Berikutnya, kita mengikuti awal pemecahan glukosa pada glikolisis.',
   )
+  delete p.fx.dataset.penutupHasil
   usePemutar.setState({ bab: 7, kalimat: '' })
   useJawabanE0.getState().selesaikan()
 }

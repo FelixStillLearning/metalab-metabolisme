@@ -399,6 +399,40 @@
   font-size: clamp(13px, 1.35cqw, 23px);
 }
 
+.pemutar .pemutar-panggung:has([data-penutup-hasil]) .pemutar-narator {
+  inset: 0;
+  width: 100%;
+  transform: none;
+}
+
+.pemutar-panggung:has([data-penutup-hasil]) .pemutar-maskot {
+  position: absolute;
+  bottom: 3%;
+  left: 4%;
+}
+
+.pemutar-panggung:has([data-penutup-hasil]) .pemutar-pendamping {
+  position: absolute;
+  bottom: 3%;
+  right: 4%;
+}
+
+.pemutar-panggung:has([data-penutup-hasil]) .pemutar-gelembung {
+  position: absolute;
+  top: 50%;
+  left: calc(6% + var(--maskot));
+  right: calc(6% + var(--maskot));
+  width: auto;
+  margin: 0;
+  padding: 16px 24px;
+  border-image: none;
+  border-radius: 12px;
+  background: var(--color-paper);
+  box-shadow: var(--shadow-kertas-sm);
+  translate: 0 -50%;
+  text-align: center;
+}
+
 /* Ekor menunjuk ke narator */
 .pemutar-gelembung::after {
   content: '';

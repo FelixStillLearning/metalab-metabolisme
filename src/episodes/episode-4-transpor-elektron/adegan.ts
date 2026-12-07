@@ -550,11 +550,13 @@ async function tabel(p: Panggung) {
   }
   label(p.world, 800, 600, 'SATU GLUKOSA → 38 ATP', 34)
   bunyi('selesai')
+  p.fx.dataset.penutupHasil = ''
   await say(
     p,
     'tamat',
     'Respirasi aerob selesai. Satu glukosa menghasilkan total tiga puluh delapan ATP. Buka lembar hasil untuk melihat jalur elektron dan tabel perbandingan empat tahap.',
   )
+  delete p.fx.dataset.penutupHasil
 }
 export async function episode(p: Panggung) {
   siapkan('muncul', 'geser', 'tempel', 'atp', 'selesai')

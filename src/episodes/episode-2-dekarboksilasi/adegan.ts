@@ -640,7 +640,9 @@ export async function episode(p: Panggung) {
   await say(p, 'pengertian', '04-penasaran')
   await mintaLengkapi(p.signal, 'Lengkapi pengertian dekarboksilasi oksidatif', POTONGAN, RUMPANG)
   useJawabanE2.getState().catat('g')
+  p.fx.dataset.penutupHasil = ''
   await say(p, 'selesai', '07-bangga')
+  delete p.fx.dataset.penutupHasil
   usePemutar.setState({ bab: BAB.length, kalimat: '' })
   return useJawabanE2.getState().selesaikan()
 }

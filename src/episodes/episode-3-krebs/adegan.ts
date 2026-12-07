@@ -587,11 +587,13 @@ export async function episode(p: Panggung) {
     ),
   ])
   catat('j')
+  p.fx.dataset.penutupHasil = ''
   await say(
     p,
     'selesai',
     'Siklus Krebs selesai. Buka lembar hasil untuk melihat delapan tahap dan membandingkan hasil satu putaran dengan hasil satu glukosa.',
   )
+  delete p.fx.dataset.penutupHasil
   usePemutar.setState({ bab: BAB.length, kalimat: '' })
   return useJawabanE3.getState().selesaikan()
 }

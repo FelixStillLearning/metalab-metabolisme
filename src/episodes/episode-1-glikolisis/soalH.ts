@@ -70,6 +70,7 @@ export async function soalH(p: Panggung, piruvat: Objek[]) {
   // Kedua piruvat bergerak ke kanan sambil memudar; narator membesar menjadi fokus penutup.
   bunyi('geser')
   p.fx.dataset.fokus = 'narator'
+  p.fx.dataset.penutupHasil = ''
   try {
     await Promise.all([
       to(k, { o: 0 }, 900),
@@ -78,5 +79,6 @@ export async function soalH(p: Panggung, piruvat: Objek[]) {
     await say(p, 'e1-h-04', { pendamping: '09-melambaikan' })
   } finally {
     delete p.fx.dataset.fokus
+    delete p.fx.dataset.penutupHasil
   }
 }
