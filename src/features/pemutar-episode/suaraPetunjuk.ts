@@ -96,7 +96,12 @@ export function tungguSuaraPetunjuk() {
 export function tulisPetunjuk(id: string, ubah: () => void) {
   idPetunjuk = id
   try {
+    const sebelumnya = usePemutar.getState().kalimat
     ubah()
+    if (sebelumnya && usePemutar.getState().kalimat === sebelumnya) {
+      usePemutar.setState({ kalimat: '' })
+      usePemutar.setState({ kalimat: sebelumnya })
+    }
   } finally {
     idPetunjuk = null
   }
@@ -117,7 +122,7 @@ export function pantauPetunjuk() {
     suara?.abort()
     suara = null
     pemutaranPetunjuk = null
-    const id = idPetunjuk ?? PETUNJUK[s.kalimat]
+    const id = s.kalimat ? (idPetunjuk ?? PETUNJUK[s.kalimat]) : null
     if (!id || kendali.otomatis) return
     suara = new AbortController()
     const pemutaran = ucapkan(id, s.kalimat, { signal: suara.signal })

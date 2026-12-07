@@ -134,6 +134,24 @@ test('petunjuk dengan ID langsung diputar walau teksnya tidak ada di daftar', ()
   lepas()
 })
 
+test('petunjuk tabel yang sama diputar lagi setiap kali siswa salah', () => {
+  usePengaturan.getState().aturVolume(0.5)
+  usePengaturan.getState().aturSuara(true)
+  usePengaturan.getState().atur('narasi', true)
+  const lepas = pantauPetunjuk()
+  const tulis = () =>
+    tulisPetunjuk('e4-ingat-bahan-krebs', () =>
+      usePemutar.setState({ kalimat: 'Hmm, masih kurang tepat. Ingat bahan pada Siklus Krebs.' }),
+    )
+
+  tulis()
+  tulis()
+  tulis()
+  expect(howl.semua).toHaveLength(3)
+  expect(howl.semua[2].src[0]).toMatch(/e4-ingat-bahan-krebs\.mp3/)
+  lepas()
+})
+
 test('rekaman tabel episode 4 lengkap', () => {
   const ada = (id: string) => rekaman.includes(`../../src/assets/audio/narasi/${id}.mp3`)
   for (const b of ['tempat', 'hasil', 'pembawa', 'atp'])
