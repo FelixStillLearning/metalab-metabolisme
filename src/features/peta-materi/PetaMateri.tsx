@@ -18,6 +18,7 @@ import PengaturVolume from '../../components/PengaturVolume'
 import TombolLayarPenuh from '../../components/TombolLayarPenuh'
 import { ucapkan } from '../../lib/narasi'
 import { bolehBersuaraSendiri, bunyi, musik, putar, siapkan } from '../../lib/suara'
+import { useJawabanE0 } from '../../stores/jawaban-episode-0'
 import './peta-materi.css'
 
 const EPISODE = [
@@ -42,6 +43,12 @@ const urutan = (i: number) => ({ '--i': i }) as CSSProperties
 
 function PetaMateri() {
   const [terbuka, setTerbuka] = useState(false)
+  const pengantarSelesai = useJawabanE0((s) => s.hasil !== null)
+  const pesanMaskot = !pengantarSelesai
+    ? 'Mulai dari Pengantar dulu, yuk!'
+    : terbuka
+      ? 'Mulai dari Glikolisis, ya!'
+      : 'Ketuk Respirasi Aerob, yuk!'
   useEffect(() => {
     musik(true, 'musik-menu')
     return () => musik(false)
@@ -60,12 +67,12 @@ function PetaMateri() {
     if (!bolehBersuaraSendiri()) return
     const kendali = new AbortController()
     void ucapkan(
-      terbuka ? 'peta-buka' : 'peta-tutup',
-      terbuka ? 'Mulai dari Glikolisis, ya!' : 'Ketuk Respirasi Aerob, yuk!',
+      !pengantarSelesai ? 'peta-pengantar' : terbuka ? 'peta-buka' : 'peta-tutup',
+      pesanMaskot,
       { signal: kendali.signal },
     )
     return () => kendali.abort()
-  }, [terbuka])
+  }, [terbuka, pengantarSelesai, pesanMaskot])
 
   // Kembali ke awal setelah akordeon selesai agar kartu Pengantar tetap terlihat di kiri.
   useEffect(() => {
@@ -199,9 +206,8 @@ function PetaMateri() {
         ))}
       </section>
 
-      {/* Kalimat DRAF; nanti mengikuti progres siswa bersama konsep kunci */}
       <figure className="peta-maskot">
-        <p>{terbuka ? 'Mulai dari Glikolisis, ya!' : 'Ketuk Respirasi Aerob, yuk!'}</p>
+        <p>{pesanMaskot}</p>
         <img src={maskot} alt="" width={328} height={327} />
       </figure>
     </main>
