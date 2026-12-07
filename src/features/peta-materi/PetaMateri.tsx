@@ -19,6 +19,10 @@ import TombolLayarPenuh from '../../components/TombolLayarPenuh'
 import { ucapkan } from '../../lib/narasi'
 import { bolehBersuaraSendiri, bunyi, musik, putar, siapkan } from '../../lib/suara'
 import { useJawabanE0 } from '../../stores/jawaban-episode-0'
+import { useJawaban } from '../../stores/jawaban'
+import { useJawabanE2 } from '../../stores/jawaban-episode-2'
+import { useJawabanE3 } from '../../stores/jawaban-episode-3'
+import { useJawabanE4 } from '../../stores/jawaban-episode-4'
 import './peta-materi.css'
 
 const EPISODE = [
@@ -44,11 +48,36 @@ const urutan = (i: number) => ({ '--i': i }) as CSSProperties
 function PetaMateri() {
   const [terbuka, setTerbuka] = useState(false)
   const pengantarSelesai = useJawabanE0((s) => s.hasil !== null)
+  const glikolisisSelesai = useJawaban((s) => s.hasil !== null)
+  const dekarboksilasiSelesai = useJawabanE2((s) => s.hasil !== null)
+  const krebsSelesai = useJawabanE3((s) => s.hasil !== null)
+  const transporSelesai = useJawabanE4((s) => s.hasil !== null)
+  const berikutnya = [
+    glikolisisSelesai,
+    dekarboksilasiSelesai,
+    krebsSelesai,
+    transporSelesai,
+  ].findIndex((selesai) => !selesai)
+  const pesanEpisode = [
+    'Mulai dari Glikolisis, ya!',
+    'Lanjut ke Dekarboksilasi Oksidatif, yuk!',
+    'Lanjut ke Siklus Krebs, yuk!',
+    'Lanjut ke Transpor Elektron, yuk!',
+  ]
   const pesanMaskot = !pengantarSelesai
     ? 'Mulai dari Pengantar dulu, yuk!'
-    : terbuka
-      ? 'Mulai dari Glikolisis, ya!'
-      : 'Ketuk Respirasi Aerob, yuk!'
+    : berikutnya === -1
+      ? 'Hebat, kamu sudah menyelesaikan Respirasi Aerob!'
+      : terbuka
+        ? pesanEpisode[berikutnya]
+        : 'Ketuk Respirasi Aerob, yuk!'
+  const narasiMaskot = !pengantarSelesai
+    ? 'peta-pengantar'
+    : berikutnya === -1
+      ? 'peta-selesai'
+      : !terbuka
+        ? 'peta-tutup'
+        : ['peta-buka', 'peta-episode-2', 'peta-episode-3', 'peta-episode-4'][berikutnya]
   useEffect(() => {
     musik(true, 'musik-menu')
     return () => musik(false)
@@ -66,13 +95,9 @@ function PetaMateri() {
   useEffect(() => {
     if (!bolehBersuaraSendiri()) return
     const kendali = new AbortController()
-    void ucapkan(
-      !pengantarSelesai ? 'peta-pengantar' : terbuka ? 'peta-buka' : 'peta-tutup',
-      pesanMaskot,
-      { signal: kendali.signal },
-    )
+    void ucapkan(narasiMaskot, pesanMaskot, { signal: kendali.signal })
     return () => kendali.abort()
-  }, [terbuka, pengantarSelesai, pesanMaskot])
+  }, [narasiMaskot, pesanMaskot])
 
   // Kembali ke awal setelah akordeon selesai agar kartu Pengantar tetap terlihat di kiri.
   useEffect(() => {
