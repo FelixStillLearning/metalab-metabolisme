@@ -1,24 +1,13 @@
 # Narasi maskot Peta Materi
 
-Narasi ini diputar saat pengguna belum menyelesaikan Pengantar Metabolisme.
+Rekam lima kalimat berikut dengan suara yang ramah dan selaras dengan suara maskot Peta Materi lainnya. Simpan semua file dalam folder `src/assets/audio/narasi/`.
 
-**Teks rekaman**
+| Kondisi                               | Nama file            | Teks rekaman                                     |
+| ------------------------------------- | -------------------- | ------------------------------------------------ |
+| Pengantar belum selesai               | `peta-pengantar.mp3` | Mulai dari Pengantar dulu, yuk!                  |
+| Glikolisis selesai, lanjut Episode 2  | `peta-episode-2.mp3` | Lanjut ke Dekarboksilasi Oksidatif, yuk!         |
+| Episode 2 selesai, lanjut Episode 3   | `peta-episode-3.mp3` | Lanjut ke Siklus Krebs, yuk!                     |
+| Episode 3 selesai, lanjut Episode 4   | `peta-episode-4.mp3` | Lanjut ke Transpor Elektron, yuk!                |
+| Semua episode Respirasi Aerob selesai | `peta-selesai.mp3`   | Hebat, kamu sudah menyelesaikan Respirasi Aerob! |
 
-> Mulai dari Pengantar dulu, yuk!
-
-**Nama file** `peta-pengantar.mp3`
-
-**Lokasi** `src/assets/audio/narasi/peta-pengantar.mp3`
-
-Gunakan suara yang ramah dan selaras dengan rekaman maskot Peta Materi lainnya. Setelah file disimpan di lokasi tersebut, aplikasi akan menggunakannya untuk pesan ini.
-
-## Narasi lanjutan
-
-Simpan rekaman berikut di folder `src/assets/audio/narasi/`.
-
-| Nama file            | Teks rekaman                                     |
-| -------------------- | ------------------------------------------------ |
-| `peta-episode-2.mp3` | Lanjut ke Dekarboksilasi Oksidatif, yuk!         |
-| `peta-episode-3.mp3` | Lanjut ke Siklus Krebs, yuk!                     |
-| `peta-episode-4.mp3` | Lanjut ke Transpor Elektron, yuk!                |
-| `peta-selesai.mp3`   | Hebat, kamu sudah menyelesaikan Respirasi Aerob! |
+Setelah file disimpan dengan nama tersebut, aplikasi akan menggunakannya sesuai progres pengguna.
