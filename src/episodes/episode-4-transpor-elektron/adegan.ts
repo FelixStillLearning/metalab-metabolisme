@@ -512,6 +512,10 @@ async function tabel(p: Panggung) {
     for (const [c, benar] of row.sel.entries()) {
       cells[c].setAttribute('href', selAktif)
       const opsi = [...new Set([...row.sel, ...(r === 5 ? ['38'] : [])])]
+      for (let i = opsi.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[opsi[i], opsi[j]] = [opsi[j], opsi[i]]
+      }
       await mintaPilihan(
         p.signal,
         {
