@@ -67,8 +67,16 @@ export async function soalH(p: Panggung, piruvat: Objek[]) {
     ...piruvat.map((r, i) => to(r, { x: 800, y: 420 + i * 150, s: 0.85, o: 1 }, 600)),
   ])
   await say(p, 'e1-h-03', { pendamping: '07-bangga' })
-  // Kedua piruvat bergerak ke kanan sambil memudar sampai hilang.
+  // Kedua piruvat bergerak ke kanan sambil memudar; narator membesar menjadi fokus penutup.
   bunyi('geser')
-  await Promise.all(piruvat.map((r, i) => to(r, { x: 1700, y: 440 + i * 60, o: 0 }, 1800)))
-  await say(p, 'e1-h-04', { pendamping: '09-melambaikan' })
+  p.fx.dataset.fokus = 'narator'
+  try {
+    await Promise.all([
+      to(k, { o: 0 }, 900),
+      ...piruvat.map((r, i) => to(r, { x: 1700, y: 440 + i * 60, o: 0 }, 1800)),
+    ])
+    await say(p, 'e1-h-04', { pendamping: '09-melambaikan' })
+  } finally {
+    delete p.fx.dataset.fokus
+  }
 }

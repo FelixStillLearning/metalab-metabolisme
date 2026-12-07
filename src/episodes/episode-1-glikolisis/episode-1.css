@@ -73,4 +73,20 @@
     width: min(86%, 980px);
     max-height: 42%;
   }
+
+  .episode-1 .pemutar-panggung:has([data-fokus='narator']) .pemutar-narator {
+    --maskot: clamp(140px, 24cqw, 220px);
+    --pendamping: clamp(95px, 16cqw, 150px);
+    bottom: 10%;
+  }
+}
+
+.episode-1 .pemutar-panggung:has([data-fokus='narator']) .pemutar-narator {
+  --maskot: clamp(280px, 28cqw, 440px);
+  --pendamping: clamp(180px, 18cqw, 280px);
+  bottom: 12%;
+  transition:
+    --maskot 900ms var(--ease-pose),
+    --pendamping 900ms var(--ease-pose),
+    bottom 900ms var(--ease-pose);
 }
