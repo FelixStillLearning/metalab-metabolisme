@@ -172,12 +172,6 @@
   .episode-4 .pemutar-narator[data-tugas] {
     --maskot: 88px;
   }
-  .episode-4 .pemutar-panduan {
-    width: min(220px, calc(var(--layar-l, 100vw) * 0.34));
-  }
-  .episode-4 .pemutar-panduan-kartu {
-    font-size: var(--teks-hp, 12px);
-  }
   .e4-bagan {
     overflow: visible;
   }
@@ -221,6 +215,15 @@
   }
   .e4-diagram {
     font-size: 16px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .episode-4 :is([data-judul-tabel], [data-label-antarmembran]) {
+    translate: 0 60px;
+  }
+  .episode-4 [data-zoom-atp] :is([data-label-antarmembran], [data-label-matriks]) {
+    visibility: hidden;
   }
 }
 @media print {
