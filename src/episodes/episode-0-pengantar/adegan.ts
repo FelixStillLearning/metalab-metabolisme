@@ -80,6 +80,11 @@ export async function jalankanEpisode0(p: Panggung) {
       await wait(p, 450)
     }
     const gambar = i === 1 ? [cahaya, atp, panas] : i === 4 ? [atp, co2, air] : []
+    const opsi = s.opsi.map((teks, j) => ({ teks, gambar: gambar[j], benar: j === s.benar }))
+    for (let j = opsi.length - 1; j > 0; j--) {
+      const k = Math.floor(Math.random() * (j + 1))
+      ;[opsi[j], opsi[k]] = [opsi[k], opsi[j]]
+    }
     // Pertanyaan langsung aktif bersama petunjuk narasi, tanpa layar tunggu kosong.
     await Promise.all([
       katakan(p, `e0-${s.k}-tanya`, s.tanya),
@@ -88,9 +93,9 @@ export async function jalankanEpisode0(p: Panggung) {
         {
           judul: `${s.k.replace('1.5', '1.5 ')} · ${s.judul}`,
           konfirmasi: true,
-          opsi: s.opsi.map((teks, j) => ({ teks, gambar: gambar[j] })),
+          opsi,
         },
-        s.benar,
+        opsi.findIndex((o) => o.benar),
         () => katakan(p, `e0-${s.k}-balik`, s.salah),
       ).then(() => {
         useJawabanE0.getState().catat(s.k)
