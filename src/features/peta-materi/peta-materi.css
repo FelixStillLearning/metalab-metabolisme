@@ -263,8 +263,9 @@
   max-width: 260px;
   margin-top: calc(var(--maskot) * 0.12);
   padding: 10px 16px;
-  border-image: url('../../assets/images/interaksi-gelembung.webp') 0 180 0 180 fill / 0 1.9em
-    stretch;
+  border-radius: 6px;
+  background: var(--color-paper);
+  box-shadow: var(--shadow-kertas-sm);
   color: var(--color-ink);
   font-family: var(--font-head);
   font-size: 18px;
@@ -296,52 +297,8 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 1500px) and (min-height: 501px) {
-  .peta-materi .peta-jalur {
-    max-height: min(560px, 65dvh);
-    gap: 20px;
-  }
-
-  .peta-materi .peta-aerob {
-    gap: 16px;
-  }
-
-  .peta-materi .peta-laci-isi,
-  .peta-materi .peta-episode {
-    min-height: 0;
-  }
-
-  .peta-materi .peta-pemicu {
-    width: clamp(220px, 19vw, 260px);
-  }
-
-  .peta-materi .peta-episode {
-    --sela: 16px;
-    gap: var(--sela);
-  }
-
-  .peta-materi .peta-episode > li {
-    width: clamp(190px, 15vw, 220px);
-    gap: 8px;
-    padding-block: 16px;
-  }
-
-  .peta-materi .peta-episode .peta-nomor {
-    font-size: 44px;
-  }
-
-  .peta-materi .peta-episode .peta-ikon {
-    height: 76px;
-  }
-
-  .peta-materi .peta-episode > li:not(:last-child)::after {
-    right: -16px;
-    width: 16px;
-  }
-}
-
 /* Layar besar: isi kartu diperbesar supaya kartu setinggi layar tidak terasa kosong */
-@media (min-width: 1501px) and (min-height: 700px) {
+@media (min-width: 1024px) and (min-height: 700px) {
   .peta-materi .peta-nomor {
     font-size: 72px;
   }

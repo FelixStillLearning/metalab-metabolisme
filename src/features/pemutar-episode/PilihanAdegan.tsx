@@ -236,11 +236,7 @@ function PilihanAdegan() {
           )}
         </div>
         {pilihan.konfirmasi && (
-          <p
-            className="pemutar-status-pilihan"
-            role="status"
-            data-petunjuk-awal={(!pilihan.memeriksa && !pilihan.pesan) || undefined}
-          >
+          <p className="pemutar-status-pilihan" role="status">
             {pilihan.memeriksa
               ? 'Sedang menjelaskan…'
               : pilihan.pesan ||

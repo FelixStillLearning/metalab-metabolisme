@@ -8,9 +8,6 @@
 .episode-4 .pemutar-narator[data-tugas] {
   --maskot: clamp(100px, 12cqw, 180px);
 }
-.episode-4 .pemutar-panggung:has([data-tabel='1.11']) .pemutar-narator {
-  --maskot: clamp(72px, 8cqw, 110px);
-}
 .episode-4 .tok-zat {
   width: max(100px, 9cqw);
   min-height: 44px;
@@ -52,7 +49,7 @@
   width: 36%;
   max-height: 64%;
   transform: none;
-  overflow: hidden;
+  overflow-y: auto;
 }
 .e4-tujuan {
   position: absolute;
@@ -66,8 +63,7 @@
 .e4-token-fad {
   position: absolute;
   width: max(88px, 8cqw);
-  min-height: var(--sentuh, 44px);
-  min-width: var(--sentuh, 44px);
+  min-height: 44px;
   transform: translate(-50%, -50%);
   touch-action: none;
   cursor: grab;
@@ -175,6 +171,12 @@
   .episode-4 .pemutar-narator[data-tugas] {
     --maskot: 88px;
   }
+  .episode-4 .pemutar-panduan {
+    width: min(220px, calc(var(--layar-l, 100vw) * 0.34));
+  }
+  .episode-4 .pemutar-panduan-kartu {
+    font-size: 12px;
+  }
   .e4-bagan {
     overflow: visible;
   }
@@ -209,24 +211,15 @@
     overflow: auto;
   }
   .episode-4:has([data-tabel]) .pemutar-soal h2 {
-    font-size: var(--teks-hp, 12px);
+    font-size: 12px;
     margin-bottom: 4px;
   }
   .episode-4:has([data-tabel]) .pemutar-opsi > button {
-    font-size: var(--teks-hp, 12px);
+    font-size: 12px;
     padding: 6px 10px;
   }
   .e4-diagram {
     font-size: 16px;
-  }
-}
-
-@media (orientation: landscape) and (max-height: 540px) {
-  .episode-4 :is([data-judul-tabel], [data-label-antarmembran]) {
-    translate: 0 60px;
-  }
-  .episode-4 [data-zoom-atp] :is([data-label-antarmembran], [data-label-matriks]) {
-    visibility: hidden;
   }
 }
 @media print {

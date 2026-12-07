@@ -216,9 +216,6 @@ export default function PilahAdegan() {
               </button>
             ))}
           </div>
-          <p className="e0-umpan-balik" role="status">
-            {soal.pesan || 'Seret ke salah satu sisi, atau ketuk ◀ / ▶.'}
-          </p>
           <div className="e0-tumpukan-kartu">
             {sisa.map((i) => (
               <div
@@ -275,6 +272,9 @@ export default function PilahAdegan() {
               </div>
             ))}
           </div>
+          <p className="e0-umpan-balik" role="status">
+            {soal.pesan || 'Seret ke salah satu sisi, atau ketuk ◀ / ▶.'}
+          </p>
         </div>
       )}
     </section>

@@ -12,13 +12,6 @@
   pointer-events: none;
 }
 
-.beranda .gelembung {
-  border-image: url('../../assets/images/interaksi-gelembung.webp') 0 180 0 180 fill / 0 1.9em
-    stretch;
-  background: none;
-  box-shadow: none;
-}
-
 .beranda .gelembung::after {
   content: '';
   position: absolute;

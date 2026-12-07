@@ -209,13 +209,13 @@
     border-image-width: 10px;
   }
   .episode-3 .pemutar-panggung:has([data-tanya-tahap]) .pemutar-soal h2 {
-    font-size: var(--teks-hp, 12px);
+    font-size: 12px;
     margin-bottom: 5px;
   }
   .episode-3 .pemutar-panggung:has([data-tanya-tahap]) .pemutar-pilihan {
     padding: 5px 6px;
-    min-height: var(--sentuh, 32px);
-    font-size: var(--teks-hp, 12px);
+    min-height: 32px;
+    font-size: 12px;
   }
 }
 
@@ -238,12 +238,4 @@
 .episode-3 .pemutar-sasaran {
   min-width: 44px;
   min-height: 44px;
-}
-
-@media (orientation: landscape) and (max-height: 540px) {
-  .episode-3 .pemutar-panggung:has([data-objek='sitrat-ikhtisar']) .pemutar-soal {
-    top: 18%;
-    width: 46%;
-    padding-block: 10px;
-  }
 }

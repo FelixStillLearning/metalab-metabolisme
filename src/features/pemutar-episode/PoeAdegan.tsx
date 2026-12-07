@@ -53,7 +53,12 @@ export function PoeAdegan() {
 
   useEffect(() => {
     const isi = tanggapan.current
-    isi?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    const kartu = isi?.closest<HTMLElement>('.poe-card-explain')
+    if (isi && kartu) {
+      const batasBawah = kartu.getBoundingClientRect().top + kartu.clientTop + kartu.clientHeight
+      const terpotong = isi.getBoundingClientRect().bottom - batasBawah
+      kartu.scrollTop += Math.max(0, terpotong + 12)
+    }
   }, [alasanTerpilih])
 
   useEffect(() => {
@@ -124,21 +129,7 @@ export function PoeAdegan() {
                   key={i}
                   type="button"
                   className={`tok${isPlaced ? ' placed' : ''}${zat ? ' tok-zat' : ''}`}
-                  style={
-                    {
-                      left: `${x / 16}%`,
-                      top: `${y / 9}%`,
-                      ...(!zat &&
-                        !diseret && {
-                          '--kolom-atp': isPlaced
-                            ? placedIdx - (poe.placed.length - 1) / 2
-                            : poe.zone.nampan
-                              ? i % 3
-                              : 0,
-                          '--baris-atp': isPlaced ? 0 : poe.zone.nampan ? Math.floor(i / 3) : i - 1,
-                        }),
-                    } as CSSProperties
-                  }
+                  style={{ left: `${x / 16}%`, top: `${y / 9}%` }}
                   data-seret={diseret || undefined}
                   disabled={dijeda}
                   aria-label={`${nama}${isPlaced ? ` di ${poe.zone.name}` : ''}`}
@@ -254,54 +245,52 @@ export function PoeAdegan() {
           role="dialog"
           aria-labelledby="poe-explain-judul"
         >
-          <div className="poe-explain-content">
-            <p className="poe-tadi">{poe.tadiText}</p>
-            <p className={`poe-verdict ${poe.verdictTepat ? 'ok' : 'no'}`}>
-              <Tanda tepat={poe.verdictTepat} />
-              {poe.verdictText}
-            </p>
-            <h3 id="poe-explain-judul">{poe.judul}</h3>
-            <div className="poe-reasons">
-              {poe.reasons.map((r, i) => (
-                <button
-                  key={r}
-                  ref={i === 0 ? pertama : undefined}
-                  type="button"
-                  className="chip"
-                  aria-pressed={poe.selectedExplain === i}
-                  disabled={poe.explainDone || dijeda}
-                  onClick={() => poe.pilihExplain(i)}
-                >
-                  {r}
-                </button>
-              ))}
-            </div>
-            {poe.selectedExplain !== null && (
-              <div ref={tanggapan} className="poe-feedback" aria-live="polite">
-                {poe.explainDone ? (
-                  <>
-                    <p className="poe-verdict ok">
-                      <Tanda tepat />
-                      {poe.back[poe.alasanBenar]}
-                    </p>
-                    <button
-                      type="button"
-                      className="tombol-utama poe-lanjut"
-                      disabled={dijeda}
-                      onClick={poe.lanjut}
-                    >
-                      Lanjutkan video
-                    </button>
-                  </>
-                ) : (
-                  <p className="poe-verdict no">
-                    <Tanda tepat={false} />
-                    Belum tepat. {poe.back[poe.selectedExplain]} Coba alasan lain.
-                  </p>
-                )}
-              </div>
-            )}
+          <p className="poe-tadi">{poe.tadiText}</p>
+          <p className={`poe-verdict ${poe.verdictTepat ? 'ok' : 'no'}`}>
+            <Tanda tepat={poe.verdictTepat} />
+            {poe.verdictText}
+          </p>
+          <h3 id="poe-explain-judul">{poe.judul}</h3>
+          <div className="poe-reasons">
+            {poe.reasons.map((r, i) => (
+              <button
+                key={r}
+                ref={i === 0 ? pertama : undefined}
+                type="button"
+                className="chip"
+                aria-pressed={poe.selectedExplain === i}
+                disabled={poe.explainDone || dijeda}
+                onClick={() => poe.pilihExplain(i)}
+              >
+                {r}
+              </button>
+            ))}
           </div>
+          {poe.selectedExplain !== null && (
+            <div ref={tanggapan} className="poe-feedback" aria-live="polite">
+              {poe.explainDone ? (
+                <>
+                  <p className="poe-verdict ok">
+                    <Tanda tepat />
+                    {poe.back[poe.alasanBenar]}
+                  </p>
+                  <button
+                    type="button"
+                    className="tombol-utama poe-lanjut"
+                    disabled={dijeda}
+                    onClick={poe.lanjut}
+                  >
+                    Lanjutkan video
+                  </button>
+                </>
+              ) : (
+                <p className="poe-verdict no">
+                  <Tanda tepat={false} />
+                  Belum tepat. {poe.back[poe.selectedExplain]} Coba alasan lain.
+                </p>
+              )}
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -7,7 +7,6 @@
   --aman-kanan: env(safe-area-inset-right, 0px);
   --aman-atas: env(safe-area-inset-top, 0px);
   --aman-bawah: env(safe-area-inset-bottom, 0px);
-  --teks-bilah: calc(12px / var(--skala, 1));
   --panggung: min(
     calc(var(--layar-l, 100vw) - var(--aman-kiri) - var(--aman-kanan)),
     calc((var(--layar-t, 100dvh) - var(--aman-atas) - var(--aman-bawah)) * 16 / 9)
@@ -399,36 +398,6 @@
   font-size: clamp(13px, 1.35cqw, 23px);
 }
 
-.pemutar .pemutar-panggung:has([data-penutup-hasil]) .pemutar-narator {
-  inset: 0;
-  width: 100%;
-  transform: none;
-}
-
-.pemutar-panggung:has([data-penutup-hasil]) .pemutar-maskot {
-  position: absolute;
-  bottom: 3%;
-  left: 4%;
-}
-
-.pemutar-panggung:has([data-penutup-hasil]) .pemutar-pendamping {
-  position: absolute;
-  bottom: 3%;
-  right: 4%;
-}
-
-.pemutar-panggung:has([data-penutup-hasil]) .pemutar-gelembung {
-  position: absolute;
-  top: 50%;
-  left: calc(6% + var(--maskot));
-  right: calc(6% + var(--maskot));
-  width: auto;
-  margin: 0;
-  padding: 16px 24px;
-  translate: 0 -50%;
-  text-align: center;
-}
-
 /* Ekor menunjuk ke narator */
 .pemutar-gelembung::after {
   content: '';
@@ -500,33 +469,15 @@
   z-index: 3;
   display: flex;
   align-items: center;
-  pointer-events: none;
+  gap: 0;
   max-width: calc(
     var(--layar-l, 100vw) - max(12px, calc(var(--layar-l, 100vw) * 0.012), var(--aman-kiri)) -
       max(12px, var(--aman-kanan))
   );
-}
-
-/* Latar bilah lebih tipis dengan sasaran tombol tetap 44 px. */
-.pemutar-bilah::before {
-  content: '';
-  position: absolute;
-  inset: calc(7px / var(--skala, 1)) calc(4px / var(--skala, 1));
-  z-index: -1;
+  padding: 0;
   border-radius: 10px;
   background: #0d2526e8;
-  box-shadow: 1px 2px 0 #0d252640;
-}
-
-.pemutar-bilah > .pemutar-ib {
-  padding: calc(7px / var(--skala, 1));
-  background-clip: content-box;
-  pointer-events: auto;
-}
-
-.pemutar-bilah > .pemutar-ib svg {
-  width: calc(16px / var(--skala, 1));
-  height: auto;
+  box-shadow: 2px 4px 0 #0d252640;
 }
 
 /* Juga dipakai TombolSuara: aturan tanpa layer ini menimpa kelas Tailwind bawaannya */
@@ -561,28 +512,20 @@
 .pemutar-posisi {
   display: flex;
   align-items: baseline;
-  min-width: 0;
-  gap: calc(4px / var(--skala, 1));
-  padding: 0 calc(4px / var(--skala, 1));
+  gap: 8px;
+  margin-left: 4px;
+  padding: 0 6px;
   overflow: hidden;
   border-left: 1px solid #ffffff2e;
   color: #ffffffe6;
-  font: 600 var(--teks-bilah) / 1.2 var(--font-body);
+  font: 600 12px/1.2 var(--font-body);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .pemutar-posisi b {
-  flex: none;
-  font: 800 1em/1 var(--font-head);
+  font: 800 14px/1 var(--font-head);
   color: var(--color-paper);
-}
-
-.pemutar-posisi-judul {
-  min-width: 0;
-  max-width: calc(116px / var(--skala, 1));
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .pemutar-posisi em,
@@ -596,35 +539,17 @@
   font-style: normal;
 }
 
-.pemutar-tahap-poe {
-  display: none;
-}
-
 /* ---------- garis progres: satu ruas per soal buku ---------- */
 
 .pemutar-progres {
   position: absolute;
-  right: 1%;
-  bottom: 6px;
-  left: 1%;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 3;
-  pointer-events: none;
-}
-
-.pemutar-progres-label {
-  display: table;
-  margin: 0 0 5px auto;
-  padding: 3px 9px;
-  border-radius: 8px;
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font: 700 clamp(11px, 1cqw, 15px) / 1.2 var(--font-body);
-}
-
-.pemutar-progres ol {
   display: flex;
   gap: 6px;
-  height: 12px;
+  height: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -632,19 +557,15 @@
 
 .pemutar-progres li {
   flex: 1;
-  border-radius: 5px;
-  background: #e5d9c2;
-  box-shadow: inset 0 -2px 0 #bcae96;
+  background: url('../../assets/images/ui-progres.webp') center / 100% 100%;
 }
 
 .pemutar-progres li[data-s='sekarang'] {
-  background: #e9ad31;
-  box-shadow: inset 0 -2px 0 #b77917;
+  background-image: url('../../assets/images/ui-progres-sedang.webp');
 }
 
 .pemutar-progres li[data-s='selesai'] {
-  background: #24595c;
-  box-shadow: inset 0 -2px 0 #143b3c;
+  background-image: url('../../assets/images/ui-progres-selesai.webp');
 }
 
 /* ---------- panel pengaturan ---------- */
@@ -999,11 +920,11 @@
   pointer-events: auto;
 }
 
-/* Penanda dan jumlah berbagi satu baris, catatan punya seluruh lebar kartu. */
+/* Vonis dan jumlah tebakan bertumpuk, memakai penanda vonis yang sudah ada. */
 .gtag.ok,
 .gtag.no {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px 10px;
   width: max-content;
@@ -1011,7 +932,7 @@
 }
 
 .gtag img {
-  width: 160px;
+  width: min(100%, 160px);
   height: auto;
 }
 
@@ -1022,7 +943,7 @@
 }
 
 .gtag-catatan {
-  grid-column: 1 / -1;
+  flex-basis: 100%;
   margin: 0;
   font-size: 16px;
 }
@@ -1171,18 +1092,6 @@
   font-size: clamp(16px, 1.2cqw, 20px);
 }
 
-.card.bottom.poe-card-explain {
-  overflow: hidden;
-}
-
-.poe-explain-content {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
 .card p.poe-tadi {
   padding-bottom: 10px;
   border-bottom: 1px solid var(--color-paper-3);
@@ -1303,8 +1212,7 @@
   right: max(12px, calc(var(--layar-l, 100vw) * 0.012), var(--aman-kanan));
   /* Sejajar bilah kontrol, di atas isi adegan */
   top: max(12px, var(--aman-atas));
-  width: fit-content;
-  max-width: clamp(260px, calc(var(--layar-l, 100vw) * 0.24), 360px);
+  width: clamp(260px, calc(var(--layar-l, 100vw) * 0.24), 360px);
 }
 
 .pemutar-panduan-kartu {
@@ -1314,7 +1222,7 @@
   padding: 16px 20px;
   border-image: url('../../assets/images/interaksi-kartu-soal.webp') 100 fill / 20px stretch;
   color: var(--color-ink);
-  font: 700 var(--teks-bilah) / 1.35 var(--font-body);
+  font: 700 clamp(15px, 1.2cqw, 20px) / 1.35 var(--font-body);
 }
 
 .pemutar-panduan-ikon {
@@ -1322,10 +1230,6 @@
   height: 22px;
   flex: none;
   color: var(--color-screen-3);
-}
-
-.pemutar-panduan-kartu > span {
-  overflow-wrap: anywhere;
 }
 /* Kotak tujuan seret untuk opsi kartu (mis. tabel 1.11) */
 .pemutar-tujuan {
@@ -1369,131 +1273,4 @@
 }
 .pemutar-volume p {
   font-size: 11px;
-}
-
-@media (orientation: landscape) and (max-height: 540px) {
-  .pemutar {
-    overflow: clip;
-    --sentuh: calc(44.02px / var(--skala, 1));
-    --teks-hp: calc(14px / var(--skala, 1));
-    --lebar-aman: calc(var(--layar-l, 100vw) - var(--aman-kiri) - var(--aman-kanan));
-  }
-  .pemutar .pemutar-bilah {
-    max-width: calc(var(--lebar-aman) * 0.51);
-  }
-  .pemutar .pemutar-ib {
-    width: var(--sentuh);
-    height: var(--sentuh);
-  }
-  .pemutar .pemutar-ib svg {
-    width: calc(var(--sentuh) * 0.44);
-    height: auto;
-  }
-  .pemutar-posisi .pemutar-label-poe {
-    display: none;
-  }
-  .pemutar-tahap-poe {
-    display: inline;
-    flex: none;
-    color: var(--color-accent);
-    text-transform: capitalize;
-  }
-  .pemutar .pemutar-poe .poe-steps {
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    pointer-events: none;
-  }
-  .pemutar .pemutar-panggung .pemutar-narator {
-    width: calc(var(--lebar-aman) - 20px / var(--skala, 1));
-    bottom: 2%;
-  }
-  .pemutar .pemutar-panggung .pemutar-gelembung {
-    margin-bottom: 0;
-    padding-block: calc(9px / var(--skala, 1));
-  }
-  .pemutar .pemutar-panduan {
-    max-width: calc(var(--lebar-aman) * 0.44);
-  }
-  .pemutar .pemutar-panduan-kartu {
-    padding-block: calc(10px / var(--skala, 1));
-  }
-  .pemutar .pemutar-panggung .pemutar-narator .pemutar-gelembung,
-  .pemutar .pemutar-soal h2,
-  .pemutar .pemutar-opsi .pemutar-pilihan,
-  .pemutar .pemutar-soal .pemutar-kirim,
-  .pemutar .pemutar-kalimat,
-  .pemutar .chip {
-    font-size: var(--teks-hp);
-  }
-  .pemutar
-    .pemutar-panggung
-    :is(
-      .pemutar-pilihan,
-      .pemutar-kirim,
-      .chip,
-      .tok,
-      .pemutar-sasaran,
-      .tombol-utama,
-      .pemutar-kembali
-    ) {
-    min-height: var(--sentuh);
-    min-width: var(--sentuh);
-  }
-  .pemutar .pemutar-panggung .card :is(p, h3, button),
-  .pemutar .pemutar-sampul :is(p, .tombol-utama, .pemutar-kembali) {
-    font-size: var(--teks-hp);
-  }
-  .pemutar .pemutar-sampul-aksi {
-    flex-wrap: nowrap;
-  }
-  .pemutar .pemutar-kembali {
-    align-items: center;
-  }
-  .pemutar .pemutar-akhir {
-    top: auto;
-    bottom: 18%;
-  }
-  .pemutar-poe:has(.tok:not(.tok-zat)) {
-    --jarak-atp: max(0px, var(--sentuh) + 6px - 6.25cqw);
-  }
-  .pemutar-poe .tok:not(.tok-zat, [data-seret]) {
-    margin-left: calc(var(--kolom-atp) * var(--jarak-atp));
-    margin-top: calc(var(--baris-atp) * var(--jarak-atp));
-  }
-  .pemutar-poe:has(.tok:not(.tok-zat)) .poe-zone:not([data-nampan]) {
-    min-width: calc(var(--sentuh) * 3.9);
-  }
-  .pemutar-poe .poe-zone[data-nampan] {
-    min-width: calc(37.5cqw + 6 * var(--jarak-atp));
-    margin-left: calc(3 * var(--jarak-atp));
-  }
-  .pemutar-poe:has([data-nampan]) .tok.placed:not([data-seret]) {
-    margin-left: calc((3 + var(--kolom-atp)) * var(--jarak-atp));
-  }
-  .episode-1 .card.bottom {
-    max-height: 46%;
-  }
-  :is(.episode-3, .episode-4) .pemutar-poe .poe-card-explain {
-    left: 59%;
-    right: calc((100% - var(--lebar-aman)) / 2 + 10px / var(--skala, 1));
-    top: max(24%, calc(var(--aman-atas) + 70px / var(--skala, 1)));
-    width: auto;
-    max-height: calc(98% - max(24%, var(--aman-atas) + 70px / var(--skala, 1)));
-  }
-  .pemutar .gtag {
-    top: calc(max(12px, var(--aman-atas)) + var(--sentuh) + 6px);
-    left: max(12px, calc(var(--layar-l, 100vw) * 0.012), var(--aman-kiri));
-  }
-  .pemutar [data-objek='label-sitosol'] text {
-    translate: -380px 100px;
-  }
-  .pemutar[data-skala] .pemutar-panel {
-    zoom: calc(1 / var(--skala));
-    width: min(520px, calc(100vw - env(safe-area-inset-left)));
-    padding-right: max(18px, env(safe-area-inset-right));
-    padding-bottom: max(24px, env(safe-area-inset-bottom));
-    --sentuh: 44px;
-  }
 }

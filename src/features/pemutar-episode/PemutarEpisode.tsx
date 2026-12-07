@@ -75,7 +75,6 @@ function PemutarEpisode({
   const [mulai, setMulai] = useState(otomatis || langsung)
   const [panelBuka, setPanelBuka] = useState(false)
   const babSekarang = usePemutar((s) => s.bab)
-  const tahapPoe = usePemutar((s) => s.poe?.tahap)
   const dijeda = usePemutar((s) => s.dijeda)
   const latarLebar = usePemutar((s) => s.latar)
   const tenang = usePengaturan((s) => s.tenang)
@@ -309,14 +308,13 @@ function PemutarEpisode({
           {babIni ? (
             <>
               <b>{babIni.k}</b>
-              <span className="pemutar-posisi-judul">{babIni.t}</span>
-              {babIni.poe && <em className={tahapPoe ? 'pemutar-label-poe' : undefined}>POE</em>}
-              {tahapPoe && <span className="pemutar-tahap-poe">{tahapPoe}</span>}
+              {babIni.t}
+              {babIni.poe && <em>POE</em>}
             </>
+          ) : babSekarang >= bab.length ? (
+            `${judul} selesai`
           ) : (
-            <span className="pemutar-posisi-judul">
-              {babSekarang >= bab.length ? `${judul} selesai` : judul}
-            </span>
+            judul
           )}
         </span>
         {document.fullscreenEnabled && (
@@ -342,18 +340,11 @@ function PemutarEpisode({
         </button>
       </div>
 
-      <div className="pemutar-progres">
-        {babSekarang >= 0 && (
-          <span className="pemutar-progres-label">
-            {babSekarang >= bab.length ? 'Selesai' : `Tahap ${babSekarang + 1} dari ${bab.length}`}
-          </span>
-        )}
-        <ol aria-hidden="true">
-          {status.map((s, j) => (
-            <li key={bab[j].k} data-s={s} />
-          ))}
-        </ol>
-      </div>
+      <ol className="pemutar-progres" aria-hidden="true">
+        {status.map((s, j) => (
+          <li key={bab[j].k} data-s={s} />
+        ))}
+      </ol>
 
       <PanelPengaturan
         buka={panelBuka}

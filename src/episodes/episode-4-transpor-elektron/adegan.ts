@@ -290,7 +290,7 @@ async function jalur(p: Panggung, m: Membran, hs: Objek[]) {
 }
 async function oksigen(p: Panggung, m: Membran, gradien: Objek[]) {
   bab('i')
-  await Promise.all([to(m.g, { o: 0 }, 400), ...gradien.map((h) => to(h, { o: 0 }, 400))])
+  await Promise.all([to(m.g, { o: 0.12 }, 400), ...gradien.map((h) => to(h, { o: 0 }, 400))])
   label(p.fx, 800, 230, 'DI UJUNG RANTAI: OKSIGEN', 30)
   await say(
     p,
@@ -409,13 +409,7 @@ async function kemiosmosis(p: Panggung, m: Membran, hs: Objek[]) {
       ])
       hs.forEach((h) => h.remove())
       m.g.querySelectorAll('[data-arah-proton]').forEach((g) => g.remove())
-      const hpMiring = p.svg.closest('[data-skala]')
-      if (hpMiring) m.g.dataset.zoomAtp = ''
-      await camTo(p, 1220, hpMiring ? 500 : 520, hpMiring ? 1.2 : 1.45, 1100)
-      if (hpMiring) {
-        label(p.fx, 1380, 220, 'RUANG ANTARMEMBRAN', 27)
-        label(p.fx, 1380, 625, 'MATRIKS', 28)
-      }
+      await camTo(p, 1220, 520, 1.45, 1100)
       const hasil = gambar(p.world, adp, 1130, 620, 180, 80)
       const fosfat = obj(1500, 550, p.world)
       phos(fosfat, 0, 0)
@@ -438,7 +432,6 @@ async function kemiosmosis(p: Panggung, m: Membran, hs: Objek[]) {
   )
   p.fx.replaceChildren()
   await camTo(p, 800, 450, 1, 1000)
-  delete m.g.dataset.zoomAtp
 }
 async function hitung(p: Panggung) {
   p.world.replaceChildren()
@@ -490,7 +483,7 @@ async function tabel(p: Panggung) {
   for (const [r, row] of TABEL.entries()) {
     g.replaceChildren()
     // Judul baris lebih tinggi dan besar agar terpisah dari nama tahap di bawahnya
-    label(g, 800, 150, `1.11 · ${row.nama}`, 38).dataset.judulTabel = ''
+    label(g, 800, 150, `1.11 · ${row.nama}`, 38)
     KOLOM.forEach((k, c) => teksSel(g, 320 + c * 320, 285, k))
     const cells = KOLOM.map((_, c) => {
       const im = el(
