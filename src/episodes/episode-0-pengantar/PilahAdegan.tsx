@@ -209,13 +209,16 @@ export default function PilahAdegan() {
                 key={i}
                 aria-label={`Pilih kartu: ${soal.kartu[i]}`}
                 aria-pressed={index === i}
-                disabled={dijeda || melayang !== null || !!soal.pesan}
+                disabled={dijeda || melayang !== null}
                 onClick={() => setAktif(i)}
               >
                 Kartu {i + 1}
               </button>
             ))}
           </div>
+          <p className="e0-umpan-balik" role="status">
+            {soal.pesan || 'Seret ke salah satu sisi, atau ketuk ◀ / ▶.'}
+          </p>
           <div className="e0-tumpukan-kartu">
             {sisa.map((i) => (
               <div
@@ -224,7 +227,7 @@ export default function PilahAdegan() {
                 data-aktif={i === index || undefined}
                 data-melayang={melayang === i || undefined}
                 onPointerDown={(e) => {
-                  if (!soal.pesan) turun(e, i)
+                  turun(e, i)
                 }}
                 onPointerMove={(e) => {
                   const a = awal.current
@@ -251,7 +254,7 @@ export default function PilahAdegan() {
               >
                 <button
                   type="button"
-                  disabled={dijeda || melayang !== null || !!soal.pesan}
+                  disabled={dijeda || melayang !== null}
                   ref={i === index ? tombol : undefined}
                   aria-label={`Taruh di Anabolisme: ${soal.kartu[i]}`}
                   onClick={(e) =>
@@ -263,7 +266,7 @@ export default function PilahAdegan() {
                 <p>{soal.kartu[i]}</p>
                 <button
                   type="button"
-                  disabled={dijeda || melayang !== null || !!soal.pesan}
+                  disabled={dijeda || melayang !== null}
                   aria-label={`Taruh di Katabolisme: ${soal.kartu[i]}`}
                   onClick={(e) =>
                     taruh(i, 1, e.currentTarget.parentElement!.getBoundingClientRect())
@@ -274,9 +277,6 @@ export default function PilahAdegan() {
               </div>
             ))}
           </div>
-          <p className="e0-umpan-balik" role="status">
-            {soal.pesan || 'Seret ke salah satu sisi, atau ketuk ◀ / ▶.'}
-          </p>
         </div>
       )}
     </section>

@@ -122,8 +122,6 @@ test('urutan kartu acak tidak mengubah pemetaan sisi', async () => {
   const kiri = soal.kartu.indexOf(TABEL[1].sel[0])
   const kanan = soal.kartu.indexOf(TABEL[1].sel[1])
   expect(soal.pilih(kanan, 0)).toBe(false)
-  expect(soal.pilih(kanan, 1)).toBe(false)
-  await vi.advanceTimersByTimeAsync(10000)
   expect(soal.pilih(kanan, 1)).toBe(true)
   expect(soal.pilih(kiri, 0)).toBe(true)
   await selesai

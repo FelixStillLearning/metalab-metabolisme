@@ -3,7 +3,6 @@ import { kendali } from '../../features/pemutar-episode/mesin'
 import { bunyi } from '../../lib/suara'
 import { usePemutar } from '../../stores/pemutar'
 import { useJawabanE0 } from '../../stores/jawaban-episode-0'
-import { tungguPenjelasan } from '../../features/pemutar-episode/tungguPenjelasan'
 import type { BarisPilah } from './isi'
 
 type Soal = {
@@ -57,7 +56,6 @@ export function mintaPilah(signal: AbortSignal, baris: BarisPilah) {
             !aktif ||
             signal.aborted ||
             usePemutar.getState().dijeda ||
-            !!usePilah.getState().soal?.pesan ||
             !Number.isInteger(index) ||
             !kartu[index] ||
             (sisi !== 0 && sisi !== 1) ||
@@ -73,10 +71,6 @@ export function mintaPilah(signal: AbortSignal, baris: BarisPilah) {
                   : 'Untuk contoh pada tabel ini, tempatnya adalah kloroplas, mitokondria, dan sitoplasma.'
                 : 'Periksa lagi: anabolisme menyusun, katabolisme menguraikan.'
             usePilah.setState((s) => ({ soal: s.soal && { ...s.soal, pesan } }))
-            void tungguPenjelasan(pesan, signal).then(() => {
-              if (aktif && !signal.aborted)
-                usePilah.setState((s) => ({ soal: s.soal && { ...s.soal, pesan: '' } }))
-            })
             return false
           }
           bunyi('tempel')

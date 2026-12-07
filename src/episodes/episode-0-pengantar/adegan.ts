@@ -25,11 +25,11 @@ const katakan = (p: Panggung, id: string, teks: string) =>
   ucapKalimat(p, id, { teks, pose: '05-menjelaskan' })
 
 function rangka(p: Panggung, x: number, urai: boolean) {
-  const g = obj(x, 315, p.world)
+  const g = obj(x, 290, p.world)
   g.dataset.rangka = urai ? 'katabolisme' : 'anabolisme'
   const hex: Titik[] = Array.from({ length: 6 }, (_, i) => [
-    Math.cos((i * Math.PI) / 3) * 55,
-    Math.sin((i * Math.PI) / 3) * 55,
+    Math.cos((i * Math.PI) / 3) * 48,
+    Math.sin((i * Math.PI) / 3) * 48,
   ])
   const lepas: Titik[] = hex.map(([x, y]) => [x * 1.3, y * 1.3])
   const ikatan = el('g', {}, g)
@@ -38,7 +38,7 @@ function rangka(p: Panggung, x: number, urai: boolean) {
     const [x, y] = urai ? hex[i] : lepas[i]
     c._x = x
     c._y = y
-    carbon(c, 0, 0, 18)
+    carbon(c, 0, 0, 16)
     void to(c, { x, y }, 0)
     return c
   })

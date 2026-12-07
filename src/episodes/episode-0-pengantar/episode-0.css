@@ -340,7 +340,7 @@
   cursor: grabbing;
 }
 .e0-umpan-balik {
-  margin: 6px auto 0;
+  margin: 0 auto 6px;
   padding: 12px 20px;
   border-image: url('../../assets/images/interaksi-kartu-soal.webp') 100 fill / 10px stretch;
   color: var(--color-ink);
