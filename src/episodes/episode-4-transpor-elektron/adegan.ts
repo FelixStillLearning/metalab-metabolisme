@@ -37,6 +37,7 @@ import {
 } from '../../features/pemutar-episode/poe'
 import { mintaLengkapi } from '../../features/pemutar-episode/kalimat'
 import { ucapKalimat } from '../../features/pemutar-episode/ucapKalimat'
+import { tulisPetunjuk } from '../../features/pemutar-episode/suaraPetunjuk'
 import { elektron, phos } from '../episode-1-glikolisis/molekul'
 import { useJawabanE4 } from '../../stores/jawaban-episode-4'
 import { usePemutar } from '../../stores/pemutar'
@@ -473,6 +474,9 @@ function teksSel(parent: Element, x: number, y: number, teks: string) {
     el('tspan', { x, y: y + (i - (baris.length - 1) / 2) * 30 }, t).textContent = b
   })
 }
+// Bagian nama rekaman e4-lengkapi-<baris> dan e4-ingat-<baris>-<kolom>, urut TABEL dan KOLOM
+const ID_BARIS = ['bahan', 'tempat', 'oksigen', 'hasil', 'pembawa', 'atp']
+const ID_KOLOM = ['glikolisis', 'dekarboksilasi', 'krebs', 'transpor']
 async function tabel(p: Panggung) {
   bab('1.11')
   const g = el('g', { 'data-tabel': '1.11' }, p.world)
@@ -501,7 +505,12 @@ async function tabel(p: Panggung) {
         'tabel-oksigen',
         'Dekarboksilasi dan siklus Krebs bergantung pada ketersediaan O₂, tetapi tidak mengonsumsinya secara langsung.',
       )
-    else pesan(`Lengkapi baris ${row.nama.toLowerCase()} untuk keempat tahap respirasi aerob.`)
+    else
+      await say(
+        p,
+        `lengkapi-${ID_BARIS[r]}`,
+        `Lengkapi baris ${row.nama.toLowerCase()} untuk keempat tahap respirasi aerob.`,
+      )
     for (const [c, benar] of row.sel.entries()) {
       cells[c].setAttribute('href', selAktif)
       const opsi = [...new Set([...row.sel, ...(r === 5 ? ['38'] : [])])]
@@ -514,8 +523,10 @@ async function tabel(p: Panggung) {
         },
         opsi.indexOf(benar),
         () =>
-          pesan(
-            `Ingat ${row.nama.toLowerCase()} pada ${KOLOM[c]}. ${r === 5 ? '38 adalah total seluruh respirasi aerob.' : 'Bandingkan dengan episode tahap tersebut.'}`,
+          tulisPetunjuk(`e4-ingat-${ID_BARIS[r]}-${ID_KOLOM[c]}`, () =>
+            pesan(
+              `Ingat ${row.nama.toLowerCase()} pada ${KOLOM[c]}. ${r === 5 ? '38 adalah total seluruh respirasi aerob.' : 'Bandingkan dengan episode tahap tersebut.'}`,
+            ),
           ),
       )
       cells[c].setAttribute('href', selTerisi)
