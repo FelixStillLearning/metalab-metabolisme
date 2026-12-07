@@ -359,6 +359,16 @@ test('POE c: chip tahap, label, zona glukosa, token, dan kartu tebakan tidak ber
 }, info) => {
   await expect(page.locator('#poe-tebak-judul')).toBeVisible({ timeout: 15000 })
   await tiapUkuran(page, info.project.name, async (pesan, width, height) => {
+    const tahap = page.locator('.pemutar-tahap-poe')
+    if (height <= 540) {
+      await expect(tahap, pesan).toHaveText('tebak')
+      expect(berisi(await kotak(page, '.pemutar-bilah'), (await tahap.boundingBox())!), pesan).toBe(
+        true,
+      )
+      expect(bertumpuk((await tahap.boundingBox())!, await kotak(page, '.pemutar-panduan'))).toBe(
+        false,
+      )
+    }
     // Label sitosol, bila tampil, tidak tertimpa chip tahap atau bilah kontrol
     const label = page.locator('[data-objek="label-sitosol"] text')
     if (await label.isVisible()) {

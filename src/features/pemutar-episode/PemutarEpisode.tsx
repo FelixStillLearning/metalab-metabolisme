@@ -74,6 +74,7 @@ function PemutarEpisode({
   const [mulai, setMulai] = useState(otomatis || langsung)
   const [panelBuka, setPanelBuka] = useState(false)
   const babSekarang = usePemutar((s) => s.bab)
+  const tahapPoe = usePemutar((s) => s.poe?.tahap)
   const dijeda = usePemutar((s) => s.dijeda)
   const latarLebar = usePemutar((s) => s.latar)
   const tenang = usePengaturan((s) => s.tenang)
@@ -306,13 +307,14 @@ function PemutarEpisode({
           {babIni ? (
             <>
               <b>{babIni.k}</b>
-              {babIni.t}
-              {babIni.poe && <em>POE</em>}
+              <span className="pemutar-posisi-judul">{babIni.t}</span>
+              {babIni.poe && <em className={tahapPoe ? 'pemutar-label-poe' : undefined}>POE</em>}
+              {tahapPoe && <span className="pemutar-tahap-poe">{tahapPoe}</span>}
             </>
-          ) : babSekarang >= bab.length ? (
-            `${judul} selesai`
           ) : (
-            judul
+            <span className="pemutar-posisi-judul">
+              {babSekarang >= bab.length ? `${judul} selesai` : judul}
+            </span>
           )}
         </span>
         {document.fullscreenEnabled && (

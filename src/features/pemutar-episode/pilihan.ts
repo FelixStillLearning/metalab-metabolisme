@@ -60,7 +60,7 @@ export function mintaPilihan(
                   pilihan: s.pilihan && {
                     ...s.pilihan,
                     memeriksa: false,
-                    pesan: 'Belum tepat. Pilih lagi, lalu tekan Jawab.',
+                    pesan: 'Belum tepat. Pilih lagi.',
                   },
                 }))
             }

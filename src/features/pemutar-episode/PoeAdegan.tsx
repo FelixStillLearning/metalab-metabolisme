@@ -57,7 +57,7 @@ export function PoeAdegan() {
   }, [alasanTerpilih])
 
   useEffect(() => {
-    pertama.current?.focus()
+    pertama.current?.focus({ preventScroll: poe?.tahap === 'jelaskan' })
   }, [poe?.tahap])
 
   if (!poe) return null

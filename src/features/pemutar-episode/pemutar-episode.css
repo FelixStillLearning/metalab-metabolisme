@@ -7,6 +7,7 @@
   --aman-kanan: env(safe-area-inset-right, 0px);
   --aman-atas: env(safe-area-inset-top, 0px);
   --aman-bawah: env(safe-area-inset-bottom, 0px);
+  --teks-bilah: calc(12px / var(--skala, 1));
   --panggung: min(
     calc(var(--layar-l, 100vw) - var(--aman-kiri) - var(--aman-kanan)),
     calc((var(--layar-t, 100dvh) - var(--aman-atas) - var(--aman-bawah)) * 16 / 9)
@@ -433,15 +434,33 @@
   z-index: 3;
   display: flex;
   align-items: center;
-  gap: 0;
+  pointer-events: none;
   max-width: calc(
     var(--layar-l, 100vw) - max(12px, calc(var(--layar-l, 100vw) * 0.012), var(--aman-kiri)) -
       max(12px, var(--aman-kanan))
   );
-  padding: 0;
+}
+
+/* Latar bilah lebih tipis dengan sasaran tombol tetap 44 px. */
+.pemutar-bilah::before {
+  content: '';
+  position: absolute;
+  inset: calc(7px / var(--skala, 1)) calc(4px / var(--skala, 1));
+  z-index: -1;
   border-radius: 10px;
   background: #0d2526e8;
-  box-shadow: 2px 4px 0 #0d252640;
+  box-shadow: 1px 2px 0 #0d252640;
+}
+
+.pemutar-bilah > .pemutar-ib {
+  padding: calc(7px / var(--skala, 1));
+  background-clip: content-box;
+  pointer-events: auto;
+}
+
+.pemutar-bilah > .pemutar-ib svg {
+  width: calc(16px / var(--skala, 1));
+  height: auto;
 }
 
 /* Juga dipakai TombolSuara: aturan tanpa layer ini menimpa kelas Tailwind bawaannya */
@@ -476,20 +495,28 @@
 .pemutar-posisi {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  margin-left: 4px;
-  padding: 0 6px;
+  min-width: 0;
+  gap: calc(4px / var(--skala, 1));
+  padding: 0 calc(4px / var(--skala, 1));
   overflow: hidden;
   border-left: 1px solid #ffffff2e;
   color: #ffffffe6;
-  font: 600 12px/1.2 var(--font-body);
+  font: 600 var(--teks-bilah) / 1.2 var(--font-body);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .pemutar-posisi b {
-  font: 800 14px/1 var(--font-head);
+  flex: none;
+  font: 800 1em/1 var(--font-head);
   color: var(--color-paper);
+}
+
+.pemutar-posisi-judul {
+  min-width: 0;
+  max-width: calc(116px / var(--skala, 1));
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .pemutar-posisi em,
@@ -501,6 +528,10 @@
   color: var(--color-ink);
   font: 800 10px/1 var(--font-body);
   font-style: normal;
+}
+
+.pemutar-tahap-poe {
+  display: none;
 }
 
 /* ---------- garis progres: satu ruas per soal buku ---------- */
@@ -884,11 +915,11 @@
   pointer-events: auto;
 }
 
-/* Vonis dan jumlah tebakan bertumpuk, memakai penanda vonis yang sudah ada. */
+/* Penanda dan jumlah berbagi satu baris, catatan punya seluruh lebar kartu. */
 .gtag.ok,
 .gtag.no {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 6px 10px;
   width: max-content;
@@ -896,7 +927,7 @@
 }
 
 .gtag img {
-  width: min(100%, 160px);
+  width: 160px;
   height: auto;
 }
 
@@ -907,7 +938,7 @@
 }
 
 .gtag-catatan {
-  flex-basis: 100%;
+  grid-column: 1 / -1;
   margin: 0;
   font-size: 16px;
 }
@@ -1171,7 +1202,8 @@
   right: max(12px, calc(var(--layar-l, 100vw) * 0.012), var(--aman-kanan));
   /* Sejajar bilah kontrol, di atas isi adegan */
   top: max(12px, var(--aman-atas));
-  width: clamp(260px, calc(var(--layar-l, 100vw) * 0.24), 360px);
+  width: fit-content;
+  max-width: clamp(260px, calc(var(--layar-l, 100vw) * 0.24), 360px);
 }
 
 .pemutar-panduan-kartu {
@@ -1181,7 +1213,7 @@
   padding: 16px 20px;
   border-image: url('../../assets/images/interaksi-kartu-soal.webp') 100 fill / 20px stretch;
   color: var(--color-ink);
-  font: 700 clamp(15px, 1.2cqw, 20px) / 1.35 var(--font-body);
+  font: 700 var(--teks-bilah) / 1.35 var(--font-body);
 }
 
 .pemutar-panduan-ikon {
@@ -1189,6 +1221,10 @@
   height: 22px;
   flex: none;
   color: var(--color-screen-3);
+}
+
+.pemutar-panduan-kartu > span {
+  overflow-wrap: anywhere;
 }
 /* Kotak tujuan seret untuk opsi kartu (mis. tabel 1.11) */
 .pemutar-tujuan {
@@ -1252,17 +1288,41 @@
     width: calc(var(--sentuh) * 0.44);
     height: auto;
   }
-  .pemutar .pemutar-posisi {
-    min-width: 0;
-    font-size: var(--teks-hp);
+  .pemutar-posisi .pemutar-label-poe {
+    display: none;
+  }
+  .pemutar-tahap-poe {
+    display: inline;
+    flex: none;
+    color: var(--color-accent);
+    text-transform: capitalize;
+  }
+  .pemutar .pemutar-poe .poe-steps {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+  .pemutar .pemutar-panggung .pemutar-narator {
+    width: calc(var(--lebar-aman) - 20px / var(--skala, 1));
+    bottom: 2%;
+  }
+  .pemutar .pemutar-panggung .pemutar-gelembung {
+    margin-bottom: 0;
+    padding-block: calc(9px / var(--skala, 1));
+    border-image: none;
+    border-radius: 12px;
+    background: var(--color-paper);
+    box-shadow: var(--shadow-kertas-sm);
+    transform: none;
   }
   .pemutar .pemutar-panduan {
-    width: calc(var(--lebar-aman) * 0.44);
+    max-width: calc(var(--lebar-aman) * 0.44);
   }
   .pemutar .pemutar-panduan-kartu {
     padding-block: calc(10px / var(--skala, 1));
   }
-  .pemutar .pemutar-panduan-kartu,
   .pemutar .pemutar-panggung .pemutar-narator .pemutar-gelembung,
   .pemutar .pemutar-soal h2,
   .pemutar .pemutar-opsi .pemutar-pilihan,
@@ -1318,6 +1378,13 @@
   }
   .episode-1 .card.bottom {
     max-height: 46%;
+  }
+  :is(.episode-3, .episode-4) .pemutar-poe .poe-card-explain {
+    left: 59%;
+    right: calc((100% - var(--lebar-aman)) / 2 + 10px / var(--skala, 1));
+    top: max(24%, calc(var(--aman-atas) + 70px / var(--skala, 1)));
+    width: auto;
+    max-height: calc(98% - max(24%, var(--aman-atas) + 70px / var(--skala, 1)));
   }
   .pemutar .gtag {
     top: calc(max(12px, var(--aman-atas)) + var(--sentuh) + 6px);

@@ -242,7 +242,7 @@ function PilihanAdegan() {
             data-petunjuk-awal={(!pilihan.memeriksa && !pilihan.pesan) || undefined}
           >
             {pilihan.memeriksa
-              ? 'Sedang menjelaskan jawabanmu…'
+              ? 'Sedang menjelaskan…'
               : pilihan.pesan ||
                 (dipilih === null
                   ? 'Pilih satu jawaban, lalu tekan Jawab.'
