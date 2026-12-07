@@ -1,6 +1,7 @@
 import { bunyi } from '../../lib/suara'
 import { usePemutar } from '../../stores/pemutar'
 import { kendali } from './mesin'
+import { acak } from './acak'
 
 export type Rumpang = {
   opsi: string[]
@@ -20,6 +21,7 @@ export function mintaLengkapi(
 ): Promise<string> {
   const utuh = potongan.reduce((a, t, i) => a + rumpang[i - 1].opsi[rumpang[i - 1].benar] + t)
   if (kendali.otomatis) return Promise.resolve(utuh)
+  const urutan = rumpang.map((r) => acak(r.opsi.map((_, i) => i)))
   return new Promise<string>((selesai, gagal) => {
     const terisi: string[] = []
     const bersih = () => {
@@ -38,20 +40,22 @@ export function mintaLengkapi(
           judul,
           potongan,
           terisi: [...terisi],
-          opsi: rumpang[terisi.length].opsi,
+          opsi: urutan[terisi.length].map((i) => rumpang[terisi.length].opsi[i]),
           pilih,
         },
       })
     const pilih = (index: number) => {
       const r = rumpang[terisi.length]
-      if (signal.aborted || usePemutar.getState().dijeda || !r?.opsi[index]) return
-      if (index !== r.benar) {
+      const asal = urutan[terisi.length]?.[index]
+      if (signal.aborted || usePemutar.getState().dijeda || asal === undefined || !r?.opsi[asal])
+        return
+      if (asal !== r.benar) {
         bunyi('belum-tepat')
-        usePemutar.setState({ kalimat: r.salah[index] ?? '' })
+        usePemutar.setState({ kalimat: r.salah[asal] ?? '' })
         return
       }
       bunyi('tepat')
-      terisi.push(r.opsi[index])
+      terisi.push(r.opsi[asal])
       if (terisi.length < rumpang.length) return tampil()
       bersih()
       selesai(utuh)

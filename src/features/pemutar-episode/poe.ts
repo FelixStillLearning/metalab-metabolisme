@@ -1,6 +1,7 @@
 import { bunyi } from '../../lib/suara'
 import { usePemutar, type PoeTebakState } from '../../stores/pemutar'
 import { kendali } from './mesin'
+import { acak } from './acak'
 
 export type HasilTebak = {
   g: number
@@ -30,6 +31,8 @@ export function mintaTebak(
       from: Array.from({ length: konfigurasi.zat ? 1 : right }, (_, i) => slot(i, right)),
     })
   }
+  const urutanAlasan = acak(konfigurasi.reasons.map((_, i) => i))
+  const urutanZat = konfigurasi.zat ? acak(konfigurasi.zat.map((_, i) => i)) : null
   return new Promise<HasilTebak>((selesai, gagal) => {
     let aktif = true
     const bersih = () => {
@@ -48,11 +51,11 @@ export function mintaTebak(
     const pasangState: PoeTebakState = {
       tahap: 'tebak',
       judul: konfigurasi.judul,
-      reasons: konfigurasi.reasons,
+      reasons: urutanAlasan.map((i) => konfigurasi.reasons[i]),
       right: konfigurasi.right,
       zone: konfigurasi.zone,
       supply: konfigurasi.supply,
-      zat: konfigurasi.zat,
+      zat: urutanZat?.map((i) => konfigurasi.zat![i]),
       slot: konfigurasi.slot,
       kartu: konfigurasi.kartu,
       placed: [],
@@ -95,8 +98,8 @@ export function mintaTebak(
         bersih()
         const from = state.placed.map((_, i) => konfigurasi.slot(i, state.placed.length))
         const hasil: HasilTebak = {
-          g: konfigurasi.zat ? state.placed[0] : state.placed.length,
-          r: state.alasan,
+          g: urutanZat ? urutanZat[state.placed[0]] : state.placed.length,
+          r: urutanAlasan[state.alasan],
           from,
         }
         selesai(hasil)
@@ -149,6 +152,7 @@ export function mintaJelaskan(
     usePemutar.setState({ poe: null })
     return Promise.resolve(opsi.alasanBenar)
   }
+  const urutan = acak(opsi.reasons.map((_, i) => i))
   return new Promise<number>((selesai, gagal) => {
     let aktif = true
     let firstSelected: number | null = null
@@ -180,9 +184,9 @@ export function mintaJelaskan(
         tadiText: `Tadi: ${tebakan} · ${opsi.reasons[opsi.r]}`,
         verdictText: verdict,
         verdictTepat: tepat,
-        reasons: opsi.reasons,
-        back: opsi.back,
-        alasanBenar: opsi.alasanBenar,
+        reasons: urutan.map((i) => opsi.reasons[i]),
+        back: urutan.map((i) => opsi.back[i]),
+        alasanBenar: urutan.indexOf(opsi.alasanBenar),
         selectedExplain: null,
         explainDone: false,
         pilihExplain: (idx: number) => {
@@ -193,8 +197,8 @@ export function mintaJelaskan(
             !opsi.reasons[idx]
           )
             return
-          if (firstSelected === null) firstSelected = idx
-          if (idx === opsi.alasanBenar) {
+          if (firstSelected === null) firstSelected = urutan[idx]
+          if (urutan[idx] === opsi.alasanBenar) {
             bunyi('tepat')
             usePemutar.setState((s) => ({
               poe:

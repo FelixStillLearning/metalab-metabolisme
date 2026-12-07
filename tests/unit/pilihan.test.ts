@@ -5,9 +5,25 @@ import { usePemutar } from '../../src/stores/pemutar'
 
 const isi = { judul: 'Pilih', opsi: [{ teks: 'salah' }, { teks: 'benar' }] }
 
-beforeEach(() => usePemutar.setState({ pilihan: null, dijeda: false }))
+beforeEach(() => {
+  vi.spyOn(Math, 'random').mockReturnValue(0.99)
+  usePemutar.setState({ pilihan: null, dijeda: false })
+})
 afterEach(() => {
   kendali.otomatis = false
+  vi.restoreAllMocks()
+})
+
+test('pilihan acak mempertahankan jawaban dan indeks umpan balik', async () => {
+  vi.mocked(Math.random).mockReturnValue(0)
+  const salah = vi.fn()
+  const janji = mintaPilihan(new AbortController().signal, isi, 1, salah)
+  const pilihan = usePemutar.getState().pilihan!
+  expect(pilihan.opsi.map((o) => o.teks)).toEqual(['benar', 'salah'])
+  await pilihan.pilih(1)
+  expect(salah).toHaveBeenCalledWith(0)
+  await pilihan.pilih(0)
+  await janji
 })
 
 test('pilihan menahan jawaban salah, indeks tidak valid, dan input selama jeda', async () => {

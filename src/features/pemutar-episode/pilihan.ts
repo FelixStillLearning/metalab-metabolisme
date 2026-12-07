@@ -1,6 +1,7 @@
 import { bunyi } from '../../lib/suara'
 import { usePemutar, type SoalPilihan } from '../../stores/pemutar'
 import { kendali } from './mesin'
+import { acak } from './acak'
 
 export function mintaPilihan(
   signal: AbortSignal,
@@ -10,6 +11,8 @@ export function mintaPilihan(
 ) {
   // Putar ulang otomatis langsung memakai jawaban benar
   if (kendali.otomatis) return Promise.resolve()
+  const urutan = isi.opsi.map((_, i) => i)
+  const indeks = isi.opsi.some((opsi) => opsi.posisi) ? urutan : acak(urutan)
   return new Promise<void>((selesai, gagal) => {
     let aktif = true
     let sibuk = false
@@ -28,6 +31,7 @@ export function mintaPilihan(
     usePemutar.setState({
       pilihan: {
         ...isi,
+        opsi: indeks.map((i) => isi.opsi[i]),
         pilih: async (index) => {
           if (
             !aktif ||
@@ -37,7 +41,7 @@ export function mintaPilihan(
             !isi.opsi[index]
           )
             return
-          if (index === benar) {
+          if (indeks[index] === benar) {
             bunyi('tepat')
             bersih()
             selesai()
@@ -49,7 +53,7 @@ export function mintaPilihan(
               }))
             bunyi('belum-tepat')
             try {
-              await salah(index)
+              await salah(indeks[index])
             } catch (e) {
               bersih()
               gagal(e)

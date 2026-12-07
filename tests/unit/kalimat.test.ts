@@ -9,9 +9,13 @@ const rumpang = [
   { opsi: ['anaerob', 'aerob'], benar: 0, salah: { 1: 'Tanpa oksigen.' } },
 ]
 
-beforeEach(() => usePemutar.setState({ lengkapi: null, kalimat: '', dijeda: false }))
+beforeEach(() => {
+  vi.spyOn(Math, 'random').mockReturnValue(0.99)
+  usePemutar.setState({ lengkapi: null, kalimat: '', dijeda: false })
+})
 afterEach(() => {
   kendali.otomatis = false
+  vi.restoreAllMocks()
 })
 
 test('rumpang diisi berurutan; pilihan salah memberi umpan balik dan menahan', async () => {
