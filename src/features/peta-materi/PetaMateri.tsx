@@ -199,7 +199,7 @@ function PetaMateri() {
         ))}
       </section>
 
-      {/* Kalimat DRAF; nanti mengikuti progres siswa bersama konsep kunci */}
+      {/* Nanti mengikuti progres siswa bersama konsep kunci */}
       <figure className="peta-maskot">
         <p>{terbuka ? 'Mulai dari Glikolisis, ya!' : 'Ketuk Respirasi Aerob, yuk!'}</p>
         <img src={maskot} alt="" width={328} height={327} />

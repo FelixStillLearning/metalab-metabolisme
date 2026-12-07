@@ -33,7 +33,7 @@ const PARTIKEL = [
 const gaya = (nilai: Record<string, string | number>) => nilai as CSSProperties
 const tunda = (ms: number) => gaya({ '--tunda': `${ms}ms` })
 
-// Gelembung berganti kalimat setiap maskot diketuk (teks DRAF)
+// Gelembung berganti kalimat setiap maskot diketuk
 const KALIMAT = [
   'Halo! Siap menjelajah sel?',
   'Sel memecah glukosa untuk membuat ATP.',
