@@ -10,6 +10,7 @@ vi.mock('../../src/lib/suara', () => ({
   putar: vi.fn(),
   siapkan: vi.fn(),
   musik: vi.fn(),
+  bolehBersuaraSendiri: () => false,
 }))
 afterEach(cleanup)
 
