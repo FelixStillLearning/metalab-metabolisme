@@ -71,11 +71,28 @@ export const PETUNJUK: Record<string, string> = {
     'e4-salah-kompleks-atp',
 }
 
+// Narasi utama (ucapKalimat) punya rekaman sendiri, walau teksnya sama dengan petunjuk (mis. zat
+// d-g E3). Kalimat yang ditulis lewat sini tidak memutar petunjuk dan menghentikan yang sedang bunyi.
+let narasiUtama = false
+export function tulisNarasi(ubah: () => void) {
+  narasiUtama = true
+  try {
+    ubah()
+  } finally {
+    narasiUtama = false
+  }
+}
+
 // Memutar rekaman petunjuk tiap kali gelembung berganti ke salah satu teks di atas. Kalimat
 // berikutnya (petunjuk lain atau narasi episode) menghentikannya. Mengembalikan fungsi pelepas.
 export function pantauPetunjuk() {
   let suara: AbortController | null = null
   const lepas = usePemutar.subscribe((s, lama) => {
+    if (narasiUtama) {
+      suara?.abort()
+      suara = null
+      return
+    }
     if (s.kalimat === lama.kalimat) return
     suara?.abort()
     suara = null

@@ -1,5 +1,9 @@
 import { afterEach, expect, test, vi } from 'vitest'
-import { PETUNJUK, pantauPetunjuk } from '../../src/features/pemutar-episode/suaraPetunjuk'
+import {
+  PETUNJUK,
+  pantauPetunjuk,
+  tulisNarasi,
+} from '../../src/features/pemutar-episode/suaraPetunjuk'
 import { usePemutar } from '../../src/stores/pemutar'
 import { usePengaturan } from '../../src/stores/pengaturan'
 
@@ -57,4 +61,25 @@ test('petunjuk diputar saat tampil dan berhenti saat kalimat berganti', () => {
   lepas()
   usePemutar.setState({ kalimat: 'Glukosa sudah dipecah pada glikolisis.' })
   expect(howl.semua).toHaveLength(1)
+})
+
+test('narasi utama berteks sama dengan petunjuk tidak memutar petunjuk dan menghentikannya', () => {
+  usePengaturan.getState().aturVolume(0.5)
+  usePengaturan.getState().aturSuara(true)
+  usePengaturan.getState().atur('narasi', true)
+  const lepas = pantauPetunjuk()
+  const teks = 'Air ditambahkan saat sitrat terbentuk dan saat fumarat menjadi malat.'
+
+  // Langsung benar: kalimat berganti ke teks yang juga petunjuk, tetapi lewat narasi utama
+  tulisNarasi(() => usePemutar.setState({ kalimat: teks }))
+  expect(howl.semua).toHaveLength(0)
+
+  // Salah dulu (petunjuk berbunyi), lalu benar dengan teks yang sama
+  usePemutar.setState({ kalimat: '' })
+  usePemutar.setState({ kalimat: teks })
+  expect(howl.semua).toHaveLength(1)
+  tulisNarasi(() => usePemutar.setState({ kalimat: teks }))
+  expect(howl.semua[0].stop).toHaveBeenCalledOnce()
+  expect(howl.semua).toHaveLength(1)
+  lepas()
 })
