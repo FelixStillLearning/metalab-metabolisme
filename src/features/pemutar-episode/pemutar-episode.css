@@ -425,10 +425,6 @@
   width: auto;
   margin: 0;
   padding: 16px 24px;
-  border-image: none;
-  border-radius: 12px;
-  background: var(--color-paper);
-  box-shadow: var(--shadow-kertas-sm);
   translate: 0 -50%;
   text-align: center;
 }
@@ -1416,11 +1412,6 @@
   .pemutar .pemutar-panggung .pemutar-gelembung {
     margin-bottom: 0;
     padding-block: calc(9px / var(--skala, 1));
-    border-image: none;
-    border-radius: 12px;
-    background: var(--color-paper);
-    box-shadow: var(--shadow-kertas-sm);
-    transform: none;
   }
   .pemutar .pemutar-panduan {
     max-width: calc(var(--lebar-aman) * 0.44);

@@ -40,6 +40,27 @@
   z-index: -2;
 }
 
+/* HP miring: lembar disusun setinggi 720px seperti laptop lalu diperkecil pas ke layar.
+   --skala diisi LembarHasil. */
+.hasil-halaman[data-skala] {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+/* Lembar yang lebih tinggi dari layar (E0) tetap bisa digulir */
+.episode-0-hasil .hasil-halaman[data-skala] {
+  overflow-y: auto;
+}
+.hasil-halaman[data-skala] .hasil {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(calc(100vw / var(--skala)), 1280px);
+  translate: -50% 0;
+  scale: var(--skala);
+  transform-origin: top center;
+}
+
 .hasil-kepala {
   grid-column: 2;
 }
@@ -307,7 +328,7 @@
 }
 
 /* HP tegak: satu kolom yang digulir, latar kertas krem versi tegak */
-@media (max-width: 760px), (orientation: landscape) and (max-height: 540px) {
+@media (max-width: 760px) {
   .hasil {
     width: 100%;
     aspect-ratio: auto;
@@ -408,7 +429,6 @@
   }
 
   .hasil-aksi {
-    position: static;
     gap: 12px;
   }
 

@@ -263,9 +263,8 @@
   max-width: 260px;
   margin-top: calc(var(--maskot) * 0.12);
   padding: 10px 16px;
-  border-radius: 6px;
-  background: var(--color-paper);
-  box-shadow: var(--shadow-kertas-sm);
+  border-image: url('../../assets/images/interaksi-gelembung.webp') 0 180 0 180 fill / 0 1.9em
+    stretch;
   color: var(--color-ink);
   font-family: var(--font-head);
   font-size: 18px;

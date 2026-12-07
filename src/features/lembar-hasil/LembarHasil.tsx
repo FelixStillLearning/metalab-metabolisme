@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, Printer, RotateCcw, Save } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { ucapkan } from '../../lib/narasi'
 import { bolehBersuaraSendiri, bunyi } from '../../lib/suara'
@@ -7,6 +7,7 @@ import IdentitasSiswa from '../identitas-siswa/IdentitasSiswa'
 import TombolSuara from '../../components/TombolSuara'
 import PengaturVolume from '../../components/PengaturVolume'
 import { useSiswa } from '../../stores/siswa'
+import { useSkalaHp } from '../../hooks/useSkalaHp'
 import { tenangAktif } from '../../stores/pengaturan'
 import './lembar-hasil.css'
 
@@ -67,6 +68,7 @@ function LembarHasil({
   const sudahBunyi = useRef(false)
 
   // Suara selesai dan narasi sekali saat masuk, hanya bila halaman sudah pernah disentuh
+  const skala = useSkalaHp()
   useEffect(() => {
     if (!bolehBersuaraSendiri()) return
     if (!sudahBunyi.current) bunyi('selesai')
@@ -84,7 +86,11 @@ function LembarHasil({
   }
 
   return (
-    <main className="hasil-halaman">
+    <main
+      className="hasil-halaman"
+      data-skala={skala ? '' : undefined}
+      style={skala ? ({ '--skala': skala } as CSSProperties) : undefined}
+    >
       <div className="hasil" data-tenang={tenangAktif() || undefined}>
         <header className="hasil-kepala">
           <div className="hasil-atas">

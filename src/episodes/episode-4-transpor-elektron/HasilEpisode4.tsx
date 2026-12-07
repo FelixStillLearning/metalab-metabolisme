@@ -26,12 +26,7 @@ function TabelPerbandingan() {
           <tr key={r.nama}>
             <th scope="row">{r.nama}</th>
             {r.sel.map((s, i) => (
-              <td key={i}>
-                <span className="e4-nama-tahap" aria-hidden="true">
-                  {KOLOM[i]}
-                </span>
-                {s}
-              </td>
+              <td key={i}>{s}</td>
             ))}
           </tr>
         ))}
@@ -89,6 +84,7 @@ export default function HasilEpisode4() {
           aria-label="Bagan dan jawaban Aktivitas 1.10–1.11"
         >
           <Rantai />
+          {/* Judul di luar wadah geser agar tidak ikut tergeser dan terpotong di HP tegak */}
           <p className="e4-tabel-judul" aria-hidden="true">
             Aktivitas 1.11 · Perbandingan empat tahap
           </p>
@@ -96,7 +92,7 @@ export default function HasilEpisode4() {
             className="e4-tabel-scroll"
             tabIndex={0}
             role="region"
-            aria-label="Tabel perbandingan empat tahap"
+            aria-label="Tabel perbandingan empat tahap, geser untuk membaca"
           >
             <TabelPerbandingan />
           </div>
