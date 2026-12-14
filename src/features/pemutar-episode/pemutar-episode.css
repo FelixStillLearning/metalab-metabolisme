@@ -1078,6 +1078,14 @@
   cursor: pointer;
 }
 
+.episode-1 .poe-reasons .chip::before {
+  filter: drop-shadow(0 0 1px var(--color-ink));
+}
+
+.episode-1 .card.bottom {
+  border-width: 0;
+}
+
 .card.bottom {
   border-width: 12px;
   border-style: solid;
