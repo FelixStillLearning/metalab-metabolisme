@@ -11,6 +11,7 @@ export default function Episode2Dekarboksilasi() {
   return (
     <div className="episode-2">
       <PemutarEpisode
+        nomorEpisode={2}
         judul="Dekarboksilasi oksidatif"
         label="Episode 2"
         ringkasan="Ikuti dua asam piruvat di matriks mitokondria. Amati karbon yang keluar, elektron yang ditangkap, dan pembentukan asetil KoA."

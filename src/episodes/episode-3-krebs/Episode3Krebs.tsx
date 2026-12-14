@@ -11,6 +11,7 @@ export default function Episode3Krebs() {
   return (
     <div className="episode-3">
       <PemutarEpisode
+        nomorEpisode={3}
         judul="Siklus Krebs"
         label="Episode 3"
         ringkasan="Putar roda delapan tahap di matriks mitokondria. Hitung karbon, tempatkan zat pada tahapnya, dan bandingkan hasil per putaran dengan hasil per glukosa."

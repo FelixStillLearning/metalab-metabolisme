@@ -12,6 +12,7 @@ export default function Episode4TransporElektron() {
   return (
     <div className="episode-4">
       <PemutarEpisode
+        nomorEpisode={4}
         judul="Transpor elektron"
         label="Episode 4"
         ringkasan="Ikuti perjalanan elektron dari NADH dan FADH₂ hingga terbentuk air dan ATP."
