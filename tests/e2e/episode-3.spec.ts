@@ -33,8 +33,7 @@ async function tebak(page: Page, k: PoeE3, i: number, drag = false) {
     await page.keyboard.press('Enter')
   }
   await expect(page.locator('#cnt')).toHaveText(POE[k].zat[i])
-  await page.getByRole('button', { name: POE[k].alasan[0], exact: true }).click()
-  await page.getByRole('button', { name: 'Kunci tebakan, lanjutkan video' }).click()
+  await page.getByRole('button', { name: 'Kunci prediksi' }).click()
 }
 async function jelaskan(page: Page, k: PoeE3) {
   await expect(page.locator('#poe-explain-judul')).toBeVisible({ timeout: 30000 })
@@ -166,8 +165,8 @@ test('E3 lengkap: delapan tahap, dua POE, zat, hasil/cetak dan replay terpisah',
   const baca = () => page.evaluate(() => localStorage.getItem('metalab-jawaban-e3'))
   const data = JSON.parse((await baca())!).state
   expect(data.hasil.jawaban).toEqual(JAWABAN)
-  expect(data.hasil.poe['i·1']).toEqual({ tebakan: 0, alasan: 0, penjelasan: 2 })
-  expect(data.hasil.poe['i·2']).toEqual({ tebakan: 2, alasan: 0, penjelasan: 2 })
+  expect(data.hasil.poe['i·1']).toEqual({ tebakan: 0, penjelasan: 2 })
+  expect(data.hasil.poe['i·2']).toEqual({ tebakan: 2, penjelasan: 2 })
   await page.getByRole('textbox').fill('Dua asetil KoA, dua putaran. OAA terbentuk kembali.')
   await page.getByRole('button', { name: 'Simpan penjelasan' }).click()
   await page.reload()
@@ -291,7 +290,7 @@ test('E3 jeda/lanjut, abort dan efek suara mengikuti pengaturan', async ({ page 
   const hitung = () => page.evaluate(() => (window as unknown as { bunyiE3: number }).bunyiE3)
   const awal = await hitung()
   await page.getByRole('button', { name: 'Tidak ada', exact: true }).click()
-  await page.getByRole('button', { name: POE['i·1'].alasan[0], exact: true }).click()
+  await page.locator('.tok').first().click()
   expect(await hitung()).toBe(awal)
   await page.evaluate(async () => {
     const { usePengaturan } = await import('/src/' + 'stores/pengaturan.ts')
@@ -304,9 +303,10 @@ test('E3 jeda/lanjut, abort dan efek suara mengikuti pengaturan', async ({ page 
     const { kendali } = await import(modul.name)
     kendali.cepat = 0.4
   })
-  await page.getByRole('button', { name: POE['i·1'].alasan[1], exact: true }).click()
+  await page.locator('.tok').first().click()
   await expect.poll(hitung).toBeGreaterThan(awal)
-  await page.getByRole('button', { name: 'Kunci tebakan, lanjutkan video' }).click()
+  if (!(await page.locator('.tok.placed').count())) await page.locator('.tok').first().click()
+  await page.getByRole('button', { name: 'Kunci prediksi' }).click()
   await expect(page.locator('[data-molecule="co2"]')).toHaveCount(1, { timeout: 15000 })
   await page.getByRole('button', { name: 'Jeda (spasi)' }).click()
   const c = page.locator('[data-molecule="co2"]').first()

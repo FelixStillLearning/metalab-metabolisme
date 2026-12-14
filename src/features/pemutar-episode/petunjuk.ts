@@ -20,8 +20,7 @@ export function petunjukInteraksi({
   if (poe?.tahap === 'tebak') {
     if (!poe.placed.length)
       return `Ketuk atau seret ${poe.zat ? 'satu zat' : 'ATP'} ke ${poe.zone.name}.`
-    if (poe.alasan === null) return 'Pilih alasan tebakanmu.'
-    return 'Ketuk Kunci tebakan.'
+    return 'Ketuk Kunci prediksi.'
   }
   if (poe?.tahap === 'jelaskan')
     return poe.explainDone

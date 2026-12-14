@@ -4,7 +4,6 @@ import { kendali } from '../features/pemutar-episode/mesin'
 
 export type PoeRekam = {
   tebakan: number
-  alasan: number
   penjelasan?: number
 }
 
@@ -46,7 +45,7 @@ export const useJawaban = create<Penyimpanan>()(
           tulis((s) => ({
             drafPoe: {
               ...s.drafPoe,
-              [butir]: { ...(s.drafPoe[butir] ?? { tebakan: 0, alasan: 0 }), ...data },
+              [butir]: { ...(s.drafPoe[butir] ?? { tebakan: 0 }), ...data },
             },
           })),
         selesaikan: () => tulis((s) => ({ hasil: s.draf, hasilPoe: s.drafPoe })),

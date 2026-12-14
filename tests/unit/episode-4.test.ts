@@ -20,7 +20,7 @@ afterEach(() => {
 function isi() {
   for (const k of BUTIR) useJawabanE4.getState().catat(k)
   for (const k of ['c', 'h'] as const)
-    useJawabanE4.getState().catatPoe(k, { tebakan: 2, alasan: 0, penjelasan: 1 })
+    useJawabanE4.getState().catatPoe(k, { tebakan: 2, penjelasan: 1 })
 }
 test('jalur, pemompa, konversi buku dan tabel 1.11 konsisten', () => {
   expect(JALUR.NADH).toEqual(['I', 'III', 'IV'])
@@ -41,7 +41,7 @@ test('hasil memerlukan semua butir dan dua POE sah', () => {
   expect(hasil.jawaban).toEqual(JAWABAN)
   for (const k of ['c', 'h'] as const)
     expect(
-      lengkap({ ...hasil, poe: { ...hasil.poe, [k]: { tebakan: 3, alasan: 0, penjelasan: 1 } } }),
+      lengkap({ ...hasil, poe: { ...hasil.poe, [k]: { tebakan: 3, penjelasan: 1 } } }),
     ).toBe(false)
 })
 test('draf/replay/refleksi E4 menjaga data E0–3', () => {

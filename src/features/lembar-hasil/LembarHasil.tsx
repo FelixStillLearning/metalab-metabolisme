@@ -37,7 +37,6 @@ type Props = {
       k: string
       tebakan: number | string
       nyata: number | string
-      awal: string
       akhir: string
     }[]
     tabel?: ReactNode
@@ -142,7 +141,7 @@ function LembarHasil({
                         </span>
                       </>
                     )}
-                    <span className="why">Alasanmu setelah menonton: {alasan}</span>
+                    <span className="why">Penjelasan pertamamu setelah mengamati: {alasan}</span>
                   </div>
                 )
               })}
@@ -234,23 +233,20 @@ function LembarHasil({
               <colgroup>
                 <col style={{ width: '8%' }} />
                 <col style={{ width: '28%' }} />
-                <col style={{ width: '32%' }} />
                 <col />
               </colgroup>
               <thead>
                 <tr>
                   <th>Soal</th>
                   <th>Tebakan → jawaban benar</th>
-                  <th>Alasan awal</th>
-                  <th>Alasan setelah menonton</th>
+                  <th>Penjelasan pertama setelah mengamati</th>
                 </tr>
               </thead>
               <tbody>
-                {cetak.poe.map(({ k, tebakan, nyata, awal, akhir }) => (
+                {cetak.poe.map(({ k, tebakan, nyata, akhir }) => (
                   <tr key={k}>
                     <td>{k}</td>
                     <td>{tebakan === nyata ? `✓ ${tebakan}` : `× ${tebakan} → ✓ ${nyata}`}</td>
-                    <td>{awal}</td>
                     <td>{akhir}</td>
                   </tr>
                 ))}

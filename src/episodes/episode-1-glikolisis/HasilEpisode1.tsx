@@ -251,7 +251,6 @@ function HasilEpisode1() {
           k,
           tebakan: p!.tebakan,
           nyata: 2,
-          awal: alasan[p!.alasan],
           akhir: alasan[p!.penjelasan ?? 1],
         })),
       }}

@@ -34,7 +34,7 @@ test('POE c: tebak, amati investasi energi, pembelahan 6C jadi 2 PGAL, dan jelas
   await expect(judulTebak).toBeVisible({ timeout: 15000 })
   await expect(page.locator('.poe-steps span.on')).toHaveText('Tebak')
 
-  const tombolKunci = page.getByRole('button', { name: 'Kunci tebakan, lanjutkan video' })
+  const tombolKunci = page.getByRole('button', { name: 'Kunci prediksi' })
   await expect(tombolKunci).toBeDisabled()
 
   await expect(page.locator('[data-petunjuk]')).toHaveText('Ketuk atau seret ATP ke glukosa.')
@@ -43,25 +43,9 @@ test('POE c: tebak, amati investasi energi, pembelahan 6C jadi 2 PGAL, dan jelas
   await page.getByRole('button', { name: 'ATP 2', exact: true }).click()
   await expect(page.locator('#cnt')).toHaveText('2 ATP')
   await expect(page.locator('.tok.placed .pemutar-ajakan')).toHaveCount(0)
-  await expect(page.locator('[data-petunjuk]')).toHaveText('Pilih alasan tebakanmu.')
-
-  const alasan2 = page.getByRole('button', {
-    name: 'Glukosa perlu dua fosfat agar terbelah, dan tiap ATP memberi satu fosfat.',
-  })
-  const alasan1 = page.locator('.poe-reasons .chip').first()
-  await alasan1.click()
-  await expect(alasan1).toHaveAttribute('aria-pressed', 'true')
-  await alasan2.click()
-  await expect(alasan1).toHaveAttribute('aria-pressed', 'false')
-  await expect(alasan2).toHaveAttribute('aria-pressed', 'true')
-  await expect
-    .poll(() => alasan2.evaluate((el) => getComputedStyle(el, '::before').filter))
-    .toContain('hue-rotate')
-  await expect(alasan2).toHaveCSS('color', 'rgb(245, 241, 232)')
-  await expect(alasan2).toHaveCSS('font-family', /Atkinson Hyperlegible/)
-  await expect(alasan2).toHaveCSS('font-weight', '700')
+  await expect(page.locator('.poe-reasons')).toHaveCount(0)
   await expect(tombolKunci).toBeEnabled()
-  await expect(page.locator('[data-petunjuk]')).toContainText('Ketuk Kunci tebakan')
+  await expect(page.locator('[data-petunjuk]')).toContainText('Ketuk Kunci prediksi')
 
   await tombolKunci.click()
 
@@ -116,7 +100,7 @@ test('POE c: tebak, amati investasi energi, pembelahan 6C jadi 2 PGAL, dan jelas
   const hasilPoe = await drafPoe(page)
 
   expect(hasilDraf.c).toContain('Glukosa diberi 2 fosfat lalu terbelah')
-  expect(hasilPoe.c).toEqual({ tebakan: 2, alasan: 1, penjelasan: 0 })
+  expect(hasilPoe.c).toEqual({ tebakan: 2, penjelasan: 0 })
 })
 
 const ALASAN_BENAR = 'Glukosa perlu dua fosfat agar terbelah, dan tiap ATP memberi satu fosfat.'
@@ -157,8 +141,7 @@ async function tebak(page: Page, n: number) {
   for (let i = 1; i <= n; i++) {
     await page.getByRole('button', { name: `ATP ${i}`, exact: true }).click()
   }
-  await page.getByRole('button', { name: ALASAN_BENAR }).click()
-  await page.getByRole('button', { name: 'Kunci tebakan, lanjutkan video' }).click()
+  await page.getByRole('button', { name: 'Kunci prediksi' }).click()
 }
 
 // Desktop memeriksa tiga ukuran; hp-miring sudah 800x360 dan layar penuh, jadi tidak diubah
@@ -293,7 +276,7 @@ for (const n of [1, 2, 3]) {
     // Vonis tebakan: hanya 2 ATP yang tepat
     const vonis = page.locator('.poe-card-explain .poe-verdict').first()
     if (n === 2) await expect(vonis).toContainText('Tebakanmu tepat')
-    else await expect(vonis).toContainText(`Tebakanmu ${n} ATP belum tepat. Yang terjadi`)
+    else await expect(vonis).toContainText(`Tebakanmu belum tepat`)
     const pgal = page.locator('[data-molecule="pgal"]')
     await expect(pgal).toHaveCount(2)
     // PGAL tetap di posisi setelah terbelah, di belakang kartu Jelaskan.
@@ -400,18 +383,6 @@ test('POE c: chip tahap, label, zona glukosa, token, dan kartu tebakan tidak ber
     await kartuMuat(page, '.poe-card', pesan, width, height)
     await tokenAman(page, pesan)
   })
-
-  // Alasan terpilih tetap berwarna terpilih walau masih disentuh penunjuk
-  const alasan = page.getByRole('button', { name: ALASAN_BENAR })
-  await alasan.click()
-  await alasan.hover()
-  await expect
-    .poll(() => alasan.evaluate((el) => getComputedStyle(el, '::before').filter))
-    .toContain('hue-rotate')
-  await expect(alasan).toHaveCSS('color', 'rgb(245, 241, 232)')
-  await expect
-    .poll(() => alasan.evaluate((el) => getComputedStyle(el, '::before').borderImageSource))
-    .toContain('interaksi-tombol-pilihan')
 
   // Ketiga token di zona glukosa
   for (let i = 1; i <= 3; i++) {

@@ -127,6 +127,7 @@ export function PoeAdegan() {
               return (
                 <button
                   key={i}
+                  ref={i === 0 ? pertama : undefined}
                   type="button"
                   className={`tok${isPlaced ? ' placed' : ''}${zat ? ' tok-zat' : ''}`}
                   style={{ left: `${x / 16}%`, top: `${y / 9}%` }}
@@ -209,31 +210,13 @@ export function PoeAdegan() {
                   : `${poe.placed.length} ATP`}
               </b>
             </p>
-            <p>
-              <b>Kenapa?</b>
-            </p>
-            <div className="poe-reasons">
-              {poe.reasons.map((r, i) => (
-                <button
-                  key={r}
-                  ref={i === 0 ? pertama : undefined}
-                  type="button"
-                  className="chip"
-                  aria-pressed={poe.alasan === i}
-                  disabled={dijeda}
-                  onClick={() => poe.pilihAlasan(i)}
-                >
-                  {r}
-                </button>
-              ))}
-            </div>
             <button
               type="button"
               className="tombol-utama poe-kunci"
-              disabled={poe.placed.length === 0 || poe.alasan === null || dijeda}
+              disabled={poe.placed.length === 0 || dijeda}
               onClick={poe.kunci}
             >
-              Kunci tebakan, lanjutkan video
+              Kunci prediksi
             </button>
           </div>
         </>

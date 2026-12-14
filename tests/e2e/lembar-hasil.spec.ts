@@ -14,8 +14,8 @@ const TERSIMPAN = {
   drafPoe: {},
   hasil: HASIL,
   hasilPoe: {
-    c: { tebakan: 3, alasan: 2, penjelasan: 0 },
-    e: { tebakan: 2, alasan: 1, penjelasan: 1 },
+    c: { tebakan: 3, penjelasan: 0 },
+    e: { tebakan: 2, penjelasan: 1 },
   },
   penjelasan: '',
 }

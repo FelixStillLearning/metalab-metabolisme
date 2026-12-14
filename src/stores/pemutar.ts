@@ -45,7 +45,6 @@ export type PoeTahap = 'tebak' | 'amati' | 'jelaskan'
 export type PoeTebakState = {
   tahap: 'tebak'
   judul: string
-  reasons: string[]
   right: number
   // cap = keterangan di bawah zona; nampan = zona memakai gambar nampan, bukan zona taruh
   zone: { x: number; y: number; w: number; h: number; name: string; cap?: string; nampan?: boolean }
@@ -56,9 +55,7 @@ export type PoeTebakState = {
   // Posisi kiri-atas kartu dalam persen
   kartu?: [number, number]
   placed: number[]
-  alasan: number | null
   taruhToken: (tokenIdx: number) => void
-  pilihAlasan: (alasanIdx: number) => void
   kunci: () => void
 }
 

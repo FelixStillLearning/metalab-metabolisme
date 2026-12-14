@@ -281,7 +281,6 @@ async function poe(p: Panggung, k: PoeE2, amati: (pilihan: number) => Promise<vo
   const isi = POE[k]
   const pilihan = await mintaTebak(p.signal, {
     judul: isi.judul,
-    reasons: isi.alasan,
     right: 0,
     zat: isi.zat.map((teks, i) => ({
       shake,
@@ -322,10 +321,9 @@ async function poe(p: Panggung, k: PoeE2, amati: (pilihan: number) => Promise<vo
     back: isi.balik,
     right: 0,
     alasanBenar: 1,
-    hasil: isi.hasil,
     pose: '04-penasaran',
   })
-  useJawabanE2.getState().catatPoe(k, { tebakan: pilihan.g, alasan: pilihan.r, penjelasan })
+  useJawabanE2.getState().catatPoe(k, { tebakan: pilihan.g, penjelasan })
   useJawabanE2.getState().catat(k)
 }
 

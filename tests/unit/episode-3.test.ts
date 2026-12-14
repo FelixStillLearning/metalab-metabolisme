@@ -14,7 +14,7 @@ afterEach(() => {
 function isi() {
   for (const { k } of BAB) useJawabanE3.getState().catat(k)
   for (const k of ['i·1', 'i·2'] as const)
-    useJawabanE3.getState().catatPoe(k, { tebakan: 2, alasan: 0, penjelasan: 1 })
+    useJawabanE3.getState().catatPoe(k, { tebakan: 2, penjelasan: 1 })
 }
 test('delapan tahap mengembalikan OAA4C dan hasil tidak digandakan dua kali', () => {
   expect(TAHAP.map((t) => t.karbon)).toEqual([6, 6, 5, 4, 4, 4, 4, 4])
@@ -37,7 +37,7 @@ test('hasil memerlukan semua butir dan dua POE sah', () => {
   for (const k of ['i·1', 'i·2'] as const)
     for (const n of [-1, 3, 0.5, NaN])
       expect(
-        lengkap({ ...hasil, poe: { ...hasil.poe, [k]: { tebakan: n, alasan: 0, penjelasan: 1 } } }),
+        lengkap({ ...hasil, poe: { ...hasil.poe, [k]: { tebakan: n, penjelasan: 1 } } }),
       ).toBe(false)
 })
 test('replay dan mulai baru menjaga hasil/refleksi dan penyimpanan episode lama', () => {

@@ -224,7 +224,6 @@ async function poe(p: Panggung, k: PoeE4, amati: () => Promise<void>) {
   const isi = POE[k]
   const v = await mintaTebak(p.signal, {
     judul: isi.judul,
-    reasons: isi.alasan,
     right: 1,
     zat: isi.zat.map((teks) => ({ teks })),
     zone: {
@@ -254,9 +253,8 @@ async function poe(p: Panggung, k: PoeE4, amati: () => Promise<void>) {
     back: isi.balik,
     right: 1,
     alasanBenar: 1,
-    hasil: isi.hasil,
   })
-  useJawabanE4.getState().catatPoe(k, { tebakan: v.g, alasan: v.r, penjelasan })
+  useJawabanE4.getState().catatPoe(k, { tebakan: v.g, penjelasan })
   catat(k)
 }
 async function jalur(p: Panggung, m: Membran, hs: Objek[]) {
