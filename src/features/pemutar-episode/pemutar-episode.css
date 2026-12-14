@@ -1036,7 +1036,8 @@
 /* Kartu soal, seperti kartu soal a/b */
 .card {
   position: absolute;
-  border-image: url('../../assets/images/interaksi-kartu-soal.webp') 100 fill / 24px stretch;
+  background-color: var(--color-paper);
+  border-radius: 24px;
   color: var(--color-ink);
   padding: 24px 28px;
   pointer-events: auto;
@@ -1097,6 +1098,12 @@
   max-height: 67%;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+/* Pasang tekstur setelah border agar shorthand border tidak mereset border-image. */
+.card.poe-card,
+.card.poe-card-explain {
+  border-image: url('../../assets/images/interaksi-kartu-soal.webp') 100 fill / 24px stretch;
 }
 
 .poe-card .chip,
