@@ -52,7 +52,7 @@ for (const [width, height] of [
               ['c', 'b·2'],
               ['i·1', 'i·2'],
               ['c', 'h'],
-            ][i].map((k) => [k, { tebakan: 0, alasan: 0, penjelasan: 0 }]),
+            ][i].map((k) => [k, { tebakan: 0, penjelasan: 0 }]),
           ),
         })),
       ],

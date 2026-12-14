@@ -32,8 +32,7 @@ test.beforeEach(async ({ page }, info) => {
   // POE c dengan tebakan 2 ATP
   await tombol(page, 'ATP 1').click({ timeout: 15000 })
   await tombol(page, 'ATP 2').click()
-  await page.getByRole('button', { name: ALASAN_C }).click()
-  await page.getByRole('button', { name: 'Kunci tebakan, lanjutkan video' }).click()
+  await page.getByRole('button', { name: 'Kunci prediksi' }).click()
   await page.getByRole('button', { name: ALASAN_C }).click({ timeout: 25000 })
   await page.getByRole('button', { name: 'Lanjutkan video' }).click()
 })
@@ -195,8 +194,7 @@ async function tebakE(page: Page, n: number) {
       expect(k.y + k.height).toBeLessThanOrEqual(nampan.y + nampan.height)
     }
   }).toPass()
-  await page.getByRole('button', { name: ALASAN_E }).click()
-  await page.getByRole('button', { name: 'Kunci tebakan, lanjutkan video' }).click()
+  await page.getByRole('button', { name: 'Kunci prediksi' }).click()
 }
 
 test('POE e tebakan 2: tepat, 4 terbentuk dikurangi 2 dipakai, jawaban tersimpan', async ({
@@ -244,7 +242,7 @@ test('POE e tebakan 2: tepat, 4 terbentuk dikurangi 2 dipakai, jawaban tersimpan
   await page.getByRole('button', { name: ALASAN_E }).click()
   await page.getByRole('button', { name: 'Lanjutkan video' }).click()
   expect((await draf(page)).e).toBe('2 ATP bersih (4 terbentuk − 2 dipakai)')
-  expect((await drafPoe(page)).e).toEqual({ tebakan: 2, alasan: 1, penjelasan: 1 })
+  expect((await drafPoe(page)).e).toEqual({ tebakan: 2, penjelasan: 1 })
 })
 
 test('POE e tebakan 4: narasi pembanding muncul dan vonis belum tepat', async ({ page }) => {
@@ -256,7 +254,7 @@ test('POE e tebakan 4: narasi pembanding muncul dan vonis belum tepat', async ({
   )
   await expect(page.locator('.gtag.no')).toBeVisible({ timeout: 20000 })
   const vonis = page.locator('.poe-card-explain .poe-verdict').first()
-  await expect(vonis).toContainText('Tebakanmu 4 ATP belum tepat', { timeout: 20000 })
+  await expect(vonis).toContainText('Tebakanmu belum tepat', { timeout: 20000 })
 })
 
 test('POE e tebakan 6: seluruh token muat di nampan dan narasi mengoreksi penjumlahan', async ({
@@ -269,7 +267,7 @@ test('POE e tebakan 6: seluruh token muat di nampan dan narasi mengoreksi penjum
     { timeout: 20000 },
   )
   await expect(page.locator('.poe-card-explain .poe-verdict').first()).toContainText(
-    'Tebakanmu 6 ATP belum tepat',
+    'Tebakanmu belum tepat',
     { timeout: 20000 },
   )
 })

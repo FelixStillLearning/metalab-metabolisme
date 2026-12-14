@@ -35,8 +35,7 @@ async function tebak(page: Page, k: 'c' | 'b·2', i: number, drag = false) {
     await page.mouse.up()
   } else await button.click()
   await expect(page.locator('#cnt')).toHaveText(POE[k].zat[i])
-  await page.getByRole('button', { name: POE[k].alasan[0], exact: true }).click()
-  await page.getByRole('button', { name: 'Kunci tebakan, lanjutkan video' }).click()
+  await page.getByRole('button', { name: 'Kunci prediksi' }).click()
 }
 async function jelaskan(page: Page, k: 'c' | 'b·2') {
   await expect(page.locator('#poe-explain-judul')).toBeVisible({ timeout: 25000 })
@@ -102,7 +101,7 @@ test('E2 alur penuh, dua POE, karbon, hasil/cetak, data terpisah dan replay', as
   await page.screenshot({ path: info.outputPath('reaksi-karboksil.png') })
   await page.getByRole('button', { name: 'Lanjut (spasi)' }).click()
   await expect(page.locator('#poe-explain-judul')).toBeVisible({ timeout: 25000 })
-  await expect(page.locator('.poe-verdict').first()).toContainText('energi belum tepat')
+  await expect(page.locator('.poe-verdict').first()).toContainText('Tebakanmu belum tepat')
   for (const m of await page.locator('[data-molecule="co2"]').all()) {
     await expect(m.locator('[data-carbon]')).toHaveCount(1)
     await expect(m.locator('[data-oxygen]')).toHaveCount(2)
@@ -272,8 +271,7 @@ for (const [karbon, pembawa] of [
       const token = page.getByRole('button', { name: POE[k].zat[index], exact: true })
       await token.focus()
       await page.keyboard.press('Enter')
-      await page.getByRole('button', { name: POE[k].alasan[1], exact: true }).click()
-      await page.getByRole('button', { name: 'Kunci tebakan, lanjutkan video' }).click()
+      await page.getByRole('button', { name: 'Kunci prediksi' }).click()
       await jelaskan(page, k)
     }
     if (karbon === 0) {
@@ -308,7 +306,7 @@ test('E2 jeda menahan pemisahan karbon, keluar membatalkan, efek mematuhi saklar
   const bunyi = () =>
     page.evaluate(() => (window as unknown as { jumlahBunyi: number }).jumlahBunyi)
   const awal = await bunyi()
-  await page.getByRole('button', { name: POE.c.alasan[1], exact: true }).click()
+  await page.locator('.tok').first().click()
   expect(await bunyi()).toBe(awal)
   await page.evaluate(async () => {
     const { usePengaturan } = await import('/src/' + 'stores/pengaturan.ts')
@@ -316,9 +314,10 @@ test('E2 jeda menahan pemisahan karbon, keluar membatalkan, efek mematuhi saklar
     const { kendali } = await import('/src/' + 'features/pemutar-episode/mesin.ts')
     kendali.cepat = 1
   })
-  await page.getByRole('button', { name: POE.c.alasan[0], exact: true }).click()
+  await page.locator('.tok').first().click()
   await expect.poll(bunyi).toBeGreaterThan(awal)
-  await page.getByRole('button', { name: 'Kunci tebakan, lanjutkan video' }).click()
+  if (!(await page.locator('.tok.placed').count())) await page.locator('.tok').first().click()
+  await page.getByRole('button', { name: 'Kunci prediksi' }).click()
   await expect(page.locator('[data-molecule="co2"]')).toHaveCount(2)
   await page.getByRole('button', { name: 'Jeda (spasi)' }).click()
   const posisi = await page

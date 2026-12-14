@@ -23,11 +23,10 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-test('mintaTebak menahan penguncian sampai ada token dan alasan dipilih', async () => {
+test('mintaTebak menahan penguncian sampai ada token dipilih', async () => {
   const signal = new AbortController().signal
   const janji = mintaTebak(signal, {
     judul: 'Berapa ATP?',
-    reasons: ['Alasan 1', 'Alasan 2', 'Alasan 3'],
     right: 2,
     zone: { x: 300, y: 430, w: 380, h: 390, name: 'glukosa' },
     supply: [
@@ -45,17 +44,14 @@ test('mintaTebak menahan penguncian sampai ada token dan alasan dipilih', async 
   state.kunci()
   expect(usePemutar.getState().poe).not.toBeNull()
 
-  // Taruh 2 token dan pilih alasan ke-1
+  // Taruh 2 token
   state.taruhToken(0)
   state.taruhToken(1)
-  state.pilihAlasan(1)
   expect((usePemutar.getState().poe as PoeTebakState).placed.length).toBe(2)
-  expect((usePemutar.getState().poe as PoeTebakState).alasan).toBe(1)
 
   state.kunci()
   const hasil = await janji
   expect(hasil.g).toBe(2)
-  expect(hasil.r).toBe(1)
   expect(hasil.from.length).toBe(2)
 })
 
@@ -76,13 +72,11 @@ test('mintaJelaskan memberi umpan balik dan selesai saat alasan tepat dipilih la
   const signal = new AbortController().signal
   const janji = mintaJelaskan(signal, {
     g: 2,
-    r: 1,
     unit: 'ATP',
     reasons: ['Alasan A', 'Alasan B', 'Alasan C'],
     back: ['Salah A', 'Benar B', 'Salah C'],
     right: 2,
     alasanBenar: 1,
-    hasil: 'glukosa terbelah',
   })
 
   let state = usePemutar.getState().poe as PoeJelaskanState
@@ -110,19 +104,17 @@ test('mintaJelaskan memberi umpan balik dan selesai saat alasan tepat dipilih la
 
 // Vonis tebakan memakai jumlah yang benar (right), bukan indeks alasan yang benar (alasanBenar)
 test.each([
-  [2, true, 'Tebakanmu tepat: glukosa terbelah.'],
-  [1, false, 'Tebakanmu 1 ATP belum tepat. Yang terjadi: glukosa terbelah.'],
-  [3, false, 'Tebakanmu 3 ATP belum tepat. Yang terjadi: glukosa terbelah.'],
+  [2, true, 'Tebakanmu tepat!'],
+  [1, false, 'Tebakanmu belum tepat.'],
+  [3, false, 'Tebakanmu belum tepat.'],
 ])('mintaJelaskan: tebakan %i ATP, vonis tepat = %s', (g, tepat, teks) => {
   void mintaJelaskan(new AbortController().signal, {
     g,
-    r: 0,
     unit: 'ATP',
     reasons: ['Alasan A', 'Alasan B', 'Alasan C'],
     back: ['Salah A', 'Benar B', 'Salah C'],
     right: 2,
     alasanBenar: 1,
-    hasil: 'glukosa terbelah',
   })
   const state = usePemutar.getState().poe as PoeJelaskanState
   expect(state.verdictTepat).toBe(tepat)
@@ -134,7 +126,6 @@ test('mode otomatis: tebakan dan penjelasan langsung benar tanpa kartu', async (
   const signal = new AbortController().signal
   const P = await mintaTebak(signal, {
     judul: 'Berapa ATP?',
-    reasons: ['Alasan 1', 'Alasan 2', 'Alasan 3'],
     right: 2,
     zone: { x: 300, y: 430, w: 380, h: 390, name: 'glukosa' },
     supply: [],
@@ -142,7 +133,6 @@ test('mode otomatis: tebakan dan penjelasan langsung benar tanpa kartu', async (
   })
   expect(P).toEqual({
     g: 2,
-    r: 1,
     from: [
       [0, 0],
       [100, 0],
@@ -150,13 +140,11 @@ test('mode otomatis: tebakan dan penjelasan langsung benar tanpa kartu', async (
   })
   const x = await mintaJelaskan(signal, {
     g: 2,
-    r: 1,
     unit: 'ATP',
     reasons: ['a', 'b', 'c'],
     back: ['a', 'b', 'c'],
     right: 2,
     alasanBenar: 1,
-    hasil: '2 ATP',
   })
   expect(x).toBe(1)
   expect(usePemutar.getState().poe).toBeNull()
@@ -166,7 +154,6 @@ test('POE zat memilih satu jenis, mengunci indeks termasuk nol, dan menjaga jeda
   const controller = new AbortController()
   const konfigurasi = {
     judul: 'Pembawa?',
-    reasons: ['ADP', 'NAD⁺', 'FAD'],
     right: 0,
     zat: [{ teks: 'NAD⁺' }, { teks: 'FAD' }, { teks: 'ADP' }],
     zone: { x: 400, y: 400, w: 300, h: 300, name: 'asetil' },
@@ -186,13 +173,10 @@ test('POE zat memilih satu jenis, mengunci indeks termasuk nol, dan menjaga jeda
   expect((usePemutar.getState().poe as PoeTebakState).placed).toEqual([0])
   usePemutar.setState({ dijeda: true })
   s.taruhToken(1)
-  s.pilihAlasan(1)
   s.kunci()
-  expect((usePemutar.getState().poe as PoeTebakState).alasan).toBeNull()
   usePemutar.setState({ dijeda: false })
-  s.pilihAlasan(1)
   s.kunci()
-  expect(await janji).toMatchObject({ g: 0, r: 1 })
+  expect(await janji).toMatchObject({ g: 0 })
   const batal = mintaTebak(controller.signal, konfigurasi)
   controller.abort()
   await expect(batal).rejects.toThrow('Adegan dihentikan')
@@ -200,7 +184,6 @@ test('POE zat memilih satu jenis, mengunci indeks termasuk nol, dan menjaga jeda
   kendali.otomatis = true
   expect(await mintaTebak(new AbortController().signal, konfigurasi)).toEqual({
     g: 0,
-    r: 1,
     from: [[400, 400]],
   })
 })
@@ -209,17 +192,16 @@ test('Jelaskan zat memakai nama, dan lanjut belum tersedia sebelum alasan benar'
   const controller = new AbortController()
   const janji = mintaJelaskan(controller.signal, {
     g: 2,
-    r: 0,
     unit: '',
     zat: ['NAD⁺', 'FAD', 'ADP'],
     reasons: ['A', 'B', 'C'],
     back: ['A', 'B', 'C'],
     right: 0,
     alasanBenar: 1,
-    hasil: 'NADH terbentuk',
   })
   const s = usePemutar.getState().poe as PoeJelaskanState
-  expect(s.verdictText).toContain('ADP belum tepat')
+  expect(s.tadiText).toContain('Prediksimu: ADP')
+  expect(s.verdictText).toBe('Tebakanmu belum tepat.')
   s.lanjut()
   expect(usePemutar.getState().poe).not.toBeNull()
   s.pilihExplain(1)
@@ -231,13 +213,11 @@ test('alasan acak tetap menyimpan indeks asli dan umpan balik yang sesuai', asyn
   vi.mocked(Math.random).mockReturnValue(0)
   const janji = mintaJelaskan(new AbortController().signal, {
     g: 1,
-    r: 0,
     unit: '',
     reasons: ['A', 'B', 'C'],
     back: ['balik A', 'balik B', 'balik C'],
     right: 1,
     alasanBenar: 1,
-    hasil: 'benar',
   })
   const soal = usePemutar.getState().poe as PoeJelaskanState
   expect(soal.reasons).toEqual(['B', 'C', 'A'])

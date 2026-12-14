@@ -32,22 +32,22 @@ test('putaran baru mengosongkan draf saja', () => {
 })
 
 test('tebakan dan penjelasan POE tersimpan di drafPoe', () => {
-  useJawaban.getState().catatPoe('c', { tebakan: 2, alasan: 1 })
-  expect(useJawaban.getState().drafPoe.c).toEqual({ tebakan: 2, alasan: 1 })
+  useJawaban.getState().catatPoe('c', { tebakan: 2 })
+  expect(useJawaban.getState().drafPoe.c).toEqual({ tebakan: 2 })
   useJawaban.getState().catatPoe('c', { penjelasan: 1 })
-  expect(useJawaban.getState().drafPoe.c).toEqual({ tebakan: 2, alasan: 1, penjelasan: 1 })
+  expect(useJawaban.getState().drafPoe.c).toEqual({ tebakan: 2, penjelasan: 1 })
   useJawaban.getState().mulai()
   expect(useJawaban.getState().drafPoe).toEqual({})
 })
 
 test('putaran selesai: draf menjadi hasil tersimpan', () => {
-  useJawaban.setState({ hasil: { a: 'lama' }, hasilPoe: { c: { tebakan: 3, alasan: 2 } } })
+  useJawaban.setState({ hasil: { a: 'lama' }, hasilPoe: { c: { tebakan: 3 } } })
   useJawaban.getState().catat('a', 'Glukosa (6 atom C)')
-  useJawaban.getState().catatPoe('e', { tebakan: 4, alasan: 0, penjelasan: 1 })
+  useJawaban.getState().catatPoe('e', { tebakan: 4, penjelasan: 1 })
   useJawaban.getState().selesaikan()
   const { hasil, hasilPoe } = JSON.parse(localStorage.getItem('metalab-jawaban')!).state
   expect(hasil).toEqual({ a: 'Glukosa (6 atom C)' })
-  expect(hasilPoe).toEqual({ e: { tebakan: 4, alasan: 0, penjelasan: 1 } })
+  expect(hasilPoe).toEqual({ e: { tebakan: 4, penjelasan: 1 } })
 })
 
 test('penjelasan Lembar Hasil tersimpan', () => {
@@ -60,17 +60,17 @@ test('putar ulang otomatis tidak menulis apa pun', () => {
   useJawaban.setState({
     draf: { a: 'draf' },
     hasil: { a: 'hasil' },
-    hasilPoe: { c: { tebakan: 1, alasan: 0 } },
+    hasilPoe: { c: { tebakan: 1 } },
   })
   kendali.otomatis = true
   const { mulai, catat, catatPoe, selesaikan } = useJawaban.getState()
   mulai()
   catat('a', 'Glukosa (6 atom C)')
-  catatPoe('c', { tebakan: 2, alasan: 1 })
+  catatPoe('c', { tebakan: 2 })
   selesaikan()
   const s = useJawaban.getState()
   expect(s.draf).toEqual({ a: 'draf' })
   expect(s.drafPoe).toEqual({})
   expect(s.hasil).toEqual({ a: 'hasil' })
-  expect(s.hasilPoe).toEqual({ c: { tebakan: 1, alasan: 0 } })
+  expect(s.hasilPoe).toEqual({ c: { tebakan: 1 } })
 })

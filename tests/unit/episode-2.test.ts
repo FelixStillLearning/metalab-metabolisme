@@ -14,7 +14,7 @@ afterEach(() => {
 function isi() {
   for (const { k } of BAB) useJawabanE2.getState().catat(k)
   for (const k of ['c', 'b·2'] as const)
-    useJawabanE2.getState().catatPoe(k, { tebakan: 2, alasan: 0, penjelasan: 1 })
+    useJawabanE2.getState().catatPoe(k, { tebakan: 2, penjelasan: 1 })
 }
 
 test('E2 baru selesai sesudah semua butir dan dua POE; karbon dan hasil sesuai isi', () => {
@@ -53,7 +53,7 @@ test('hasil tersimpan yang tidak lengkap atau indeks POE tidak sah ditolak', asy
   const hasil = useJawabanE2.getState().hasil!
   expect(lengkap(hasil)).toBe(true)
   expect(
-    lengkap({ ...hasil, poe: { ...hasil.poe, c: { tebakan: 99, alasan: 0, penjelasan: 1 } } }),
+    lengkap({ ...hasil, poe: { ...hasil.poe, c: { tebakan: 99, penjelasan: 1 } } }),
   ).toBe(false)
   localStorage.setItem(
     'metalab-jawaban-e2',

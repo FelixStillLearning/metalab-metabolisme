@@ -90,7 +90,6 @@ export async function soalE(p: Panggung, piruvat: Objek[]) {
   const nampanY = 770
   const P = await mintaTebak(p.signal, {
     judul: 'Berapa ATP bersih yang dihasilkan glikolisis?',
-    reasons,
     right: 2,
     // Nampan di bawah kartu
     kartu: [3, 7],
@@ -106,7 +105,7 @@ export async function soalE(p: Panggung, piruvat: Objek[]) {
     supply: [0, 1, 2, 3, 4, 5].map((i) => [640 + (i % 3) * 100, i < 3 ? 330 : 430]),
     slot: (i, n) => [nampanX + (i - (n - 1) / 2) * 100, nampanY],
   })
-  useJawaban.getState().catatPoe('e', { tebakan: P.g, alasan: P.r })
+  useJawaban.getState().catatPoe('e', { tebakan: P.g })
   tampilkanAmati(P.g, 'ATP bersih')
 
   // Piruvat disimpan untuk perjalanan akhir, tetapi tidak mengganggu perhitungan ATP.
@@ -121,7 +120,6 @@ export async function soalE(p: Panggung, piruvat: Objek[]) {
 
   const x = await mintaJelaskan(p.signal, {
     g: P.g,
-    r: P.r,
     unit: 'ATP',
     reasons,
     back: [
@@ -131,7 +129,6 @@ export async function soalE(p: Panggung, piruvat: Objek[]) {
     ],
     right: 2,
     alasanBenar: 1,
-    hasil: 'ATP bersihnya 2',
   })
   useJawaban.getState().catatPoe('e', { penjelasan: x })
   useJawaban.getState().catat('e', '2 ATP bersih (4 terbentuk − 2 dipakai)')

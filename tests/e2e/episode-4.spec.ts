@@ -63,8 +63,7 @@ async function tebak(page: Page, k: PoeE4, i: number, drag = false) {
     await page.keyboard.press('Enter')
   }
   await expect(page.locator('#cnt')).toHaveText(POE[k].zat[i])
-  await page.getByRole('button', { name: POE[k].alasan[0], exact: true }).click()
-  await page.getByRole('button', { name: 'Kunci tebakan, lanjutkan video' }).click()
+  await page.getByRole('button', { name: 'Kunci prediksi' }).click()
 }
 async function jelaskan(page: Page, k: PoeE4) {
   await expect(page.locator('#poe-explain-judul')).toBeVisible({ timeout: 30000 })
@@ -184,8 +183,8 @@ test('E4 lengkap: jalur, pompa, komik, dua POE, tabel, hasil/cetak, reload dan r
   const baca = () => page.evaluate(() => localStorage.getItem('metalab-jawaban-e4'))
   const data = JSON.parse((await baca())!).state
   expect(data.hasil.jawaban).toEqual(JAWABAN)
-  expect(data.hasil.poe.c).toEqual({ tebakan: 1, alasan: 0, penjelasan: 2 })
-  expect(data.hasil.poe.h).toEqual({ tebakan: 2, alasan: 0, penjelasan: 2 })
+  expect(data.hasil.poe.c).toEqual({ tebakan: 1, penjelasan: 2 })
+  expect(data.hasil.poe.h).toEqual({ tebakan: 2, penjelasan: 2 })
   const jejak = await page.evaluate(() => (window as unknown as { jejakE4: string[] }).jejakE4)
   expect(
     await page.evaluate(() => (window as unknown as { tumpukanKomik: string[][] }).tumpukanKomik),
@@ -348,13 +347,13 @@ test('E4 tempo normal: reaksi air/ATP, jeda gerak, efek off/on dan abort', async
   })
   const bunyi = () => page.evaluate(() => (window as unknown as { bunyiE4: number }).bunyiE4)
   const awal = await bunyi()
-  await page.getByRole('button', { name: POE.c.alasan[0], exact: true }).click()
+  await page.locator('.tok').first().click()
   expect(await bunyi()).toBe(awal)
   await page.evaluate(async () => {
     const { usePengaturan } = await import('/src/' + 'stores/pengaturan.ts')
     usePengaturan.setState({ efek: true })
   })
-  await page.getByRole('button', { name: POE.c.alasan[1], exact: true }).click()
+  await page.locator('.tok').first().click()
   await expect.poll(bunyi).toBeGreaterThan(awal)
   await tebak(page, 'c', 1)
   await jelaskan(page, 'c')

@@ -11,8 +11,8 @@ const HASIL = {
 const E1 = {
   draf: { a: 'draf E1' },
   hasil: { a: 'Glukosa' },
-  drafPoe: { c: { tebakan: 3, alasan: 0 } },
-  hasilPoe: { e: { tebakan: 4, alasan: 1 } },
+  drafPoe: { c: { tebakan: 3 } },
+  hasilPoe: { e: { tebakan: 4 } },
   penjelasan: 'Penjelasan E1 tetap.',
 }
 async function siapkan(page: Page, hasil = false) {

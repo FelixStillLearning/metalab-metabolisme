@@ -38,8 +38,8 @@ test('E0 menyimpan 6 jawaban dan 10 sel tanpa mengubah seluruh data E1', async (
   useJawaban.setState({
     draf: { a: 'draf E1' },
     hasil: { a: 'hasil E1' },
-    drafPoe: { c: { tebakan: 3, alasan: 0 } },
-    hasilPoe: { e: { tebakan: 4, alasan: 1, penjelasan: 2 } },
+    drafPoe: { c: { tebakan: 3 } },
+    hasilPoe: { e: { tebakan: 4, penjelasan: 2 } },
     penjelasan: 'refleksi E1',
   })
   const e1 = localStorage.getItem('metalab-jawaban')

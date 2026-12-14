@@ -22,7 +22,7 @@ export function lengkap(data: unknown): data is RekamE4 {
       const p = poe?.[k]
       return (
         p &&
-        [p.tebakan, p.alasan, p.penjelasan].every((n) => Number.isInteger(n) && n! >= 0 && n! < 3)
+        [p.tebakan, p.penjelasan].every((n) => Number.isInteger(n) && n! >= 0 && n! < 3)
       )
     })
   )
@@ -101,11 +101,11 @@ export const useJawabanE4 = create<Penyimpanan>()(
           const p = s?.draf?.poe?.[k]
           if (
             p &&
-            [p.tebakan, p.alasan, p.penjelasan].every(
+            [p.tebakan, p.penjelasan].every(
               (n) => Number.isInteger(n) && n! >= 0 && n! < 3,
             )
           )
-            draf.poe[k] = { tebakan: p.tebakan, alasan: p.alasan, penjelasan: p.penjelasan }
+            draf.poe[k] = { tebakan: p.tebakan, penjelasan: p.penjelasan }
         }
         return {
           ...awal,

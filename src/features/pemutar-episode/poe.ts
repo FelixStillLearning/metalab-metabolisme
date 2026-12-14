@@ -1,3 +1,4 @@
+import { ucapkan } from '../../lib/narasi'
 import { bunyi } from '../../lib/suara'
 import { usePemutar, type PoeTebakState, type PoseMaskot } from '../../stores/pemutar'
 import { kendali } from './mesin'
@@ -6,7 +7,6 @@ import { tungguPenjelasan } from './tungguPenjelasan'
 
 export type HasilTebak = {
   g: number
-  r: number
   from: [number, number][]
 }
 
@@ -14,7 +14,6 @@ export function mintaTebak(
   signal: AbortSignal,
   konfigurasi: {
     judul: string
-    reasons: string[]
     right: number
     zone: PoeTebakState['zone']
     supply: [number, number][]
@@ -23,16 +22,14 @@ export function mintaTebak(
     kartu?: [number, number]
   },
 ): Promise<HasilTebak> {
-  // Putar ulang otomatis: jumlah benar dengan alasan kedua
+  // Putar ulang otomatis: jumlah benar
   if (kendali.otomatis) {
     const { right, slot } = konfigurasi
     return Promise.resolve({
       g: right,
-      r: 1,
       from: Array.from({ length: konfigurasi.zat ? 1 : right }, (_, i) => slot(i, right)),
     })
   }
-  const urutanAlasan = acak(konfigurasi.reasons.map((_, i) => i))
   const urutanZat = konfigurasi.zat ? acak(konfigurasi.zat.map((_, i) => i)) : null
   return new Promise<HasilTebak>((selesai, gagal) => {
     let aktif = true
@@ -52,7 +49,6 @@ export function mintaTebak(
     const pasangState: PoeTebakState = {
       tahap: 'tebak',
       judul: konfigurasi.judul,
-      reasons: urutanAlasan.map((i) => konfigurasi.reasons[i]),
       right: konfigurasi.right,
       zone: konfigurasi.zone,
       supply: konfigurasi.supply,
@@ -60,7 +56,6 @@ export function mintaTebak(
       slot: konfigurasi.slot,
       kartu: konfigurasi.kartu,
       placed: [],
-      alasan: null,
       taruhToken: (tokenIdx) => {
         if (
           !aktif ||
@@ -82,25 +77,16 @@ export function mintaTebak(
         }
         usePemutar.setState({ poe: { ...state, placed: baru } })
       },
-      pilihAlasan: (alasanIdx) => {
-        if (!aktif || usePemutar.getState().dijeda) return
-        const state = usePemutar.getState().poe
-        if (!state || state.tahap !== 'tebak') return
-        if (!Number.isInteger(alasanIdx) || !konfigurasi.reasons[alasanIdx]) return
-        bunyi('ketuk')
-        usePemutar.setState({ poe: { ...state, alasan: alasanIdx } })
-      },
       kunci: () => {
         if (!aktif || usePemutar.getState().dijeda) return
         const state = usePemutar.getState().poe
-        if (!state || state.tahap !== 'tebak' || state.placed.length === 0 || state.alasan === null)
+        if (!state || state.tahap !== 'tebak' || state.placed.length === 0)
           return
         bunyi('kunci')
         bersih()
         const from = state.placed.map((_, i) => konfigurasi.slot(i, state.placed.length))
         const hasil: HasilTebak = {
           g: urutanZat ? urutanZat[state.placed[0]] : state.placed.length,
-          r: urutanAlasan[state.alasan],
           from,
         }
         selesai(hasil)
@@ -138,7 +124,6 @@ export function mintaJelaskan(
   signal: AbortSignal,
   opsi: {
     g: number
-    r: number
     unit: string
     zat?: string[]
     reasons: string[]
@@ -146,7 +131,6 @@ export function mintaJelaskan(
     // right = jumlah yang benar untuk vonis tebakan; alasanBenar = indeks alasan yang benar
     right: number
     alasanBenar: number
-    hasil: string
     pose?: PoseMaskot
   },
 ): Promise<number> {
@@ -158,9 +142,16 @@ export function mintaJelaskan(
   return new Promise<number>((selesai, gagal) => {
     let aktif = true
     let firstSelected: number | null = null
+    let suara: AbortController | undefined
+    const narasikan = (id: string, teks: string) => {
+      suara?.abort()
+      suara = new AbortController()
+      void ucapkan(id, teks, { signal: suara.signal })
+    }
     const bersih = () => {
       if (!aktif) return
       aktif = false
+      suara?.abort()
       signal.removeEventListener('abort', batal)
       usePemutar.setState({ poe: null })
     }
@@ -173,18 +164,16 @@ export function mintaJelaskan(
 
     const tebakan = opsi.zat?.[opsi.g] ?? `${opsi.g} ${opsi.unit}`
     const tepat = opsi.g === opsi.right
-    const verdict = tepat
-      ? `Tebakanmu tepat: ${opsi.hasil}.`
-      : `Tebakanmu ${tebakan} belum tepat. Yang terjadi: ${opsi.hasil}.`
-
+    if (tepat) narasikan('poe-prediksi-benar', 'Tebakanmu tepat! Sekarang, coba jelaskan alasannya.')
+    else narasikan('poe-prediksi-salah', 'Tebakanmu belum tepat. Berdasarkan pengamatan tadi, coba pilih alasan yang sesuai.')
     bunyi('muncul')
     usePemutar.setState({
       pose: opsi.pose ?? '05-menjelaskan',
       poe: {
         tahap: 'jelaskan',
         judul: 'Alasan mana yang menjelaskan apa yang baru kamu lihat?',
-        tadiText: `Tadi: ${tebakan} · ${opsi.reasons[opsi.r]}`,
-        verdictText: verdict,
+        tadiText: `Prediksimu: ${tebakan} · Hasil pengamatan: ${opsi.zat?.[opsi.right] ?? `${opsi.right} ${opsi.unit}`}`,
+        verdictText: tepat ? 'Tebakanmu tepat!' : 'Tebakanmu belum tepat.',
         verdictTepat: tepat,
         reasons: urutan.map((i) => opsi.reasons[i]),
         back: urutan.map((i) => opsi.back[i]),
@@ -204,6 +193,7 @@ export function mintaJelaskan(
           if (firstSelected === null) firstSelected = urutan[idx]
           if (urutan[idx] === opsi.alasanBenar) {
             bunyi('tepat')
+            narasikan('poe-penjelasan-benar', 'Benar! Kamu sudah memahami prosesnya.')
             usePemutar.setState((s) => ({
               poe:
                 s.poe && s.poe.tahap === 'jelaskan'
@@ -212,6 +202,7 @@ export function mintaJelaskan(
             }))
           } else {
             bunyi('belum-tepat')
+            narasikan('poe-penjelasan-salah', 'Belum tepat. Coba ingat kembali proses yang kamu amati.')
             usePemutar.setState((s) => ({
               poe:
                 s.poe && s.poe.tahap === 'jelaskan'

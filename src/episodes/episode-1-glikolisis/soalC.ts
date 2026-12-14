@@ -46,7 +46,6 @@ export async function soalC(
   const reasons = ALASAN_C
   const P = await mintaTebak(p.signal, {
     judul: 'Berapa ATP yang dibutuhkan untuk memecah glukosa?',
-    reasons,
     right: 2,
     // Bagian dalam bingkai zona (8,2% tiap sisi) memuat judul zona, baris ATP, cincin, dan label
     zone: { x: 480, y: 475, w: 380, h: 490, name: 'glukosa' },
@@ -58,7 +57,7 @@ export async function soalC(
     slot: (i, n) => [480 + (i - (n - 1) / 2) * 100, 335],
   })
 
-  useJawaban.getState().catatPoe('c', { tebakan: P.g, alasan: P.r })
+  useJawaban.getState().catatPoe('c', { tebakan: P.g })
   tampilkanAmati(P.g, 'ATP')
 
   bunyi('geser')
@@ -195,7 +194,6 @@ export async function soalC(
 
   const x = await mintaJelaskan(p.signal, {
     g: P.g,
-    r: P.r,
     unit: 'ATP',
     reasons,
     back: [
@@ -205,7 +203,6 @@ export async function soalC(
     ],
     right: 2,
     alasanBenar: 1,
-    hasil: 'glukosa terbelah setelah menerima 2 fosfat dari 2 ATP',
   })
 
   useJawaban.getState().catatPoe('c', { penjelasan: x })

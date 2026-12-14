@@ -125,7 +125,6 @@ export default function HasilEpisode4() {
           k,
           tebakan: isi.zat[p.tebakan],
           nyata: isi.zat[1],
-          awal: isi.alasan[p.alasan],
           akhir: isi.alasan[p.penjelasan!],
         })),
         tabel: <TabelPerbandingan />,

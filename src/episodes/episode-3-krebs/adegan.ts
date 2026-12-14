@@ -268,7 +268,6 @@ async function poe(p: Panggung, k: PoeE3, amati: () => Promise<void>) {
   const isi = POE[k]
   const pilihan = await mintaTebak(p.signal, {
     judul: isi.judul,
-    reasons: isi.alasan,
     right: 1,
     zat: isi.zat.map((teks) => ({ teks })),
     zone: { x: RODA.x, y: RODA.y, w: 180 * RODA.s, h: 180 * RODA.s, name: 'roda siklus Krebs' },
@@ -290,9 +289,8 @@ async function poe(p: Panggung, k: PoeE3, amati: () => Promise<void>) {
     back: isi.balik,
     right: 1,
     alasanBenar: 1,
-    hasil: isi.hasil,
   })
-  useJawabanE3.getState().catatPoe(k, { tebakan: pilihan.g, alasan: pilihan.r, penjelasan })
+  useJawabanE3.getState().catatPoe(k, { tebakan: pilihan.g, penjelasan })
   catat(k)
 }
 

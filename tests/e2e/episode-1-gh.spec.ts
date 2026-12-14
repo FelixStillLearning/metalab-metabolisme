@@ -34,8 +34,7 @@ test.beforeEach(async ({ page }, info) => {
   // POE c tebakan 2
   await tombol(page, 'ATP 1').click({ timeout: 15000 })
   await tombol(page, 'ATP 2').click()
-  await page.getByRole('button', { name: ALASAN_C }).click()
-  await page.getByRole('button', { name: 'Kunci tebakan, lanjutkan video' }).click()
+  await page.getByRole('button', { name: 'Kunci prediksi' }).click()
   await page.getByRole('button', { name: ALASAN_C }).click({ timeout: 25000 })
   await page.getByRole('button', { name: 'Lanjutkan video' }).click()
   await tombol(page, 'NAD⁺ 1').click({ timeout: 15000 })
@@ -44,8 +43,7 @@ test.beforeEach(async ({ page }, info) => {
   // POE e tebakan 4 (belum tepat), supaya Lembar Hasil menampilkan tebakan asli
   await expect(page.locator('#poe-tebak-judul')).toBeVisible({ timeout: 20000 })
   for (let i = 1; i <= 4; i++) await tombol(page, `ATP ${i}`).click()
-  await page.getByRole('button', { name: ALASAN_E }).click()
-  await page.getByRole('button', { name: 'Kunci tebakan, lanjutkan video' }).click()
+  await page.getByRole('button', { name: 'Kunci prediksi' }).click()
   await page.getByRole('button', { name: ALASAN_E }).click({ timeout: 30000 })
   await page.getByRole('button', { name: 'Lanjutkan video' }).click()
 })
@@ -167,7 +165,7 @@ test('soal g dan h, lalu Lembar Hasil dari jawaban putaran ini', async ({ page }
   await page.waitForURL(/#\/episode\/1\/hasil/, { timeout: 30000 })
   const { hasil, hasilPoe } = await jawaban(page)
   expect(Object.keys(hasil).sort()).toEqual(['a', 'b', 'c', 'd', 'e', 'g', 'h'])
-  expect(hasilPoe.e).toEqual({ tebakan: 4, alasan: 1, penjelasan: 1 })
+  expect(hasilPoe.e).toEqual({ tebakan: 4, penjelasan: 1 })
   await expect(page.getByRole('heading', { name: 'Bagan glikolisismu' })).toBeVisible()
   await expect(page.locator('[data-pin]')).toHaveCount(7)
   await expect(page.locator('[data-poe="e"] .guess s')).toHaveText('4')

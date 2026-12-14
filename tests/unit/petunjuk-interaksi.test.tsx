@@ -25,7 +25,6 @@ afterEach(cleanup)
 const tebak: PoeTebakState = {
   tahap: 'tebak',
   judul: 'Berapa ATP?',
-  reasons: ['Alasan satu', 'Alasan dua'],
   right: 2,
   zone: { x: 400, y: 400, w: 200, h: 200, name: 'glukosa' },
   supply: [
@@ -34,9 +33,7 @@ const tebak: PoeTebakState = {
   ],
   slot: () => [400, 400],
   placed: [],
-  alasan: null,
   taruhToken: vi.fn(),
-  pilihAlasan: vi.fn(),
   kunci: vi.fn(),
 }
 
@@ -77,9 +74,7 @@ test('petunjuk POE mengikuti penempatan ATP, alasan, kunci, dan lanjut', () => {
   usePemutar.setState({ poe: tebak })
   expect(petunjukInteraksi(usePemutar.getState())).toBe('Ketuk atau seret ATP ke glukosa.')
   act(() => usePemutar.setState({ poe: { ...tebak, placed: [0] } }))
-  expect(petunjukInteraksi(usePemutar.getState())).toBe('Pilih alasan tebakanmu.')
-  act(() => usePemutar.setState({ poe: { ...tebak, placed: [0], alasan: 1 } }))
-  expect(petunjukInteraksi(usePemutar.getState())).toBe('Ketuk Kunci tebakan.')
+  expect(petunjukInteraksi(usePemutar.getState())).toBe('Ketuk Kunci prediksi.')
   act(() => usePemutar.setState({ poe: { tahap: 'amati', gtagText: '', tebakan: '2 ATP' } }))
   expect(petunjukInteraksi(usePemutar.getState())).toBe('')
   const jelaskan = {
