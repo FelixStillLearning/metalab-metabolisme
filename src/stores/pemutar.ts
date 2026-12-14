@@ -37,6 +37,7 @@ export type SoalLengkapi = {
   terisi: string[]
   opsi: string[]
   pilih: (index: number) => void
+  memeriksa?: boolean
 }
 
 export type PoeTahap = 'tebak' | 'amati' | 'jelaskan'

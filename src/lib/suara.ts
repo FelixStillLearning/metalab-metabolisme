@@ -60,7 +60,8 @@ export function putar(nama: NamaSuara) {
   const suara = ambil(nama)
   // Gerak serentak berbagi satu suara agar swish dan tempel tidak menumpuk.
   if (nama === 'geser' || nama === 'tempel' || nama.startsWith('kertas-')) suara.stop()
-  suara.play()
+  // Tiap isyarat meminta pemutaran baru, termasuk saat berkas pertama masih dimuat.
+  suara.play('__default')
 }
 
 // Browser menolak suara sebelum halaman pernah disentuh, jadi suara otomatis hanya diputar sesudahnya

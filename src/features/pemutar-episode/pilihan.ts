@@ -1,6 +1,9 @@
 import { bunyi } from '../../lib/suara'
 import { usePemutar, type SoalPilihan } from '../../stores/pemutar'
 import { kendali } from './mesin'
+import { acak } from './acak'
+import { tungguPenjelasan } from './tungguPenjelasan'
+import { tungguSuaraPetunjuk } from './suaraPetunjuk'
 
 export function mintaPilihan(
   signal: AbortSignal,
@@ -10,6 +13,8 @@ export function mintaPilihan(
 ) {
   // Putar ulang otomatis langsung memakai jawaban benar
   if (kendali.otomatis) return Promise.resolve()
+  const urutan = isi.opsi.map((_, i) => i)
+  const indeks = isi.opsi.some((opsi) => opsi.posisi) ? urutan : acak(urutan)
   return new Promise<void>((selesai, gagal) => {
     let aktif = true
     let sibuk = false
@@ -28,6 +33,7 @@ export function mintaPilihan(
     usePemutar.setState({
       pilihan: {
         ...isi,
+        opsi: indeks.map((i) => isi.opsi[i]),
         pilih: async (index) => {
           if (
             !aktif ||
@@ -37,30 +43,33 @@ export function mintaPilihan(
             !isi.opsi[index]
           )
             return
-          if (index === benar) {
+          if (indeks[index] === benar) {
             bunyi('tepat')
             bersih()
             selesai()
           } else {
             sibuk = true
-            if (isi.konfirmasi)
-              usePemutar.setState((s) => ({
-                pilihan: s.pilihan && { ...s.pilihan, memeriksa: true, pesan: '' },
-              }))
+            usePemutar.setState((s) => ({
+              pilihan: s.pilihan && { ...s.pilihan, memeriksa: true, pesan: '' },
+            }))
             bunyi('belum-tepat')
             try {
-              await salah(index)
+              const balasan = salah(indeks[index])
+              const suara = tungguSuaraPetunjuk()
+              if (balasan || suara) await Promise.all([balasan, suara])
+              else if (usePemutar.getState().kalimat)
+                await tungguPenjelasan(usePemutar.getState().kalimat, signal)
             } catch (e) {
               bersih()
               gagal(e)
             } finally {
               sibuk = false
-              if (aktif && isi.konfirmasi)
+              if (aktif)
                 usePemutar.setState((s) => ({
                   pilihan: s.pilihan && {
                     ...s.pilihan,
                     memeriksa: false,
-                    pesan: 'Belum tepat. Pilih lagi, lalu tekan Jawab.',
+                    pesan: 'Belum tepat. Pilih lagi.',
                   },
                 }))
             }
@@ -89,9 +98,11 @@ export async function mintaKetukSemua(
   }
   return new Promise<void>((selesai, gagal) => {
     let sisa = sasaran.filter((_, i) => bukanPengecoh(i)).length
-    // Pengecoh yang sedang memberi umpan balik; pengecoh lain tetap bisa diketuk
-    const sibuk = new Set<number>()
+    let sibuk = false
+    let aktif = true
     const bersih = () => {
+      if (!aktif) return
+      aktif = false
       signal.removeEventListener('abort', batal)
       usePemutar.setState({ pilihan: null })
     }
@@ -104,7 +115,9 @@ export async function mintaKetukSemua(
     const pilih = async (index: number) => {
       const { pilihan, dijeda } = usePemutar.getState()
       if (
+        !aktif ||
         signal.aborted ||
+        sibuk ||
         dijeda ||
         !pilihan ||
         !pilihan.opsi[index] ||
@@ -112,16 +125,26 @@ export async function mintaKetukSemua(
       )
         return
       if (!bukanPengecoh(index)) {
-        if (sibuk.has(index)) return
-        sibuk.add(index)
+        sibuk = true
+        usePemutar.setState((s) => ({
+          pilihan: s.pilihan && { ...s.pilihan, memeriksa: true },
+        }))
         bunyi('belum-tepat')
         try {
-          await pengecoh!.salah(index)
+          const balasan = pengecoh!.salah(index)
+          const suara = tungguSuaraPetunjuk()
+          if (balasan || suara) await Promise.all([balasan, suara])
+          else if (usePemutar.getState().kalimat)
+            await tungguPenjelasan(usePemutar.getState().kalimat, signal)
         } catch (e) {
           bersih()
           return gagal(e)
         } finally {
-          sibuk.delete(index)
+          sibuk = false
+          if (aktif)
+            usePemutar.setState((s) => ({
+              pilihan: s.pilihan && { ...s.pilihan, memeriksa: false },
+            }))
         }
         return
       }

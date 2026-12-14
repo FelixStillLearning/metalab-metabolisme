@@ -44,6 +44,7 @@ async function bersihAnim(p: Panggung, g: number) {
     to(made[3], { x: 920, y: 460, s: 1.2 }, 700),
   ])
   const net = hide(kinetik(p, 800, 350, 'ATP BERSIH = 4 − 2 = 2', 44, 'var(--color-paper)'))
+  net.dataset.persamaanAtpBersih = ''
   if (g === 2) {
     bunyi('tepat')
     tandaiAmati('benar')
@@ -66,7 +67,7 @@ async function bersihAnim(p: Panggung, g: number) {
   for (const o of [...used, lu, lm, ...made.slice(0, 2)]) o.remove()
   bunyi('geser')
   await Promise.all([
-    to(net, { x: 800, y: 210, s: 1 }, 600),
+    to(net, { x: 800, y: p.svg.closest('[data-skala]') ? 234 : 210, s: 1 }, 600),
     ...made.slice(2).map((m, i) => to(m, { x: 680 + i * 240, y: 700 }, 600)),
   ])
 }

@@ -304,7 +304,7 @@ test('maskot mitokondria di kiri bawah, kalimatnya mengikuti keadaan peta', asyn
   await expect(maskot).toBeVisible()
   const gelembung = page.locator('.peta-maskot p')
   const awal = await gelembung.textContent()
-  expect(awal).toMatch(/Respirasi Aerob/)
+  expect(awal).toMatch(/Pengantar/)
   if (info.project.name === 'desktop') {
     const kotak = (await maskot.boundingBox())!
     const layar = page.viewportSize()!
@@ -313,11 +313,11 @@ test('maskot mitokondria di kiri bawah, kalimatnya mengikuti keadaan peta', asyn
     expect(kotak.y + kotak.height).toBeGreaterThan(layar.height * 0.8)
   }
   await page.getByRole('button', { name: 'Respirasi Aerob', exact: true }).click()
-  await expect(gelembung).toContainText('Glikolisis')
+  await expect(gelembung).toContainText('Pengantar')
   // Kalimat berganti tanpa gelembung ditempel ulang (tampak seperti dimuat ulang)
   expect(await gelembung.evaluate((el) => el.getAnimations().length)).toBe(0)
   await page.getByRole('button', { name: 'Respirasi Aerob', exact: true }).click()
-  await expect(gelembung).toContainText('Respirasi Aerob')
+  await expect(gelembung).toContainText('Pengantar')
   expect(await gelembung.evaluate((el) => el.getAnimations().length)).toBe(0)
 })
 

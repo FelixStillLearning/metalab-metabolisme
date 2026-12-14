@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from 'vitest'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { kendali } from '../../src/features/pemutar-episode/mesin'
 import {
   mintaJelaskan,
@@ -14,10 +14,13 @@ import {
 } from '../../src/stores/pemutar'
 
 beforeEach(() => {
+  vi.spyOn(Math, 'random').mockReturnValue(0.99)
   usePemutar.setState({ poe: null, dijeda: false })
 })
 afterEach(() => {
   kendali.otomatis = false
+  vi.useRealTimers()
+  vi.restoreAllMocks()
 })
 
 test('mintaTebak menahan penguncian sampai ada token dan alasan dipilih', async () => {
@@ -69,6 +72,7 @@ test('tampilkanAmati dan tandaiAmati memperbarui teks dan lencana tebakan', () =
 })
 
 test('mintaJelaskan memberi umpan balik dan selesai saat alasan tepat dipilih lalu lanjut', async () => {
+  vi.useFakeTimers()
   const signal = new AbortController().signal
   const janji = mintaJelaskan(signal, {
     g: 2,
@@ -91,6 +95,9 @@ test('mintaJelaskan memberi umpan balik dan selesai saat alasan tepat dipilih la
   expect(state.selectedExplain).toBe(0)
 
   // Pilih yang benar
+  state.pilihExplain(1)
+  expect((usePemutar.getState().poe as PoeJelaskanState).explainDone).toBe(false)
+  await vi.advanceTimersByTimeAsync(5000)
   state.pilihExplain(1)
   state = usePemutar.getState().poe as PoeJelaskanState
   expect(state.explainDone).toBe(true)
@@ -217,5 +224,25 @@ test('Jelaskan zat memakai nama, dan lanjut belum tersedia sebelum alasan benar'
   expect(usePemutar.getState().poe).not.toBeNull()
   s.pilihExplain(1)
   s.lanjut()
+  expect(await janji).toBe(1)
+})
+
+test('alasan acak tetap menyimpan indeks asli dan umpan balik yang sesuai', async () => {
+  vi.mocked(Math.random).mockReturnValue(0)
+  const janji = mintaJelaskan(new AbortController().signal, {
+    g: 1,
+    r: 0,
+    unit: '',
+    reasons: ['A', 'B', 'C'],
+    back: ['balik A', 'balik B', 'balik C'],
+    right: 1,
+    alasanBenar: 1,
+    hasil: 'benar',
+  })
+  const soal = usePemutar.getState().poe as PoeJelaskanState
+  expect(soal.reasons).toEqual(['B', 'C', 'A'])
+  expect(soal.back[0]).toBe('balik B')
+  soal.pilihExplain(0)
+  soal.lanjut()
   expect(await janji).toBe(1)
 })

@@ -37,7 +37,9 @@ import {
 } from '../../features/pemutar-episode/poe'
 import { mintaLengkapi } from '../../features/pemutar-episode/kalimat'
 import { ucapKalimat } from '../../features/pemutar-episode/ucapKalimat'
-import { tulisPetunjuk } from '../../features/pemutar-episode/suaraPetunjuk'
+import { tulisPetunjuk, tungguSuaraPetunjuk } from '../../features/pemutar-episode/suaraPetunjuk'
+import { tungguPenjelasan } from '../../features/pemutar-episode/tungguPenjelasan'
+import { ucapkan } from '../../lib/narasi'
 import { elektron, phos } from '../episode-1-glikolisis/molekul'
 import { useJawabanE4 } from '../../stores/jawaban-episode-4'
 import { usePemutar } from '../../stores/pemutar'
@@ -290,7 +292,7 @@ async function jalur(p: Panggung, m: Membran, hs: Objek[]) {
 }
 async function oksigen(p: Panggung, m: Membran, gradien: Objek[]) {
   bab('i')
-  await Promise.all([to(m.g, { o: 0.12 }, 400), ...gradien.map((h) => to(h, { o: 0 }, 400))])
+  await Promise.all([to(m.g, { o: 0 }, 400), ...gradien.map((h) => to(h, { o: 0 }, 400))])
   label(p.fx, 800, 230, 'DI UJUNG RANTAI: OKSIGEN', 30)
   await say(
     p,
@@ -513,7 +515,12 @@ async function tabel(p: Panggung) {
       )
     for (const [c, benar] of row.sel.entries()) {
       cells[c].setAttribute('href', selAktif)
+      let jumlahSalah = 0
       const opsi = [...new Set([...row.sel, ...(r === 5 ? ['38'] : [])])]
+      for (let i = opsi.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[opsi[i], opsi[j]] = [opsi[j], opsi[i]]
+      }
       await mintaPilihan(
         p.signal,
         {
@@ -522,12 +529,21 @@ async function tabel(p: Panggung) {
           tujuan: { posisi: [320 + c * 320, 415], ukuran: [280, 130] },
         },
         opsi.indexOf(benar),
-        () =>
+        async () => {
+          jumlahSalah++
+          const pembuka = 'Hmm, masih kurang tepat, ayo coba lagi.'
+          if (jumlahSalah > 1) {
+            pesan(pembuka)
+            await ucapkan('e4-salah-ulang', pembuka, { signal: p.signal })
+            if (p.signal.aborted) return
+          }
           tulisPetunjuk(`e4-ingat-${ID_BARIS[r]}-${ID_KOLOM[c]}`, () =>
             pesan(
-              `Ingat ${row.nama.toLowerCase()} pada ${KOLOM[c]}. ${r === 5 ? '38 adalah total seluruh respirasi aerob.' : 'Bandingkan dengan episode tahap tersebut.'}`,
+              `${jumlahSalah > 1 ? `${pembuka} ` : ''}Ingat ${row.nama.toLowerCase()} pada ${KOLOM[c]}. ${r === 5 ? '38 adalah total seluruh respirasi aerob.' : 'Bandingkan dengan episode tahap tersebut.'}`,
             ),
-          ),
+          )
+          await (tungguSuaraPetunjuk() ?? tungguPenjelasan(usePemutar.getState().kalimat, p.signal))
+        },
       )
       cells[c].setAttribute('href', selTerisi)
       teksSel(g, 320 + c * 320, 423, benar)
@@ -550,11 +566,13 @@ async function tabel(p: Panggung) {
   }
   label(p.world, 800, 600, 'SATU GLUKOSA → 38 ATP', 34)
   bunyi('selesai')
+  p.fx.dataset.penutupHasil = ''
   await say(
     p,
     'tamat',
     'Respirasi aerob selesai. Satu glukosa menghasilkan total tiga puluh delapan ATP. Buka lembar hasil untuk melihat jalur elektron dan tabel perbandingan empat tahap.',
   )
+  delete p.fx.dataset.penutupHasil
 }
 export async function episode(p: Panggung) {
   siapkan('muncul', 'geser', 'tempel', 'atp', 'selesai')

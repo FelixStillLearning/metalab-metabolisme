@@ -39,9 +39,10 @@ export async function soalD(p: Panggung, [m1, m2]: [Separuh, Separuh]) {
   }
   const tempat = p.svg.querySelector<Objek>('[data-objek="label-sitosol"]')!
   const geser = 160
+  const skalaKamera = p.svg.closest('[data-skala]') ? 0.97 : 1.15
   bunyi('geser')
   await Promise.all([
-    camTo(p, 1000, 460, 1.15, 1100),
+    camTo(p, 1000, 460, skalaKamera, 1100),
     to(m1, { x: 1055 - geser }, 1100),
     to(m2, { x: 905 - geser }, 1100),
   ])

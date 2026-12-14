@@ -151,6 +151,9 @@ test('E4 lengkap: jalur, pompa, komik, dua POE, tabel, hasil/cetak, reload dan r
   expect(await page.locator('[data-tabel] image').count()).toBe(4)
   await page.screenshot({ path: info.outputPath('tabel-pengantar.png') })
   await expect(page.locator('[data-petunjuk]')).toContainText('Seret jawaban')
+  const bilah = (await page.locator('.pemutar-bilah').boundingBox())!
+  const judulBaris = (await page.locator('[data-judul-tabel] text').boundingBox())!
+  expect(judulBaris.y).toBeGreaterThan(bilah.y + bilah.height)
   // Sel pertama diisi dengan menyeret kartu jawaban ke kotak tujuan
   const kartu = (await page
     .getByRole('button', { name: TABEL[0].sel[0], exact: true })

@@ -386,13 +386,13 @@ async function putar(p: Panggung, roda: Roda) {
       koenzim.dataset.objek = 'koa-keluar'
       const koaKeluar = koenzim
       await Promise.all([
-        say(
-          p,
-          `tahap-${i + 1}-koa`,
-          i === 0
-            ? 'Koenzim A dilepas setelah mengantarkan gugus asetil. H₂O yang masuk dan KoA yang keluar adalah dua zat berbeda.'
-            : 'Koenzim A dilepas dari suksinil KoA saat suksinat terbentuk.',
-        ),
+        i === 0
+          ? say(
+              p,
+              'tahap-1-koa',
+              'Koenzim A dilepas setelah mengantarkan gugus asetil. H₂O yang masuk dan KoA yang keluar adalah dua zat berbeda.',
+            )
+          : undefined,
         (async () => {
           if (!koaLepas) {
             bunyi('muncul')
@@ -587,11 +587,13 @@ export async function episode(p: Panggung) {
     ),
   ])
   catat('j')
+  p.fx.dataset.penutupHasil = ''
   await say(
     p,
     'selesai',
     'Siklus Krebs selesai. Buka lembar hasil untuk melihat delapan tahap dan membandingkan hasil satu putaran dengan hasil satu glukosa.',
   )
+  delete p.fx.dataset.penutupHasil
   usePemutar.setState({ bab: BAB.length, kalimat: '' })
   return useJawabanE3.getState().selesaikan()
 }

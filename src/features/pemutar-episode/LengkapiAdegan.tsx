@@ -40,7 +40,7 @@ function LengkapiAdegan() {
             type="button"
             className="pemutar-pilihan"
             aria-pressed={terpilih?.opsi === opsi && terpilih.indeks === i}
-            disabled={dijeda}
+            disabled={dijeda || !!lengkapi.memeriksa}
             onClick={() => {
               setTerpilih({ opsi, indeks: i })
               pilih(i)

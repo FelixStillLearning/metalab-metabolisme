@@ -1,6 +1,7 @@
 import { ucapkan } from '../../lib/narasi'
 import { usePemutar } from '../../stores/pemutar'
 import { kendali } from './mesin'
+import { usePengaturan } from '../../stores/pengaturan'
 
 // Petunjuk jawaban salah ditulis langsung ke gelembung (usePemutar.kalimat) tanpa ID narasi,
 // jadi rekamannya dicari dari teksnya. Teks di sini harus sama persis dengan teks di episode.
@@ -86,10 +87,21 @@ export function tulisNarasi(ubah: () => void) {
 // Petunjuk yang teksnya disusun dari data (mis. tabel E4) tidak bisa masuk PETUNJUK, jadi ID
 // rekamannya diberikan langsung saat kalimat ditulis.
 let idPetunjuk: string | null = null
+let pemutaranPetunjuk: Promise<void> | null = null
+
+export function tungguSuaraPetunjuk() {
+  const { suaraAktif, narasi, volume } = usePengaturan.getState()
+  return suaraAktif && narasi && volume > 0 ? pemutaranPetunjuk : null
+}
 export function tulisPetunjuk(id: string, ubah: () => void) {
   idPetunjuk = id
   try {
+    const sebelumnya = usePemutar.getState().kalimat
     ubah()
+    if (sebelumnya && usePemutar.getState().kalimat === sebelumnya) {
+      usePemutar.setState({ kalimat: '' })
+      usePemutar.setState({ kalimat: sebelumnya })
+    }
   } finally {
     idPetunjuk = null
   }
@@ -103,18 +115,25 @@ export function pantauPetunjuk() {
     if (narasiUtama) {
       suara?.abort()
       suara = null
+      pemutaranPetunjuk = null
       return
     }
     if (s.kalimat === lama.kalimat) return
     suara?.abort()
     suara = null
-    const id = idPetunjuk ?? PETUNJUK[s.kalimat]
+    pemutaranPetunjuk = null
+    const id = s.kalimat ? (idPetunjuk ?? PETUNJUK[s.kalimat]) : null
     if (!id || kendali.otomatis) return
     suara = new AbortController()
-    void ucapkan(id, s.kalimat, { signal: suara.signal })
+    const pemutaran = ucapkan(id, s.kalimat, { signal: suara.signal })
+    pemutaranPetunjuk = pemutaran
+    void pemutaran.then(() => {
+      if (pemutaranPetunjuk === pemutaran) pemutaranPetunjuk = null
+    })
   })
   return () => {
     lepas()
     suara?.abort()
+    pemutaranPetunjuk = null
   }
 }

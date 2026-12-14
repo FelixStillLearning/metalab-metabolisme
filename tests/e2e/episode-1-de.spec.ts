@@ -121,6 +121,15 @@ test('soal d: 2 NADH, 4 ATP, 2 H₂O, dan 2 asam piruvat 3 C', async ({ page }) 
     'Berapa ATP bersih yang dihasilkan glikolisis?',
     { timeout: 20000 },
   )
+  const maskot = page.locator('.pemutar-maskot')
+  await expect(maskot).toBeVisible()
+  await expect(page.locator('[data-objek="label-sitosol"]')).toBeHidden()
+  await expect(async () => {
+    const kartu = (await page.locator('.poe-card').boundingBox())!
+    const karakter = (await maskot.boundingBox())!
+    expect(bertumpuk(kartu, karakter)).toBe(false)
+  }).toPass()
+  await page.screenshot({ path: test.info().outputPath('tebak-atp-bersih.png') })
   await expect(page.locator('[data-carrier="NADH"]')).toHaveCount(2)
   for (const n of await page.locator('[data-carrier="NADH"]').all()) {
     await expect(n.locator('[data-electron]')).toHaveCount(2)

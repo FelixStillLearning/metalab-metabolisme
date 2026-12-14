@@ -323,6 +323,7 @@ async function poe(p: Panggung, k: PoeE2, amati: (pilihan: number) => Promise<vo
     right: 0,
     alasanBenar: 1,
     hasil: isi.hasil,
+    pose: '04-penasaran',
   })
   useJawabanE2.getState().catatPoe(k, { tebakan: pilihan.g, alasan: pilihan.r, penjelasan })
   useJawabanE2.getState().catat(k)
@@ -640,7 +641,9 @@ export async function episode(p: Panggung) {
   await say(p, 'pengertian', '04-penasaran')
   await mintaLengkapi(p.signal, 'Lengkapi pengertian dekarboksilasi oksidatif', POTONGAN, RUMPANG)
   useJawabanE2.getState().catat('g')
+  p.fx.dataset.penutupHasil = ''
   await say(p, 'selesai', '07-bangga')
+  delete p.fx.dataset.penutupHasil
   usePemutar.setState({ bab: BAB.length, kalimat: '' })
   return useJawabanE2.getState().selesaikan()
 }

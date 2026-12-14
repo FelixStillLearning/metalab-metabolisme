@@ -543,13 +543,13 @@
 
 .pemutar-progres {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  right: 1%;
+  bottom: 6px;
+  left: 1%;
   z-index: 3;
   display: flex;
   gap: 6px;
-  height: 8px;
+  height: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -557,15 +557,19 @@
 
 .pemutar-progres li {
   flex: 1;
-  background: url('../../assets/images/ui-progres.webp') center / 100% 100%;
+  border-radius: 5px;
+  background: #e5d9c2;
+  box-shadow: inset 0 -2px 0 #bcae96;
 }
 
 .pemutar-progres li[data-s='sekarang'] {
-  background-image: url('../../assets/images/ui-progres-sedang.webp');
+  background: #e9ad31;
+  box-shadow: inset 0 -2px 0 #b77917;
 }
 
 .pemutar-progres li[data-s='selesai'] {
-  background-image: url('../../assets/images/ui-progres-selesai.webp');
+  background: #24595c;
+  box-shadow: inset 0 -2px 0 #143b3c;
 }
 
 /* ---------- panel pengaturan ---------- */
