@@ -374,16 +374,17 @@
     display: none;
   }
 
-  /* Ikon kecil hanya di kartu utama yang penuh; ikon episode dan ikon lajur disembunyikan
-     karena tingginya tidak cukup */
+  /* Ikon tetap terlihat pada layar dengan tinggi terbatas. */
   .peta-materi .peta-ikon {
     width: 40px;
     height: 40px;
+    flex-shrink: 0;
   }
 
   .peta-materi .peta-episode .peta-ikon,
   .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-samping .peta-ikon {
-    display: none;
+    width: 40px;
+    height: 40px;
   }
 
   .peta-materi .peta-nomor {
