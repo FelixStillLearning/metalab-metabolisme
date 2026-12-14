@@ -20,12 +20,14 @@ import LengkapiAdegan from './LengkapiAdegan'
 import PilihanAdegan from './PilihanAdegan'
 import PoeAdegan, { HasilTebakan } from './PoeAdegan'
 import { pantauPetunjuk } from './suaraPetunjuk'
+import { siapkanAdegan } from './siapkanAdegan'
 import './pemutar-episode.css'
 
 export type Bab = { k: string; t: string; poe?: boolean }
 export type StatusBab = 'selesai' | 'sekarang' | ''
 
 type Props = {
+  nomorEpisode?: 0 | 1 | 2 | 3 | 4
   judul: string
   // Sampul hanya tampil bila tidak dimulai langsung
   label?: string
@@ -62,6 +64,7 @@ function layarPenuh() {
 }
 
 function PemutarEpisode({
+  nomorEpisode,
   judul,
   label,
   ringkasan,
@@ -73,6 +76,9 @@ function PemutarEpisode({
   children,
 }: Props) {
   const [mulai, setMulai] = useState(otomatis || langsung)
+  useEffect(() => {
+    if (nomorEpisode !== undefined) siapkanAdegan(nomorEpisode, mulai)
+  }, [nomorEpisode, mulai])
   const [panelBuka, setPanelBuka] = useState(false)
   const babSekarang = usePemutar((s) => s.bab)
   const dijeda = usePemutar((s) => s.dijeda)

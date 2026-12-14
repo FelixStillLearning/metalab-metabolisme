@@ -15,6 +15,19 @@ const REKAMAN = Object.fromEntries(
 
 const adaRekaman = (id: string) => id in REKAMAN
 
+let pembuka: { id: string; howl: Howl } | undefined
+
+export function siapkanNarasi(id: string) {
+  const { suaraAktif, narasi, volume } = usePengaturan.getState()
+  if (!suaraAktif || !narasi || volume === 0 || !adaRekaman(id) || pembuka?.id === id) return
+  pembuka?.howl.unload()
+  const howl = new Howl({ src: [REKAMAN[id]], format: ['mp3'] })
+  pembuka = { id, howl }
+  howl.once('loaderror', () => {
+    if (pembuka?.howl === howl) pembuka = undefined
+  })
+}
+
 let howlAktif: Howl | null = null
 
 export function ucapkan(id: string, _teks: string, opsi: { signal?: AbortSignal } = {}) {
@@ -30,7 +43,15 @@ export function ucapkan(id: string, _teks: string, opsi: { signal?: AbortSignal 
       signal?.removeEventListener('abort', berhenti)
       selesai()
     }
-    const howl = new Howl({ src: [REKAMAN[id]], format: ['mp3'], onend: akhir, onloaderror: akhir })
+    let howl: Howl
+    if (pembuka?.id === id) {
+      howl = pembuka.howl
+      pembuka = undefined
+      howl.once('end', akhir)
+      howl.once('loaderror', akhir)
+    } else {
+      howl = new Howl({ src: [REKAMAN[id]], format: ['mp3'], onend: akhir, onloaderror: akhir })
+    }
     const berhenti = () => {
       howl.stop()
       akhir()

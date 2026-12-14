@@ -1,19 +1,21 @@
+import { lazy, Suspense } from 'react'
 import { createHashRouter, Navigate } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import Episode1Glikolisis from '../episodes/episode-1-glikolisis/Episode1Glikolisis'
-import HasilEpisode1 from '../episodes/episode-1-glikolisis/HasilEpisode1'
-import PenutupEpisode1 from '../episodes/episode-1-glikolisis/PenutupEpisode1'
-import Episode0Pengantar from '../episodes/episode-0-pengantar/Episode0Pengantar'
-import HasilEpisode0 from '../episodes/episode-0-pengantar/HasilEpisode0'
-import Episode2Dekarboksilasi from '../episodes/episode-2-dekarboksilasi/Episode2Dekarboksilasi'
-import HasilEpisode2 from '../episodes/episode-2-dekarboksilasi/HasilEpisode2'
-import Episode3Krebs from '../episodes/episode-3-krebs/Episode3Krebs'
-import HasilEpisode3 from '../episodes/episode-3-krebs/HasilEpisode3'
-import Episode4TransporElektron from '../episodes/episode-4-transpor-elektron/Episode4TransporElektron'
-import HasilEpisode4 from '../episodes/episode-4-transpor-elektron/HasilEpisode4'
-import PenutupTahap from '../features/pemutar-episode/PenutupTahap'
 import Beranda from '../features/beranda/Beranda'
 import PetaMateri from '../features/peta-materi/PetaMateri'
+
+const Episode1Glikolisis = lazy(() => import('../episodes/episode-1-glikolisis/Episode1Glikolisis'))
+const HasilEpisode1 = lazy(() => import('../episodes/episode-1-glikolisis/HasilEpisode1'))
+const PenutupEpisode1 = lazy(() => import('../episodes/episode-1-glikolisis/PenutupEpisode1'))
+const Episode0Pengantar = lazy(() => import('../episodes/episode-0-pengantar/Episode0Pengantar'))
+const HasilEpisode0 = lazy(() => import('../episodes/episode-0-pengantar/HasilEpisode0'))
+const Episode2Dekarboksilasi = lazy(() => import('../episodes/episode-2-dekarboksilasi/Episode2Dekarboksilasi'))
+const HasilEpisode2 = lazy(() => import('../episodes/episode-2-dekarboksilasi/HasilEpisode2'))
+const Episode3Krebs = lazy(() => import('../episodes/episode-3-krebs/Episode3Krebs'))
+const HasilEpisode3 = lazy(() => import('../episodes/episode-3-krebs/HasilEpisode3'))
+const Episode4TransporElektron = lazy(() => import('../episodes/episode-4-transpor-elektron/Episode4TransporElektron'))
+const HasilEpisode4 = lazy(() => import('../episodes/episode-4-transpor-elektron/HasilEpisode4'))
+const PenutupTahap = lazy(() => import('../features/pemutar-episode/PenutupTahap'))
 
 // Mode hash agar setiap rute tetap bisa dibuka langsung di GitHub Pages
 const router = createHashRouter([
@@ -37,7 +39,11 @@ const router = createHashRouter([
 ])
 
 function App() {
-  return <RouterProvider router={router} />
+  return (
+    <Suspense fallback={<p role="status" className="p-6">Memuat materi...</p>}>
+      <RouterProvider router={router} />
+    </Suspense>
+  )
 }
 
 export default App

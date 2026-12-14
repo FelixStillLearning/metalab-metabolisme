@@ -37,6 +37,7 @@ function Episode1Glikolisis() {
   return (
     <div className="episode-1">
       <PemutarEpisode
+        nomorEpisode={1}
         judul="Glikolisis"
         label="Episode 1"
         ringkasan="Ikuti perjalanan glukosa di dalam sel. Amati prosesnya dan jawab pertanyaan untuk mengetahui bagaimana energi terbentuk."

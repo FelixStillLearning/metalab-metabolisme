@@ -19,6 +19,7 @@ export default function Episode0Pengantar() {
   return (
     <div className="episode-0">
       <PemutarEpisode
+        nomorEpisode={0}
         judul="Pengantar metabolisme"
         label="Episode 0"
         ringkasan="Amati bagaimana sel menyusun dan menguraikan senyawa. Bandingkan bahan, energi, tempat, oksigen, serta hasilnya."
