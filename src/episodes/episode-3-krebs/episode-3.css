@@ -1,6 +1,6 @@
 .episode-3 .tok-zat {
   width: max(100px, 9cqw);
-  min-height: 44px;
+  min-height: max(60px, 48px / var(--skala, 1));
   color: var(--color-ink);
   font: 700 max(14px, 1.3cqw) / 1.15 var(--font-body);
 }
@@ -238,4 +238,10 @@
 .episode-3 .pemutar-sasaran {
   min-width: 44px;
   min-height: 44px;
+}
+
+.episode-3 .pemutar-panggung:has([data-roda-jawaban]) .pemutar-opsi .pemutar-sasaran {
+  border-radius: 50%;
+  min-width: 0;
+  min-height: 0;
 }
