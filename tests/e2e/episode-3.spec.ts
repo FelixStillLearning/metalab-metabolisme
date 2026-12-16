@@ -154,9 +154,27 @@ test('E3 lengkap: delapan tahap, dua POE, zat, hasil/cetak dan replay terpisah',
   await expect(page.locator('#poe-tebak-judul')).toHaveText(POE['i·2'].judul)
   await expect(page.locator('[data-roda-jawaban]')).toHaveCount(0)
   await page.screenshot({ path: info.outputPath('roda-bersih.png') })
+  // Catat subtitle sejak awal tiap putaran, sebelum hasil panen ditampilkan.
+  await page.evaluate(() => {
+    const awal: string[] = []
+    const pengamat = new MutationObserver(() => {
+      const judul = document.querySelector('[data-objek="putaran-panen"]')?.textContent
+      if (judul !== `Putaran ${awal.length + 1} · tahap 1`) return
+      awal.push(document.querySelector('[data-gelembung]')?.textContent ?? '')
+      if (awal.length === 2) pengamat.disconnect()
+    })
+    pengamat.observe(document.querySelector('[data-panggung]')!, { childList: true, subtree: true })
+    Object.assign(window, { awalPutaran: awal })
+  })
   await tebak(page, 'i·2', 2, true)
   await expect(page.locator('[data-putaran="1"]')).toContainText('3 NADH', { timeout: 15000 })
   await expect(page.locator('[data-putaran="2"]')).toContainText('6 NADH', { timeout: 15000 })
+  expect(
+    await page.evaluate(() => (window as unknown as { awalPutaran: string[] }).awalPutaran),
+  ).toEqual([
+    expect.stringContaining('Satu asetil KoA telah masuk'),
+    expect.stringContaining('Asetil KoA kedua'),
+  ])
   const judulPanen = (await page.locator('[data-objek="judul-panen"]').boundingBox())!
   const nomorPutaran = (await page.locator('[data-objek="putaran-panen"]').boundingBox())!
   expect(judulPanen.y + judulPanen.height).toBeLessThan(nomorPutaran.y)
