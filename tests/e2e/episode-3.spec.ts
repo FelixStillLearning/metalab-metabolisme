@@ -354,6 +354,10 @@ test('E3 komik: enam atom yang sama bergabung, model tetap terlihat dan CO₂ te
       attributes: true,
     })
   })
+  const oksigen = page.getByRole('button', { name: 'O₂', exact: true })
+  await expect(oksigen).toBeVisible()
+  const asetil = (await page.locator('[data-objek="asetil-bergabung"]').boundingBox())!
+  expect(asetil.y + asetil.height).toBeLessThan((await oksigen.boundingBox())!.y)
   await page.getByRole('button', { name: 'Oksaloasetat (4 C)', exact: true }).click()
   await expect(page.getByRole('button', { name: '8 tahap', exact: true })).toBeVisible({
     timeout: 15000,
