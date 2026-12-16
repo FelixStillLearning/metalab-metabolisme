@@ -45,10 +45,14 @@ export const PETUNJUK: Record<string, string> = {
   'NAD⁺ menerima elektron. Pengikat gugus asetil memiliki empat karbon.': 'e3-salah-nad',
   'Ikuti delapan reaksi terpisah dari sitrat sampai oksaloasetat terbentuk kembali.':
     'e3-petunjuk-reaksi',
-  'Air ditambahkan saat sitrat terbentuk dan saat fumarat menjadi malat.': 'e3-salah-zat-d',
-  'ATP (GTP) terbentuk saat suksinil KoA menjadi suksinat, pada tahap 5.': 'e3-salah-zat-e',
-  'NAD⁺ menerima elektron pada tahap 3, 4, dan 8. Tahap 6 memakai FAD.': 'e3-salah-zat-f',
-  'FAD menerima elektron saat suksinat menjadi fumarat, pada tahap 6.': 'e3-salah-zat-g',
+  'Belum tepat. Coba perhatikan kembali reaksi yang membutuhkan penambahan air dalam siklus Krebs.':
+    'e3-salah-zat-d',
+  'Belum tepat. Coba ingat kembali tahap ketika koenzim A dilepaskan dari suksinil koenzim A.':
+    'e3-salah-zat-e',
+  'Belum tepat. Perhatikan kembali tahap ketika NAD⁺ menerima elektron dan membentuk NADH.':
+    'e3-salah-zat-f',
+  'Belum tepat. Coba cari tahap ketika FAD menerima elektron dan berubah menjadi FADH₂.':
+    'e3-salah-zat-g',
   'O₂ diperlukan pada transpor elektron untuk regenerasi pembawa; tidak dikonsumsi langsung di siklus.':
     'e3-salah-aerob',
   'Piruvat diubah menjadi asetil KoA pada dekarboksilasi oksidatif.': 'e3-salah-asetil',

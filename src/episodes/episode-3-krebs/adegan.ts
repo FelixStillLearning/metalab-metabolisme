@@ -463,7 +463,7 @@ async function tempatkan(p: Panggung, roda: Roda) {
         indeks: TAHAP.flatMap((_, i) =>
           (z.tahap as readonly number[]).includes(i + 1) ? [] : [i],
         ),
-        salah: () => pesan(z.pesan),
+        salah: () => pesan(z.petunjuk),
       },
       { teks: `Seret ${z.nama} ke tahap`, gambar: href, posisi: [1100, 400], ukuran: [180, 90] },
     )
