@@ -460,6 +460,34 @@
   }
 }
 
+.pemutar-jeda {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: rgb(5 25 30 / 16%);
+  backdrop-filter: blur(3px);
+}
+
+.pemutar-jeda button {
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 7vw, 96px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 50%;
+  color: white;
+  background: rgb(9 28 31 / 78%);
+  cursor: pointer;
+}
+
+.pemutar-jeda svg {
+  width: 48%;
+  height: 48%;
+}
+
 /* ---------- bilah atas ---------- */
 
 .pemutar-bilah {
