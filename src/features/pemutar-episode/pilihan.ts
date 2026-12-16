@@ -2,7 +2,7 @@ import { bunyi } from '../../lib/suara'
 import { usePemutar, type SoalPilihan } from '../../stores/pemutar'
 import { kendali } from './mesin'
 import { acak } from './acak'
-import { tungguPenjelasan } from './tungguPenjelasan'
+import { tungguPenjelasan, tungguUmpanBalik } from './tungguPenjelasan'
 import { tungguSuaraPetunjuk } from './suaraPetunjuk'
 
 export function mintaPilihan(
@@ -98,6 +98,7 @@ export async function mintaKetukSemua(
   }
   return new Promise<void>((selesai, gagal) => {
     let sisa = sasaran.filter((_, i) => bukanPengecoh(i)).length
+    let petunjukTerakhir = ''
     let sibuk = false
     let aktif = true
     const bersih = () => {
@@ -131,11 +132,20 @@ export async function mintaKetukSemua(
         }))
         bunyi('belum-tepat')
         try {
+          const sebelumnya = usePemutar.getState().kalimat
           const balasan = pengecoh!.salah(index)
+          const { kalimat } = usePemutar.getState()
           const suara = tungguSuaraPetunjuk()
-          if (balasan || suara) await Promise.all([balasan, suara])
-          else if (usePemutar.getState().kalimat)
-            await tungguPenjelasan(usePemutar.getState().kalimat, signal)
+          // Nomor berbeda bisa memberi petunjuk yang sama, misalnya pada roda Krebs.
+          const berulang = kalimat && kalimat === sebelumnya && kalimat === petunjukTerakhir
+          petunjukTerakhir = kalimat
+          if (berulang && !suara) {
+            usePemutar.setState((s) => ({
+              pilihan: s.pilihan && { ...s.pilihan, salahBerulang: index },
+            }))
+            await Promise.all([balasan, tungguUmpanBalik(500, signal)])
+          } else if (balasan || suara) await Promise.all([balasan, suara])
+          else if (kalimat) await tungguPenjelasan(kalimat, signal)
         } catch (e) {
           bersih()
           return gagal(e)
@@ -143,7 +153,7 @@ export async function mintaKetukSemua(
           sibuk = false
           if (aktif)
             usePemutar.setState((s) => ({
-              pilihan: s.pilihan && { ...s.pilihan, memeriksa: false },
+              pilihan: s.pilihan && { ...s.pilihan, memeriksa: false, salahBerulang: undefined },
             }))
         }
         return

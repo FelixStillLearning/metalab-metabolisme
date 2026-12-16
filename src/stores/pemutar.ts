@@ -18,6 +18,7 @@ export type SoalPilihan = {
   // Kotak tujuan (tengah dan ukuran, satuan adegan): opsi kartu juga bisa diseret ke sini
   tujuan?: { posisi: [number, number]; ukuran: [number, number] }
   memeriksa?: boolean
+  salahBerulang?: number
   pesan?: string
   // posisi dan ukuran dalam satuan adegan 1600x900; selesai = sasaran ketuk-semua yang sudah diketuk
   opsi: {
