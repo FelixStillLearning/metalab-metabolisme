@@ -41,16 +41,6 @@
 .episode-4 .poe-steps {
   top: 5%;
 }
-.episode-4 .poe-card-explain {
-  left: auto;
-  right: 2%;
-  top: 24%;
-  bottom: auto;
-  width: 36%;
-  max-height: 64%;
-  transform: none;
-  overflow-y: auto;
-}
 .e4-tujuan {
   position: absolute;
   inset: 0;
@@ -185,12 +175,6 @@
   }
   .episode-4 .poe-card {
     width: 39%;
-  }
-  .episode-4 .poe-card-explain {
-    right: 1%;
-    top: 12%;
-    width: 41%;
-    max-height: 87%;
   }
   .episode-4 .tok-zat {
     width: 64px;

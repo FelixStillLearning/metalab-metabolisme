@@ -1144,6 +1144,12 @@
   overscroll-behavior: contain;
 }
 
+:is(.episode-3, .episode-4) .card.poe-card-explain {
+  top: 17%;
+  max-height: 76%;
+  gap: 8px;
+}
+
 /* Pasang tekstur setelah border agar shorthand border tidak mereset border-image. */
 .card.poe-card,
 .card.poe-card-explain {
