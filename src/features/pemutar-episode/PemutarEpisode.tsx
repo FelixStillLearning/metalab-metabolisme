@@ -1,5 +1,6 @@
+import { Dialog } from '@base-ui/react/dialog'
 import { gsap } from 'gsap'
-import { ArrowLeft, Maximize, Pause, Play, Settings } from 'lucide-react'
+import { ArrowLeft, LogOut, Maximize, Pause, Play, Settings } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useReducedMotion } from 'motion/react'
 import { Link } from 'react-router'
@@ -79,6 +80,8 @@ function PemutarEpisode({
   useEffect(() => {
     if (nomorEpisode !== undefined) siapkanAdegan(nomorEpisode, mulai)
   }, [nomorEpisode, mulai])
+  const keluar = useRef(false)
+  const lanjutSetelahBatal = useRef(false)
   const [panelBuka, setPanelBuka] = useState(false)
   const babSekarang = usePemutar((s) => s.bab)
   const dijeda = usePemutar((s) => s.dijeda)
@@ -169,6 +172,7 @@ function PemutarEpisode({
 
   useEffect(() => {
     const tekan = (e: KeyboardEvent) => {
+      if (keluar.current) return
       if (e.key === 'Escape') {
         if (panelBuka) aturPanel(false)
         return
@@ -344,6 +348,49 @@ function PemutarEpisode({
         >
           <Settings aria-hidden="true" />
         </button>
+
+        {mulai && (
+          <Dialog.Root
+            onOpenChange={(buka) => {
+              keluar.current = buka
+              if (buka) {
+                lanjutSetelahBatal.current = !usePemutar.getState().dijeda
+                aturJeda(true)
+              } else if (lanjutSetelahBatal.current) aturJeda(false)
+            }}
+          >
+            <Dialog.Trigger
+              className="pemutar-ib"
+              aria-label="Keluar dari episode"
+              title="Keluar ke peta materi"
+            >
+              <LogOut aria-hidden="true" />
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Backdrop className="siswa-latar" />
+              <Dialog.Popup className="siswa-dialog">
+                <Dialog.Title>Keluar ke peta materi?</Dialog.Title>
+                <Dialog.Description>
+                  {langsung || otomatis
+                    ? 'Hasil belajar yang sudah tersimpan tetap tersedia.'
+                    : 'Jika kamu kembali, episode ini akan dimulai dari awal. Hasil episode yang sudah selesai tetap tersimpan.'}
+                </Dialog.Description>
+                <div className="siswa-aksi">
+                  <Dialog.Close className="siswa-batal">Batal</Dialog.Close>
+                  <Link
+                    to="/peta-materi"
+                    className="tombol-utama inline-flex items-center px-4 py-2 font-bold"
+                    onClick={() => {
+                      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {})
+                    }}
+                  >
+                    Keluar
+                  </Link>
+                </div>
+              </Dialog.Popup>
+            </Dialog.Portal>
+          </Dialog.Root>
+        )}
       </div>
 
       <ol className="pemutar-progres" aria-hidden="true">

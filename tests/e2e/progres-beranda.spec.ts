@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('lanjut, batal, dan mulai ulang semua episode dari beranda', async ({ page }) => {
+test('batal dan mulai ulang semua episode dari peta materi', async ({ page }) => {
   await page.goto('/')
   const tombol = (name: string) => page.getByRole('button', { name, exact: true })
   await expect(tombol('Mulai belajar')).toBeVisible()
@@ -15,11 +15,9 @@ test('lanjut, batal, dan mulai ulang semua episode dari beranda', async ({ page 
     return waktu
   })
   await page.reload()
-  await expect(tombol('Lanjutkan belajar')).toBeInViewport()
+  await expect(tombol('Mulai belajar')).toBeVisible()
+  await page.goto('/#/peta-materi')
   await expect(tombol('Mulai dari awal')).toBeInViewport({ ratio: 1 })
-  await tombol('Lanjutkan belajar').click()
-  await expect(page).toHaveURL(/#\/peta-materi$/)
-  await page.getByRole('link', { name: 'Beranda', exact: true }).click()
   await tombol('Mulai dari awal').click()
   await tombol('Batal').click()
   await expect(page.getByRole('dialog')).toBeHidden()
@@ -30,6 +28,8 @@ test('lanjut, batal, dan mulai ulang semua episode dari beranda', async ({ page 
   await tombol('Mulai dari awal').click()
   await page.getByRole('dialog').getByRole('button', { name: 'Mulai dari awal' }).click()
   await expect(page).toHaveURL(/#\/peta-materi$/)
+  await expect(tombol('Mulai dari awal')).toBeDisabled()
+  await expect(page.getByText('0 dari 5 episode selesai')).toBeVisible()
   const data = await page.evaluate(() => ({ ...localStorage }))
   expect(Object.keys(data).filter((k) => k.startsWith('metalab-jawaban'))).toEqual([])
   expect(Number(data['metalab-mulai-progres'])).toBeGreaterThan(mulai)
@@ -42,4 +42,28 @@ test('lanjut, batal, dan mulai ulang semua episode dari beranda', async ({ page 
   await expect(tombol('Mulai belajar')).toBeVisible()
   await page.reload()
   await expect(tombol('Mulai dari awal')).toHaveCount(0)
+})
+
+test('mode tenang tersimpan di beranda dan peta', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Atur volume' }).click()
+  await page.getByRole('switch', { name: /Mode tenang/ }).check()
+  await expect(page.locator('main')).toHaveAttribute('data-tenang', 'true')
+  await page.goto('/#/peta-materi')
+  await page.reload()
+  await expect(page.locator('main')).toHaveAttribute('data-tenang', 'true')
+  await page.getByRole('button', { name: 'Atur volume' }).click()
+  await expect(page.getByRole('switch', { name: /Mode tenang/ })).toBeChecked()
+})
+test('batal keluar dan kembali ke peta', async ({ page }, info) => {
+  test.skip(info.project.name === 'hp-tegak', 'Episode dimainkan mendatar')
+  await page.goto('/#/episode/1')
+  await page.getByRole('button', { name: 'Mulai episode' }).click()
+  const keluar = page.getByRole('button', { name: 'Keluar dari episode' })
+  await keluar.click()
+  await page.getByRole('button', { name: 'Batal' }).click()
+  await expect(page.getByRole('button', { name: 'Jeda (spasi)' })).toBeVisible()
+  await keluar.click()
+  await page.getByRole('link', { name: 'Keluar', exact: true }).click()
+  await expect(page).toHaveURL(/peta-materi$/)
 })
