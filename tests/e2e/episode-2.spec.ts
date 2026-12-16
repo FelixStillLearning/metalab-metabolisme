@@ -39,6 +39,9 @@ async function tebak(page: Page, k: 'c' | 'b·2', i: number, drag = false) {
 }
 async function jelaskan(page: Page, k: 'c' | 'b·2') {
   await expect(page.locator('#poe-explain-judul')).toBeVisible({ timeout: 25000 })
+  await expect(page.locator('.pemutar-latar')).toHaveCSS('opacity', '1')
+  await expect(page.locator('.pemutar-latar')).not.toHaveCSS('background-image', 'none')
+  await expect(page.locator('[data-panggung] > svg')).toHaveCSS('opacity', '0')
   await expect(page.locator('[data-carbon]')).toHaveCount(6)
   await page.getByRole('button', { name: POE[k].alasan[1], exact: true }).click()
   await page.getByRole('button', { name: 'Lanjutkan video', exact: true }).click()
