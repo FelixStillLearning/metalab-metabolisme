@@ -3,6 +3,7 @@ import { JAWABAN, POE, RUMPANG, ZAT, type PoeE3 } from '../../src/episodes/episo
 
 async function mulai(page: Page) {
   await page.addInitScript(() => {
+    performance.setResourceTimingBufferSize(2000)
     if (sessionStorage.getItem('e3-siap')) return
     sessionStorage.setItem('e3-siap', '1')
     localStorage.setItem(
@@ -45,18 +46,10 @@ async function jelaskan(page: Page, k: PoeE3) {
 }
 async function tempatkan(page: Page) {
   for (const z of ZAT) {
-    if (z.nama === 'ATP') {
-      await page.getByRole('button', { name: 'Seret ATP ke tahap', exact: true }).waitFor()
-      const roda = (await page.locator('[data-objek="roda-krebs"]').boundingBox())!
-      for (const marker of await page.locator('[data-penanda-tahap]').all()) {
-        const box = (await marker.boundingBox())!
-        const cx = roda.x + roda.width / 2
-        const cy = roda.y + roda.height / 2
-        const distance = Math.hypot(box.x + box.width / 2 - cx, box.y + box.height / 2 - cy)
-        expect(distance / roda.width).toBeCloseTo(215 / 320, 1)
-      }
-    }
     await page.getByRole('button', { name: `Seret ${z.nama} ke tahap`, exact: true }).waitFor()
+    const progres = page.locator('[data-progres-zat]')
+    await expect(progres).toHaveText(`Ditemukan 0 dari ${z.tahap.length}`)
+    await expect(page.locator('[data-model-tahap]')).toHaveCount(0)
     // Area seret berada tepat di atas gambar zat yang terlihat
     const pegangan = (await page
       .getByRole('button', { name: `Seret ${z.nama} ke tahap`, exact: true })
@@ -70,6 +63,7 @@ async function tempatkan(page: Page) {
     await expect(page.locator('[data-gelembung]')).toContainText(z.pesan)
     for (const n of z.tahap) {
       const b = page.getByRole('button', { name: `${z.nama} ke tahap ${n}`, exact: true })
+      await expect(b).toBeEnabled()
       const r = (await b.boundingBox())!
       expect(r.height).toBeGreaterThanOrEqual(44)
       expect(r.width).toBeGreaterThanOrEqual(44)
@@ -81,6 +75,9 @@ async function tempatkan(page: Page) {
       await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2, { steps: 10 })
       await page.mouse.up()
       await expect(b).toHaveCount(0)
+      const jumlah = z.tahap.findIndex((tahap) => tahap === n) + 1
+      if (jumlah < z.tahap.length)
+        await expect(progres).toHaveText(`Ditemukan ${jumlah} dari ${z.tahap.length}`)
     }
   }
 }
@@ -128,6 +125,8 @@ test('E3 lengkap: delapan tahap, dua POE, zat, hasil/cetak dan replay terpisah',
     )
   })
   await tebak(page, 'i·1', 0)
+  await page.locator('[data-hasil="ATP"][data-tahap="5"]').waitFor({ timeout: 25000 })
+  await page.screenshot({ path: info.outputPath('tahap-lima.png') })
   await expect(page.locator('#poe-explain-judul')).toBeVisible({ timeout: 30000 })
   await expect(page.locator('[data-molecule="Oksaloasetat"] [data-carbon]')).toHaveCount(4)
   await expect(page.locator('[data-model-tahap]')).toHaveCount(8)
@@ -146,7 +145,7 @@ test('E3 lengkap: delapan tahap, dua POE, zat, hasil/cetak dan replay terpisah',
   await jelaskan(page, 'i·1')
   await tempatkan(page)
   await expect(page.locator('#poe-tebak-judul')).toHaveText(POE['i·2'].judul)
-  await expect(page.locator('[data-penanda-tahap]')).toHaveCount(0)
+  await expect(page.locator('[data-roda-jawaban]')).toHaveCount(0)
   await page.screenshot({ path: info.outputPath('roda-bersih.png') })
   await tebak(page, 'i·2', 2, true)
   await expect(page.locator('[data-putaran="1"]')).toContainText('3 NADH', { timeout: 15000 })

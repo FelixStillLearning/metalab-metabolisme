@@ -24,6 +24,7 @@ import {
   wait,
   type Panggung,
   skalaPanelZoom,
+  teks,
 } from '../../features/pemutar-episode/mesin'
 import { mintaKetukSemua, mintaPilihan } from '../../features/pemutar-episode/pilihan'
 import {
@@ -48,7 +49,10 @@ import {
   RODA,
   gambar,
   lepasCo2,
-  posisi,
+  posisiKetuk,
+  pusatZat,
+  kartuKrebs,
+  rodaJawaban,
   rangka,
   rodaKrebs,
   type Rangka,
@@ -316,18 +320,19 @@ async function pembawa(p: Panggung, tahap: number, hasil: 'NADH' | 'FADH₂' | '
   g.dataset.tahap = String(tahap)
   bunyi(hasil === 'ATP' ? 'atp' : 'tempel')
   burstBehind(p, g, 140)
-  await comic(p, hasil === 'ATP' ? 'TING!' : 'ZAP!', 1280, 650, 'var(--color-paper)')
-  label(g, 0, 60, hasil, 22)
+  await comic(p, hasil === 'ATP' ? 'TING!' : 'ZAP!', 1230, 345, 'var(--color-paper)')
   return g
 }
 
 async function putar(p: Panggung, roda: Roda) {
   let m: Rangka | null = null
-  const labelPutaran = label(p.fx, 1100, 170, 'SATU PUTARAN · SATU ASETIL KoA', 24)
-  const tahapJudul = label(p.fx, 1100, 250, '4 · α-ketoglutarat', 26)
+  const kartu = kartuKrebs(p.world, 910, 135, 620, 580, '#f1c8ac')
+  const labelPutaran = teks(kartu, 1220, 192, '', 24, 'var(--color-ink)')
+  const tahapJudul = teks(kartu, 1220, 250, '', 36, 'var(--color-ink)')
   for (const [i, t] of TAHAP.entries()) {
     await roda.aktif(i)
-    tahapJudul.querySelector('text')!.textContent = `${i + 1} · ${t.nama}`
+    labelPutaran.textContent = `SATU ASETIL KoA  ·  TAHAP ${i + 1}/8`
+    tahapJudul.textContent = t.nama
     if (!m) {
       m = rangka(p, 6, t.nama, 1050, 410)
       m.judul.style.display = 'none'
@@ -425,17 +430,24 @@ async function putar(p: Panggung, roda: Roda) {
     'karbon-total',
     'Satu putaran: dua karbon masuk, dua karbon keluar sebagai CO₂. Oksaloasetat empat karbon terbentuk kembali. Model ini menghitung jumlah karbon, bukan melacak asal setiap atom CO₂.',
   )
-  labelPutaran.remove()
-  tahapJudul.remove()
+  kartu.remove()
   return m!
 }
 async function tempatkan(p: Panggung, roda: Roda) {
+  roda.g.style.display = 'none'
+  const kuis = rodaJawaban(p)
   for (const z of ZAT) {
     bab(z.k)
+    kuis.angka.forEach((tandai) => tandai(false))
+    kuis.judul.textContent = z.k === 'd' ? 'Kapan air ditambahkan?' : `Kapan ${z.nama} terbentuk?`
+    let jumlah = 0
+    const perbarui = () => {
+      kuis.progres.textContent = `Ditemukan ${jumlah} dari ${z.tahap.length}`
+    }
+    perbarui()
     const href = { 'H₂O': h2o, ATP: atp, NADH: nadh, 'FADH₂': fadh2 }[z.nama]
-    const token = gambar(p.fx, href, 1100, 400, 180, 90)
+    const token = gambar(p.fx, href, ...pusatZat, 200, 110)
     token.dataset.objek = 'zat'
-    label(token, 0, 75, z.nama, 26)
     await say(
       p,
       `zat-${z.k}`,
@@ -446,17 +458,17 @@ async function tempatkan(p: Panggung, roda: Roda) {
       `Seret ${z.nama} ke nomor tahap, atau ketuk nomor tahapnya.`,
       TAHAP.map((_, i) => ({
         teks: `${z.nama} ke tahap ${i + 1}`,
-        posisi: posisi(i),
-        ukuran: [78, 78],
+        posisi: posisiKetuk(i),
+        ukuran: [132, 132],
       })),
       async (i) => {
-        await roda.aktif(i)
-        const g = gambar(p.fx, href, 1100, 400, 100, 50)
-        g.dataset.penandaTahap = String(i + 1)
-        const [x, y] = posisi(i)
+        const g = gambar(p.fx, href, ...pusatZat, 100, 50)
+        const [x, y] = posisiKetuk(i)
         await arc(g, x, y, 90, 650)
-        const [tx, ty] = posisiSamping(i)
-        await to(g, { x: tx, y: ty }, 650)
+        g.remove()
+        kuis.angka[i](true)
+        jumlah++
+        perbarui()
         bunyi('tempel')
       },
       {
@@ -465,12 +477,14 @@ async function tempatkan(p: Panggung, roda: Roda) {
         ),
         salah: () => pesan(z.pesan),
       },
-      { teks: `Seret ${z.nama} ke tahap`, gambar: href, posisi: [1100, 400], ukuran: [180, 90] },
+      { teks: `Seret ${z.nama} ke tahap`, gambar: href, posisi: pusatZat, ukuran: [200, 110] },
     )
     catat(z.k)
     await say(p, `zat-${z.k}-selesai`, z.pesan)
     token.remove()
   }
+  kuis.g.remove()
+  roda.g.style.display = ''
 }
 async function duaPutaran(p: Panggung, roda: Roda) {
   const judul = label(p.fx, 1100, 170, 'Per 1 glukosa · 2 asetil KoA', 28)
@@ -569,9 +583,6 @@ export async function episode(p: Panggung) {
     .querySelectorAll('[data-model-tahap], [data-nama-tahap], [data-garis-tahap]')
     .forEach((g) => g.remove())
   await tempatkan(p, roda)
-  const penanda = [...p.fx.querySelectorAll('[data-penanda-tahap]')]
-  await Promise.all(penanda.map((g) => to(g as Parameters<typeof to>[0], { o: 0 }, 400)))
-  penanda.forEach((g) => g.remove())
   await poe(p, 'i·2', () => duaPutaran(p, roda))
   p.world.replaceChildren()
   p.fx.replaceChildren()

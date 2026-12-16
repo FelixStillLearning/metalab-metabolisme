@@ -8,7 +8,8 @@ import {
   strip,
   type Titik,
 } from '../../features/pemutar-episode/kertas'
-import { hide, obj, to, type Panggung } from '../../features/pemutar-episode/mesin'
+import { hide, obj, teks, to, type Panggung } from '../../features/pemutar-episode/mesin'
+import { TAHAP } from './isi'
 
 export function label(parent: Element, x: number, y: number, value: string, size = 22) {
   const g = labelKertas(parent, x, y, value, size)
@@ -16,10 +17,10 @@ export function label(parent: Element, x: number, y: number, value: string, size
   return g
 }
 // Pusat dan skala roda siklus Krebs; nomor tahap, model samping, dan sasaran ketuk ikut ini
-export const RODA = { x: 560, y: 440, s: 1.15 }
-export const posisi = (i: number): [number, number] => {
+export const RODA = { x: 560, y: 440, s: 1.28 }
+export const posisi = (i: number, radius = 120 * RODA.s): [number, number] => {
   const a = -Math.PI / 2 + (i * Math.PI) / 4
-  return [RODA.x + Math.cos(a) * 120 * RODA.s, RODA.y + Math.sin(a) * 120 * RODA.s]
+  return [RODA.x + Math.cos(a) * radius, RODA.y + Math.sin(a) * radius]
 }
 export const posisiSamping = (i: number): [number, number] => {
   const a = -Math.PI / 2 + (i * Math.PI) / 4
@@ -54,7 +55,8 @@ export function rodaKrebs(p: Panggung) {
   el('image', { href: roda, x: -r, y: -r, width: 2 * r, height: 2 * r }, g)
   const penanda = hide(obj(0, -75 * RODA.s, g))
   penanda.dataset.objek = 'penanda-roda'
-  el('circle', { r: 9, fill: '#ed8877', stroke: 'var(--color-ink)', 'stroke-width': 2 }, penanda)
+  el('circle', { r: 37, fill: '#f3bc43', stroke: 'var(--color-ink)', 'stroke-width': 4 }, penanda)
+  const nomor = teks(penanda, 0, 16, '', 46, 'var(--color-ink)')
   return {
     g,
     aktif: (i: number) => {
@@ -62,10 +64,64 @@ export function rodaKrebs(p: Panggung) {
       p.world.querySelectorAll<SVGElement>('[data-garis-tahap]').forEach((garis) => {
         garis.dataset.aktif = String(garis.dataset.garisTahap === String(i + 1))
       })
-      const a = -Math.PI / 2 + (i * Math.PI) / 4
-      return to(penanda, { x: Math.cos(a) * 75 * RODA.s, y: Math.sin(a) * 75 * RODA.s, o: 1 }, 350)
+      const [x, y] = posisi(i)
+      nomor.textContent = String(i + 1)
+      return to(penanda, { x: x - RODA.x, y: y - RODA.y, o: 1 }, 350)
     },
   }
+}
+
+const tinta = 'var(--color-ink)'
+export function kartuKrebs(
+  parent: Element,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  fill = 'var(--color-paper)',
+) {
+  const g = el('g', {}, parent)
+  el('rect', { x: x + 4, y: y + 7, width: w, height: h, rx: 28, fill: tinta, opacity: 0.28 }, g)
+  el('rect', { x, y, width: w, height: h, rx: 28, fill }, g)
+  return g
+}
+
+export const posisiKetuk = (i: number) => posisi(i, 190)
+export const pusatZat: [number, number] = [1270, 400]
+
+export function rodaJawaban(p: Panggung) {
+  const g = el('g', { 'data-roda-jawaban': '' }, p.fx)
+  el(
+    'circle',
+    { cx: RODA.x, cy: RODA.y, r: 190, fill: 'none', stroke: '#24665e', 'stroke-width': 24 },
+    g,
+  )
+  const angka = TAHAP.map(({ nama }, i) => {
+    const [x, y] = posisiKetuk(i)
+    // Nama panjang di kanan perlu ruang tambahan di antara nomor dan kartu.
+    const [lx, ly] = posisi(i, i === 2 ? 360 : i === 6 ? 320 : i % 2 ? 310 : 280)
+    label(g, i === 5 ? x : lx, ly, nama, 23)
+    const bulat = el(
+      'circle',
+      { cx: x, cy: y, r: 56, fill: 'var(--color-paper)', stroke: tinta, 'stroke-width': 4 },
+      g,
+    )
+    teks(g, x, y + 19, String(i + 1), 55, tinta)
+    const cek = el('g', { transform: `translate(${x + 40} ${y - 40})` }, g)
+    el('circle', { r: 22, fill: '#176052' }, cek)
+    el('path', { d: 'M-11 0 L-3 9 L12 -9', stroke: 'white', fill: 'none', 'stroke-width': 6 }, cek)
+    return (benar: boolean) => {
+      bulat.setAttribute('fill', benar ? '#a6e0bc' : 'var(--color-paper)')
+      cek.style.display = benar ? '' : 'none'
+    }
+  })
+  const [cx] = pusatZat
+  const kartu = kartuKrebs(g, cx - 230, 235, 460, 400)
+  const judul = teks(kartu, cx, 308, '', 30, tinta)
+  teks(kartu, cx, 492, 'Ketuk nomor pada roda', 28, tinta)
+  const progres = teks(kartu, cx, 573, '', 32, '#196052')
+  progres.dataset.progresZat = ''
+  return { g, angka, judul, progres }
 }
 export function simpanTahap(
   p: Panggung,
