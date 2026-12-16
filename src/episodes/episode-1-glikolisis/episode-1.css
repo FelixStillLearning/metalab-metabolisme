@@ -1,3 +1,12 @@
+.episode-1 .pemutar-sasaran[aria-label^='Fosfat '] {
+  outline: 4px dashed white;
+  outline-offset: 4px;
+}
+
+.episode-1 .pemutar-sasaran[aria-label^='Fosfat ']:is(:hover, :active, :focus-visible) {
+  outline-color: var(--color-fosfat);
+}
+
 .episode-1 .pemutar-sampul-dekorasi-kanan {
   top: 3%;
   right: 3%;
