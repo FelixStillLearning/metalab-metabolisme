@@ -8,11 +8,16 @@ const JAWABAN = [
   'metalab-jawaban-e4',
 ]
 
+export function mulaiUlangProgres(storage: Storage, sekarang = Date.now()) {
+  JAWABAN.forEach((kunci) => storage.removeItem(kunci))
+  storage.setItem(MULAI, String(sekarang))
+}
+
 export function periksaMasaProgres(storage: Storage, sekarang = Date.now()) {
   const mulai = Number(storage.getItem(MULAI))
   const kedaluwarsa = mulai > 0 && sekarang - mulai >= BATAS
-  if (kedaluwarsa) JAWABAN.forEach((kunci) => storage.removeItem(kunci))
-  if (!mulai || kedaluwarsa || mulai > sekarang) storage.setItem(MULAI, String(sekarang))
+  if (kedaluwarsa) mulaiUlangProgres(storage, sekarang)
+  else if (!mulai || mulai > sekarang) storage.setItem(MULAI, String(sekarang))
   return {
     kedaluwarsa,
     sisa: kedaluwarsa || !mulai || mulai > sekarang ? BATAS : BATAS - (sekarang - mulai),
