@@ -918,7 +918,7 @@
   overflow: clip;
 }
 
-.pemutar:has(.poe-card-explain) > .pemutar-latar,
+.pemutar:has(.poe-card-explain):not(.episode-3 *, .episode-4 *) > .pemutar-latar,
 .pemutar-panggung:has(.poe-card-explain)::before,
 .pemutar-panggung:has(.poe-card-explain) > svg {
   opacity: 0;
@@ -1142,6 +1142,13 @@
   max-height: 67%;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+:is(.episode-3, .episode-4) .card.poe-card-explain {
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-height: 76%;
+  gap: 8px;
 }
 
 /* Pasang tekstur setelah border agar shorthand border tidak mereset border-image. */

@@ -42,7 +42,14 @@ async function jelaskan(page: Page, k: PoeE3) {
   await page.getByRole('button', { name: POE[k].alasan[2], exact: true }).click()
   await expect(page.getByRole('button', { name: 'Lanjutkan video', exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: POE[k].alasan[1], exact: true }).click()
-  await page.getByRole('button', { name: 'Lanjutkan video', exact: true }).click()
+  const lanjut = page.getByRole('button', { name: 'Lanjutkan video', exact: true })
+  await expect(lanjut).toBeInViewport({ ratio: 0.99 })
+  await expect(page.locator('.pemutar-latar')).toHaveCSS('opacity', '1')
+  const kartu = (await page.locator('.poe-card-explain').boundingBox())!
+  expect(kartu.width).toBeGreaterThan(kartu.height)
+  expect(kartu.x + kartu.width / 2).toBeCloseTo(page.viewportSize()!.width / 2, 0)
+  await page.screenshot({ path: test.info().outputPath(`jelaskan-${k}.png`) })
+  await lanjut.click()
 }
 async function tempatkan(page: Page) {
   for (const z of ZAT) {
@@ -235,9 +242,9 @@ for (const [karbon, putaran] of [
     await page.screenshot({ path: info.outputPath('667-tebak.png') })
     await tebak(page, 'i·1', karbon, true)
     await expect(page.locator('#poe-explain-judul')).toBeVisible({ timeout: 25000 })
-    const molekul = (await page.locator('[data-model-tahap="8"]').boundingBox())!
     const kartu = (await page.locator('.poe-card-explain').boundingBox())!
-    expect(molekul.x + molekul.width).toBeLessThan(kartu.x)
+    expect(kartu.x + kartu.width / 2).toBeCloseTo(667 / 2, 0)
+    expect(kartu.width).toBeGreaterThan(667 * 0.6)
     await page.screenshot({ path: info.outputPath('667-oksaloasetat.png') })
     await jelaskan(page, 'i·1')
     await page.getByRole('button', { name: 'Seret H₂O ke tahap', exact: true }).waitFor()
