@@ -1,5 +1,8 @@
 import { Collapsible } from '@base-ui/react/collapsible'
-import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react'
+import { Dialog } from '@base-ui/react/dialog'
+import { usePengaturan } from '../../stores/pengaturan'
+import { adaProgres, ulangSemuaEpisode } from './progres'
+import { RotateCcw, ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import aerob from '../../assets/images/bagian-aerob.webp'
@@ -46,18 +49,17 @@ const gambarLatar = {
 const urutan = (i: number) => ({ '--i': i }) as CSSProperties
 
 function PetaMateri() {
+  const [reset, setReset] = useState(false)
+  const tenang = usePengaturan((s) => s.tenang)
   const [terbuka, setTerbuka] = useState(false)
   const pengantarSelesai = useJawabanE0((s) => s.hasil !== null)
   const glikolisisSelesai = useJawaban((s) => s.hasil !== null)
   const dekarboksilasiSelesai = useJawabanE2((s) => s.hasil !== null)
   const krebsSelesai = useJawabanE3((s) => s.hasil !== null)
   const transporSelesai = useJawabanE4((s) => s.hasil !== null)
-  const berikutnya = [
-    glikolisisSelesai,
-    dekarboksilasiSelesai,
-    krebsSelesai,
-    transporSelesai,
-  ].findIndex((selesai) => !selesai)
+  const selesai = [glikolisisSelesai, dekarboksilasiSelesai, krebsSelesai, transporSelesai]
+  const jumlah = selesai.filter(Boolean).length + Number(pengantarSelesai)
+  const berikutnya = selesai.findIndex((selesai) => !selesai)
   const pesanEpisode = [
     'Mulai dari Glikolisis, ya!',
     'Lanjut ke Dekarboksilasi Oksidatif, yuk!',
@@ -103,7 +105,7 @@ function PetaMateri() {
   useEffect(() => {
     const jalur = laci.current?.closest<HTMLElement>('.peta-jalur')
     if (!terbuka || !jalur) return
-    const halus = !matchMedia('(prefers-reduced-motion: reduce)').matches
+    const halus = !tenang && !matchMedia('(prefers-reduced-motion: reduce)').matches
     const tunda = setTimeout(
       () => {
         jalur.scrollLeft = 0
@@ -111,25 +113,67 @@ function PetaMateri() {
       halus ? 500 : 0,
     )
     return () => clearTimeout(tunda)
-  }, [terbuka])
+  }, [terbuka, tenang])
 
   return (
     <main
+      data-tenang={tenang || undefined}
       className="peta-materi flex min-h-dvh flex-col gap-4 bg-screen py-4 text-ink sm:gap-6 sm:py-6"
       style={gambarLatar}
     >
-      <header className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-8">
-        <h1 className="peta-judul font-head text-[28px] font-extrabold text-paper sm:text-5xl">
-          Peta materi
-        </h1>
-        <div className="flex flex-wrap items-center gap-3">
-          <TombolSuara />
-          <PengaturVolume />
-          <TombolLayarPenuh />
+      <header className="flex flex-wrap items-center justify-between gap-2 px-4 min-[700px]:px-8">
+        <div className="max-[619px]:order-[-2]">
+          <h1 className="peta-judul font-head text-[28px] font-extrabold text-paper min-[800px]:text-5xl">
+            Peta materi
+          </h1>
+          <p className="text-paper font-bold text-sm" aria-live="polite">
+            {jumlah} dari 5 episode selesai
+          </p>
+        </div>
+        <div className="contents min-[620px]:flex min-[620px]:items-center min-[620px]:gap-2">
+          <div className="flex items-center gap-2">
+            <TombolSuara />
+            <PengaturVolume animasi />
+            <TombolLayarPenuh />
+          </div>
+          <Dialog.Root open={reset} onOpenChange={setReset}>
+            <Dialog.Trigger
+              disabled={!adaProgres()}
+              className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-paper px-2 font-head text-sm font-extrabold shadow-kertas-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              <RotateCcw aria-hidden="true" className="size-4" />
+              Mulai dari awal
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Backdrop className="siswa-latar" />
+              <Dialog.Popup className="siswa-dialog">
+                <Dialog.Title>Mulai dari awal?</Dialog.Title>
+                <Dialog.Description>
+                  Semua jawaban, prediksi, dan hasil belajarmu di seluruh episode akan dihapus.
+                  Nama, kelas, dan pengaturan tetap tersimpan. Pastikan kamu sudah menyimpan salinan
+                  hasil yang diperlukan.
+                </Dialog.Description>
+                <div className="siswa-aksi">
+                  <Dialog.Close className="siswa-batal">Batal</Dialog.Close>
+                  <button
+                    type="button"
+                    className="tombol-utama"
+                    onClick={() => {
+                      ulangSemuaEpisode()
+                      setTerbuka(false)
+                      setReset(false)
+                    }}
+                  >
+                    Mulai dari awal
+                  </button>
+                </div>
+              </Dialog.Popup>
+            </Dialog.Portal>
+          </Dialog.Root>
           <Link
             to="/"
             onClick={() => putar('kembali')}
-            className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-paper px-3 py-3 font-head text-sm font-extrabold shadow-kertas-sm transition-transform duration-(--durasi-ui) ease-pose hover:-translate-y-0.5 sm:text-base"
+            className="max-[619px]:order-[-1] inline-flex min-h-12 items-center gap-2 rounded-lg bg-paper px-2 py-3 font-head text-sm font-extrabold shadow-kertas-sm transition-transform duration-(--durasi-ui) ease-pose hover:-translate-y-0.5 min-[700px]:text-base"
           >
             <ArrowLeft aria-hidden="true" className="size-5" />
             Beranda

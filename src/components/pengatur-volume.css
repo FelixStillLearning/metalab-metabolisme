@@ -42,3 +42,19 @@
     display: none;
   }
 }
+
+.volume-panel .volume-tenang {
+  align-items: center;
+  margin-top: 12px;
+  border-top: 1px solid var(--color-muted);
+  padding-top: 8px;
+  cursor: pointer;
+}
+.volume-panel .volume-tenang input {
+  width: 22px;
+  flex: none;
+}
+:is(.beranda, .peta-materi)[data-tenang] * {
+  animation: none !important;
+  transition: none !important;
+}
