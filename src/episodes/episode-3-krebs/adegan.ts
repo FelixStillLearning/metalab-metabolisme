@@ -510,14 +510,13 @@ async function duaPutaran(p: Panggung, roda: Roda) {
     m.g.dataset.asetil = String(i + 1)
     return m.g
   })
-  for (let k = 0; k < 2; k++) {
+  async function animasikanPutaran(k: number) {
     lingkup.querySelector('text')!.textContent = `Putaran ${k + 1} mulai`
     bunyi('geser')
     await to(asetil[k], { x: RODA.x, y: RODA.y + 30, o: 0 }, 800)
     for (let i = 0; i < 8; i++) {
       await roda.aktif(i)
       lingkup.querySelector('text')!.textContent = `Putaran ${k + 1} · tahap ${i + 1}`
-      await wait(p, 350)
     }
     bunyi('tempel')
     await Promise.all(panen.map((t) => to(t.g, { o: 1, s: 1.08 }, 300, 'letup')))
@@ -528,13 +527,20 @@ async function duaPutaran(p: Panggung, roda: Roda) {
     lingkup.querySelector('text')!.textContent = `Putaran ${k + 1} selesai`
     penghitung.querySelector('text')!.textContent = RINGKASAN(k + 1)
     penghitung.dataset.putaran = String(k + 1)
-    await say(
-      p,
-      `putaran-${k + 1}`,
-      k === 0
-        ? 'Satu asetil KoA telah masuk: satu putaran selesai. Hasil per putaran: tiga NADH, satu FADH₂, satu ATP, dua CO₂. Masih ada asetil KoA kedua.'
-        : 'Asetil KoA kedua menjalankan putaran kedua. Untuk satu glukosa totalnya enam NADH, dua FADH₂, dua ATP, empat CO₂. Oksaloasetat terbentuk kembali di setiap putaran.',
-    )
+  }
+
+  for (let k = 0; k < 2; k++) {
+    // Narasi dimulai saat asetil masuk. Tunggu suara dan animasi sebelum berganti putaran.
+    await Promise.all([
+      animasikanPutaran(k),
+      say(
+        p,
+        `putaran-${k + 1}`,
+        k === 0
+          ? 'Satu asetil KoA telah masuk: satu putaran selesai. Hasil per putaran: tiga NADH, satu FADH₂, satu ATP, dua CO₂. Masih ada asetil KoA kedua.'
+          : 'Asetil KoA kedua menjalankan putaran kedua. Untuk satu glukosa totalnya enam NADH, dua FADH₂, dua ATP, empat CO₂. Oksaloasetat terbentuk kembali di setiap putaran.',
+      ),
+    ])
   }
   panen.forEach((t) => {
     t.g.remove()
