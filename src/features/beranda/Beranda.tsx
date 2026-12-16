@@ -1,4 +1,6 @@
-import { Play } from 'lucide-react'
+import { Dialog } from '@base-ui/react/dialog'
+import { Play, RotateCcw } from 'lucide-react'
+import { adaProgres, ulangSemuaEpisode } from './progres'
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router'
 import IdentitasSiswa from '../identitas-siswa/IdentitasSiswa'
@@ -61,6 +63,8 @@ function useSuaraMasuk(putaran: number) {
 // Ukuran di layar mendatar dibatasi tinggi layar juga, supaya HP miring 800x360 tetap muat tanpa menggulir.
 function Beranda() {
   const navigate = useNavigate()
+  const [melanjutkan] = useState(adaProgres)
+  const jumlahKalimat = melanjutkan ? KALIMAT.length - 1 : KALIMAT.length
   useEffect(() => {
     musik(true, 'musik-opening')
     return () => musik(false)
@@ -75,7 +79,7 @@ function Beranda() {
   // Narasi gelembung (beranda-01..04); kalimat pertama menunggu gelembungnya muncul
   useEffect(() => {
     if (!bolehBersuaraSendiri()) return
-    const i = ketukan % KALIMAT.length
+    const i = ketukan % jumlahKalimat
     const kendali = new AbortController()
     const jadwal = setTimeout(
       () => void ucapkan(`beranda-0${i + 1}`, KALIMAT[i], { signal: kendali.signal }),
@@ -85,7 +89,7 @@ function Beranda() {
       clearTimeout(jadwal)
       kendali.abort()
     }
-  }, [ketukan])
+  }, [ketukan, jumlahKalimat])
 
   const putarUlangSemua = () => {
     setPutaran((n) => n + 1)
@@ -166,20 +170,69 @@ function Beranda() {
           >
             dari glukosa sampai ATP
           </p>
-          <IdentitasSiswa
-            setelahSimpan={() => navigate('/peta-materi')}
-            pemicu={
+          {melanjutkan ? (
+            <div
+              className="tempel beranda-progres flex flex-wrap items-center gap-2 font-head font-extrabold text-ink"
+              style={tunda(360)}
+            >
               <button
                 type="button"
-                onClick={() => putar('mulai')}
-                style={tunda(360)}
-                className="tempel tombol-utama mt-1 inline-flex min-h-12 items-center gap-3 px-8 pt-3 pb-4 font-head text-[22px] font-extrabold transition-transform duration-(--durasi-ui) ease-pose hover:-translate-y-1 active:translate-y-0.5 landscape:text-[clamp(16px,min(2.1vw,4.5dvh),40px)]"
+                className="tombol-utama inline-flex min-h-11 items-center gap-2 px-4 py-3 text-[clamp(16px,1.6vw,28px)]"
+                onClick={() => {
+                  putar('mulai')
+                  navigate('/peta-materi')
+                }}
               >
                 <Play aria-hidden="true" fill="currentColor" className="size-[0.8em]" />
-                Mulai belajar
+                Lanjutkan belajar
               </button>
-            }
-          />
+              <Dialog.Root>
+                <Dialog.Trigger className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-md px-2 hover:bg-paper/70">
+                  <RotateCcw aria-hidden="true" className="size-4" />
+                  Mulai dari awal
+                </Dialog.Trigger>
+                <Dialog.Portal>
+                  <Dialog.Backdrop className="siswa-latar" />
+                  <Dialog.Popup className="siswa-dialog">
+                    <Dialog.Title>Mulai dari awal?</Dialog.Title>
+                    <Dialog.Description>
+                      Semua jawaban, prediksi, dan hasil belajarmu di seluruh episode akan dihapus.
+                      Nama, kelas, dan pengaturan tetap tersimpan. Pastikan kamu sudah menyimpan
+                      salinan hasil yang diperlukan.
+                    </Dialog.Description>
+                    <div className="siswa-aksi">
+                      <Dialog.Close className="siswa-batal">Batal</Dialog.Close>
+                      <button
+                        type="button"
+                        className="tombol-utama"
+                        onClick={() => {
+                          ulangSemuaEpisode()
+                          navigate('/peta-materi')
+                        }}
+                      >
+                        Mulai dari awal
+                      </button>
+                    </div>
+                  </Dialog.Popup>
+                </Dialog.Portal>
+              </Dialog.Root>
+            </div>
+          ) : (
+            <IdentitasSiswa
+              setelahSimpan={() => navigate('/peta-materi')}
+              pemicu={
+                <button
+                  type="button"
+                  onClick={() => putar('mulai')}
+                  style={tunda(360)}
+                  className="tempel tombol-utama mt-1 inline-flex min-h-12 items-center gap-3 px-8 pt-3 pb-4 font-head text-[22px] font-extrabold transition-transform duration-(--durasi-ui) ease-pose hover:-translate-y-1 active:translate-y-0.5 landscape:text-[clamp(16px,min(2.1vw,4.5dvh),40px)]"
+                >
+                  <Play aria-hidden="true" fill="currentColor" className="size-[0.8em]" />
+                  Mulai belajar
+                </button>
+              }
+            />
+          )}
         </div>
 
         <div className="@container flex min-w-0 flex-col gap-2 portrait:mt-4">
@@ -279,7 +332,7 @@ function Beranda() {
                 style={tunda(ketukan ? 0 : 2100)}
                 className="gelembung tempel relative max-w-[10em] wrap-anywhere rounded-sm landscape:mt-[min(3dvh,28px)] bg-paper px-5 py-3 font-head text-[18px] leading-tight font-extrabold text-ink shadow-kertas landscape:text-[clamp(18px,min(1.9vw,3.4dvh),32px)]"
               >
-                {KALIMAT[ketukan % KALIMAT.length]}
+                {KALIMAT[ketukan % jumlahKalimat]}
               </p>
             </div>
           </div>

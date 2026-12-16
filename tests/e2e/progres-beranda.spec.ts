@@ -1,0 +1,45 @@
+import { expect, test } from '@playwright/test'
+
+test('lanjut, batal, dan mulai ulang semua episode dari beranda', async ({ page }) => {
+  await page.goto('/')
+  const tombol = (name: string) => page.getByRole('button', { name, exact: true })
+  await expect(tombol('Mulai belajar')).toBeVisible()
+  const mulai = await page.evaluate(() => {
+    const waktu = Date.now() - 3600000
+    localStorage.setItem('metalab-mulai-progres', String(waktu))
+    const isi = (key: string, state: object) =>
+      localStorage.setItem(key, JSON.stringify({ state, version: 0 }))
+    isi('metalab-siswa', { nama: 'Dina', kelas: 'XII' })
+    isi('metalab-pengaturan', { suaraAktif: false, volume: 0.3 })
+    isi('metalab-jawaban', { draf: { a: 'Glukosa' }, hasil: null })
+    return waktu
+  })
+  await page.reload()
+  await expect(tombol('Lanjutkan belajar')).toBeInViewport()
+  await expect(tombol('Mulai dari awal')).toBeInViewport({ ratio: 1 })
+  await tombol('Lanjutkan belajar').click()
+  await expect(page).toHaveURL(/#\/peta-materi$/)
+  await page.getByRole('link', { name: 'Beranda', exact: true }).click()
+  await tombol('Mulai dari awal').click()
+  await tombol('Batal').click()
+  await expect(page.getByRole('dialog')).toBeHidden()
+  expect(await page.evaluate(() => localStorage.getItem('metalab-jawaban'))).toContain('Glukosa')
+  expect(await page.evaluate(() => Number(localStorage.getItem('metalab-mulai-progres')))).toBe(
+    mulai,
+  )
+  await tombol('Mulai dari awal').click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Mulai dari awal' }).click()
+  await expect(page).toHaveURL(/#\/peta-materi$/)
+  const data = await page.evaluate(() => ({ ...localStorage }))
+  expect(Object.keys(data).filter((k) => k.startsWith('metalab-jawaban'))).toEqual([])
+  expect(Number(data['metalab-mulai-progres'])).toBeGreaterThan(mulai)
+  expect(JSON.parse(data['metalab-siswa']).state).toEqual({ nama: 'Dina', kelas: 'XII' })
+  expect(JSON.parse(data['metalab-pengaturan']).state).toMatchObject({
+    suaraAktif: false,
+    volume: 0.3,
+  })
+  await page.getByRole('link', { name: 'Beranda', exact: true }).click()
+  await expect(tombol('Mulai belajar')).toBeVisible()
+  await page.reload()
+  await expect(tombol('Mulai dari awal')).toHaveCount(0)
+})

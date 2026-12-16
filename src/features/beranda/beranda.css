@@ -36,6 +36,18 @@
   transform-origin: 50% 100%;
 }
 
+@media (orientation: landscape) and (max-width: 850px) {
+  .beranda-progres {
+    width: max-content;
+  }
+
+  .beranda-progres button {
+    padding-inline: 6px;
+    font-size: 14px;
+    gap: 4px;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .beranda .tempel {
     animation: beranda-tempel 520ms var(--ease-letup) var(--tunda, 0ms) backwards;
