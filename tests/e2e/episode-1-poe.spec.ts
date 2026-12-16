@@ -69,6 +69,7 @@ test('POE c: tebak, amati investasi energi, pembelahan 6C jadi 2 PGAL, dan jelas
   })
   await expect(judulJelaskan).toBeVisible()
   await expect(page.locator('[data-panggung] > svg')).toHaveCSS('opacity', '0')
+  await expect(page.locator('.pemutar-latar')).toHaveCSS('opacity', '1')
 
   // Pilih alasan salah terlebih dahulu
   const alasanSalah = page.getByRole('button', {

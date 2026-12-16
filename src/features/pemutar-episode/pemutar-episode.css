@@ -918,7 +918,6 @@
   overflow: clip;
 }
 
-.pemutar:has(.poe-card-explain):not(.episode-3 *, .episode-4 *) > .pemutar-latar,
 .pemutar-panggung:has(.poe-card-explain)::before,
 .pemutar-panggung:has(.poe-card-explain) > svg {
   opacity: 0;
