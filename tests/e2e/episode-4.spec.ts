@@ -70,7 +70,16 @@ async function jelaskan(page: Page, k: PoeE4) {
   await page.getByRole('button', { name: POE[k].alasan[2], exact: true }).click()
   await expect(page.getByRole('button', { name: 'Lanjutkan video', exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: POE[k].alasan[1], exact: true }).click()
-  await page.getByRole('button', { name: 'Lanjutkan video', exact: true }).click()
+  const lanjut = page.getByRole('button', { name: 'Lanjutkan video', exact: true })
+  await expect(lanjut).toBeInViewport({ ratio: 0.99 })
+  await expect(page.locator('.pemutar-latar')).toHaveCSS('opacity', '1')
+  const kartu = (await page.locator('.poe-card-explain').boundingBox())!
+  const lebar = page.viewportSize()!.width
+  expect(kartu.x + kartu.width / 2).toBeCloseTo(lebar / 2, 0)
+  const panggung = (await page.locator('[data-panggung]').boundingBox())!
+  expect(kartu.width).toBeGreaterThan(panggung.width * 0.5)
+  await page.screenshot({ path: test.info().outputPath(`jelaskan-${k}.png`) })
+  await lanjut.click()
 }
 async function airDanAtp(page: Page) {
   await page.getByRole('button', { name: 'CO₂', exact: true }).click()

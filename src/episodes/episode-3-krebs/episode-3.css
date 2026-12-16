@@ -13,16 +13,6 @@
 .episode-3 .poe-steps {
   top: 5%;
 }
-.episode-3 .poe-card-explain {
-  left: auto;
-  right: 2%;
-  top: 24%;
-  bottom: auto;
-  width: 36%;
-  max-height: 64%;
-  transform: none;
-  overflow-y: auto;
-}
 .e3-bagan {
   min-height: 0;
   overflow: auto;
@@ -81,12 +71,6 @@
   }
   .episode-3 .poe-card {
     width: 39%;
-  }
-  .episode-3 .poe-card-explain {
-    right: 1%;
-    top: 12%;
-    width: 41%;
-    max-height: 87%;
   }
   .e3-tabel {
     font-size: 14px;
