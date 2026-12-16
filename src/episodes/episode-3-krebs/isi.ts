@@ -31,24 +31,32 @@ export const ZAT = [
     k: 'd',
     nama: 'H₂O',
     tahap: [1, 7],
+    petunjuk:
+      'Belum tepat. Coba perhatikan kembali reaksi yang membutuhkan penambahan air dalam siklus Krebs.',
     pesan: 'Air ditambahkan saat sitrat terbentuk dan saat fumarat menjadi malat.',
   },
   {
     k: 'e',
     nama: 'ATP',
     tahap: [5],
+    petunjuk:
+      'Belum tepat. Coba ingat kembali tahap ketika koenzim A dilepaskan dari suksinil koenzim A.',
     pesan: 'ATP (GTP) terbentuk saat suksinil KoA menjadi suksinat, pada tahap 5.',
   },
   {
     k: 'f',
     nama: 'NADH',
     tahap: [3, 4, 8],
+    petunjuk:
+      'Belum tepat. Perhatikan kembali tahap ketika NAD⁺ menerima elektron dan membentuk NADH.',
     pesan: 'NAD⁺ menerima elektron pada tahap 3, 4, dan 8. Tahap 6 memakai FAD.',
   },
   {
     k: 'g',
     nama: 'FADH₂',
     tahap: [6],
+    petunjuk:
+      'Belum tepat. Coba cari tahap ketika FAD menerima elektron dan berubah menjadi FADH₂.',
     pesan: 'FAD menerima elektron saat suksinat menjadi fumarat, pada tahap 6.',
   },
 ] as const

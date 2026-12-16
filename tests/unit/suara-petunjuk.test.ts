@@ -1,3 +1,4 @@
+import { ZAT } from '../../src/episodes/episode-3-krebs/isi'
 import { afterEach, expect, test, vi } from 'vitest'
 import {
   PETUNJUK,
@@ -69,6 +70,13 @@ test('jawaban tetap terkunci sampai rekaman petunjuk selesai', async () => {
   acak.mockRestore()
 })
 
+test('petunjuk zat berbeda dari penjelasan setelah benar', () => {
+  for (const z of ZAT) {
+    expect(PETUNJUK[z.petunjuk]).toBe(`e3-salah-zat-${z.k}`)
+    expect(PETUNJUK[z.pesan]).toBeUndefined()
+  }
+})
+
 test('setiap petunjuk ada di episode dan punya rekaman', () => {
   for (const [teks, id] of Object.entries(PETUNJUK)) {
     expect(isiEpisode, teks).toContain(`'${teks}'`)
@@ -100,7 +108,7 @@ test('narasi utama berteks sama dengan petunjuk tidak memutar petunjuk dan mengh
   usePengaturan.getState().aturSuara(true)
   usePengaturan.getState().atur('narasi', true)
   const lepas = pantauPetunjuk()
-  const teks = 'Air ditambahkan saat sitrat terbentuk dan saat fumarat menjadi malat.'
+  const teks = ZAT[0].petunjuk
 
   // Langsung benar: kalimat berganti ke teks yang juga petunjuk, tetapi lewat narasi utama
   tulisNarasi(() => usePemutar.setState({ kalimat: teks }))

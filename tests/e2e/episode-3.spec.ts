@@ -67,7 +67,7 @@ async function tempatkan(page: Page) {
     ).toBeLessThan(gambarZat.height / 2)
     const salah = [1, 2, 3, 4, 5, 6, 7, 8].find((n) => !(z.tahap as readonly number[]).includes(n))!
     await page.getByRole('button', { name: `${z.nama} ke tahap ${salah}`, exact: true }).click()
-    await expect(page.locator('[data-gelembung]')).toContainText(z.pesan)
+    await expect(page.locator('[data-gelembung]')).toContainText(z.petunjuk)
     for (const n of z.tahap) {
       const b = page.getByRole('button', { name: `${z.nama} ke tahap ${n}`, exact: true })
       const r = (await b.boundingBox())!
