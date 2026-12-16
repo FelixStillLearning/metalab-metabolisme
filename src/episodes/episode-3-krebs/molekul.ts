@@ -61,7 +61,8 @@ export function rodaKrebs(p: Panggung) {
   gambarRoda(g, 0, 0, 120 * RODA.s)
   const penanda = hide(obj(0, -75 * RODA.s, g))
   penanda.dataset.objek = 'penanda-roda'
-  el('circle', { r: 39, fill: '#ffc442', style: 'mix-blend-mode: multiply' }, penanda)
+  // Angka menyatu dengan gambar roda. Biarkan bagian tengah sorotan transparan.
+  el('circle', { r: 35, fill: 'none', stroke: '#ffc442', 'stroke-width': 10 }, penanda)
   return {
     g,
     aktif: (i: number) => {
