@@ -881,6 +881,18 @@
 
 /* ---------- POE ---------- */
 
+/* Selama Jelaskan, pertahankan posisi animasi untuk dilanjutkan setelah menjawab. */
+.pemutar:has(.poe-card-explain) {
+  overflow: clip;
+}
+
+.pemutar:has(.poe-card-explain) > .pemutar-latar,
+.pemutar-panggung:has(.poe-card-explain)::before,
+.pemutar-panggung:has(.poe-card-explain) > svg {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .pemutar-poe {
   position: absolute;
   inset: 0;
