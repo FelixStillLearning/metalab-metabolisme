@@ -456,8 +456,9 @@ async function oksidasi(p: Panggung, molekul: Piruvat[]) {
     await Promise.all([
       ...nadh.map((n, i) => arc(n, 1420, 340 + i * 160, 70, 850)),
       ...molekul.flatMap((m, i) => [
-        to(m.asetil, { x: 500, y: 400 + i * 190 }, 650),
-        to(m.karboksil, { y: 400 + i * 190 }, 650),
+        // Label gugus asetil berada 32 unit di kiri titik acuan molekul.
+        to(m.asetil, { x: 400 + 32, y: 355 + i * 180 }, 650),
+        to(m.karboksil, { y: 355 + i * 180 }, 650),
       ]),
     ])
     await to(panduan, { o: 0 }, 300)
@@ -489,7 +490,8 @@ async function ikat(p: Panggung, molekul: Piruvat[]) {
       const k = koas[i]
       // Gugus asetil pindah ke kotak kanan dan bergabung dengan KoA di tengah kotak itu,
       // agar pasangan asetil-KoA tidak menyeberangi garis dua kotak
-      await Promise.all([to(m.asetil, { x: 790 }, 850), arc(k, 900, m.asetil._y, 60, 850)])
+      const x = 850 - 20
+      await Promise.all([to(m.asetil, { x }, 850), arc(k, x + 110, m.asetil._y, 60, 850)])
       strip(m.asetil, 0, -12, 55, 0, 8, 'var(--color-paper)')
       bunyi('kertas-kait')
       await Promise.all([
