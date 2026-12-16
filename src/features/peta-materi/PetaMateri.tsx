@@ -126,9 +126,22 @@ function PetaMateri() {
           <h1 className="peta-judul font-head text-[28px] font-extrabold text-paper min-[800px]:text-5xl">
             Peta materi
           </h1>
-          <p className="text-paper font-bold text-sm" aria-live="polite">
-            {jumlah} dari 5 episode selesai
-          </p>
+          <div
+            className="peta-progres"
+            role="progressbar"
+            aria-label="Progres belajar"
+            aria-valuemin={0}
+            aria-valuemax={5}
+            aria-valuenow={jumlah}
+            aria-valuetext={`${jumlah} dari 5 episode selesai`}
+          >
+            <div>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <span key={i} data-isi={i < jumlah || undefined} />
+              ))}
+            </div>
+            <strong>{jumlah * 20}%</strong>
+          </div>
         </div>
         <div className="contents min-[620px]:flex min-[620px]:items-center min-[620px]:gap-2">
           <div className="flex items-center gap-2">
@@ -210,7 +223,7 @@ function PetaMateri() {
           <h2 className="flex">
             <Collapsible.Trigger
               aria-label="Respirasi Aerob"
-              className="peta-kertas peta-kartu peta-pemicu group cursor-pointer text-left"
+              className="peta-kertas peta-kartu peta-samping peta-pemicu group cursor-pointer text-left"
               style={urutan(1)}
             >
               <span className="peta-nomor" aria-hidden="true">
@@ -275,7 +288,6 @@ function PetaMateri() {
         ))}
       </section>
 
-      {/* Nanti mengikuti progres siswa bersama konsep kunci */}
       <figure className="peta-maskot">
         <p>{pesanMaskot}</p>
         <img src={maskot} alt="" width={328} height={327} />

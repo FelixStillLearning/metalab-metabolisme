@@ -29,7 +29,7 @@ test('batal dan mulai ulang semua episode dari peta materi', async ({ page }) =>
   await page.getByRole('dialog').getByRole('button', { name: 'Mulai dari awal' }).click()
   await expect(page).toHaveURL(/#\/peta-materi$/)
   await expect(tombol('Mulai dari awal')).toBeDisabled()
-  await expect(page.getByText('0 dari 5 episode selesai')).toBeVisible()
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0')
   const data = await page.evaluate(() => ({ ...localStorage }))
   expect(Object.keys(data).filter((k) => k.startsWith('metalab-jawaban'))).toEqual([])
   expect(Number(data['metalab-mulai-progres'])).toBeGreaterThan(mulai)

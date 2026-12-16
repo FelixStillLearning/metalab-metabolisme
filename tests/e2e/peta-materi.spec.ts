@@ -65,9 +65,7 @@ test('navigasi beranda, peta, dan episode 1 tersambung dua arah', async ({ page 
   await expect(page.getByRole('list', { name: 'Episode respirasi aerob' })).toBeHidden()
 })
 
-test('kartu besar dapat digeser horizontal tanpa membuat halaman melebar', async ({
-  page,
-}, info) => {
+test('empat episode muat di laptop dan dapat digeser pada HP miring', async ({ page }, info) => {
   test.skip(info.project.name === 'hp-tegak', 'HP tegak memakai susunan menurun')
   await tungguGerak(page)
   const jalur = page.getByRole('region', { name: 'Jalur materi' })
@@ -92,11 +90,13 @@ test('kartu besar dapat digeser horizontal tanpa membuat halaman melebar', async
   expect((await kartu.nth(1).boundingBox())!.x).toBeGreaterThan(
     (await kartu.nth(0).boundingBox())!.x,
   )
-  expect(await jalur.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true)
-  await jalur.evaluate((el) => {
-    el.scrollLeft = el.scrollWidth
-  })
-  await expect.poll(() => jalur.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
+  expect(await jalur.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(miring)
+  if (miring) {
+    await jalur.evaluate((el) => {
+      el.scrollLeft = el.scrollWidth
+    })
+    await expect.poll(() => jalur.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
+  } else await expect(kartu.last()).toBeInViewport({ ratio: 1 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   for (const gambar of await page.locator('main img').all()) {
     await expect
