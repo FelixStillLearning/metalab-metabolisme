@@ -106,6 +106,13 @@ async function soalD(page: Page) {
       ).toBe(false)
     }
   }
+  const pertama = tombol(page, 'Fosfat 1')
+  await pertama.hover()
+  await expect(pertama).toHaveCSS('outline-color', 'rgb(227, 178, 60)')
+  for (let i = 2; i <= 4; i++) {
+    await expect(tombol(page, `Fosfat ${i}`)).toHaveCSS('outline-style', 'dashed')
+    await expect(tombol(page, `Fosfat ${i}`)).toHaveCSS('outline-color', 'rgb(255, 255, 255)')
+  }
   for (let i = 1; i <= 4; i++) await tombol(page, `Fosfat ${i}`).click({ timeout: 15000 })
   await expect(page.locator('svg text', { hasText: 'ATP terbentuk: 4' })).toHaveCount(1, {
     timeout: 15000,
