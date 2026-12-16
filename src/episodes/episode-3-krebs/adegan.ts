@@ -326,15 +326,15 @@ async function pembawa(p: Panggung, tahap: number, hasil: 'NADH' | 'FADH₂' | '
 
 async function putar(p: Panggung, roda: Roda) {
   let m: Rangka | null = null
-  const kartu = kartuKrebs(p.world, 910, 135, 620, 580, '#f1c8ac')
-  const labelPutaran = teks(kartu, 1220, 192, '', 24, 'var(--color-ink)')
-  const tahapJudul = teks(kartu, 1220, 250, '', 36, 'var(--color-ink)')
+  const kartu = kartuKrebs(p.world, 910, 135, 620, 580)
+  const labelPutaran = teks(kartu, 1220, 214, '', 24, 'var(--color-ink)')
+  const tahapJudul = teks(kartu, 1220, 266, '', 36, 'var(--color-ink)')
   for (const [i, t] of TAHAP.entries()) {
     await roda.aktif(i)
     labelPutaran.textContent = `SATU ASETIL KoA  ·  TAHAP ${i + 1}/8`
     tahapJudul.textContent = t.nama
     if (!m) {
-      m = rangka(p, 6, t.nama, 1050, 410)
+      m = rangka(p, 6, t.nama, 1110, 410)
       m.judul.style.display = 'none'
       m.g.dataset.detailReaksi = ''
     }
