@@ -843,6 +843,10 @@
   --pendamping: clamp(128px, 12cqw, 200px);
 }
 
+.pemutar-panggung:has(.pemutar-lengkapi) [data-pendamping='08-menunjuk'] {
+  scale: -1 1;
+}
+
 .pemutar-kalimat {
   margin-bottom: 14px;
   font: 600 clamp(14px, 1.3cqw, 23px) / 1.6 var(--font-body);

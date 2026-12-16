@@ -103,6 +103,7 @@ test('soal g dan h, lalu Lembar Hasil dari jawaban putaran ini', async ({ page }
   expect(Math.abs(kartu.x + kartu.width / 2 - (panggung.x + panggung.width / 2))).toBeLessThan(2)
   const pendamping = page.locator('.pemutar-pendamping')
   await expect(pendamping).toBeInViewport({ ratio: 1 })
+  await expect(pendamping).toHaveCSS('scale', '-1 1')
   // Di HP miring maskot ikut diperkecil bersama pemutar; lebarnya diukur sebelum skala
   expect((await pendamping.boundingBox())!.width / (await skalaLayar(page))).toBeGreaterThanOrEqual(
     test.info().project.name === 'desktop' ? 160 : 100,
