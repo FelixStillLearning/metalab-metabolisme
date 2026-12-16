@@ -1079,7 +1079,7 @@
   cursor: pointer;
 }
 
-.episode-1 .poe-reasons .chip::before {
+:where(.episode-1 .poe-reasons) .chip::before {
   filter: drop-shadow(0 0 1px var(--color-ink));
 }
 

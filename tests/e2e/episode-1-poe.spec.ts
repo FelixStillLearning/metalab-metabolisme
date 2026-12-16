@@ -84,6 +84,9 @@ test('POE c: tebak, amati investasi energi, pembelahan 6C jadi 2 PGAL, dan jelas
     name: 'Glukosa perlu dua fosfat agar terbelah, dan tiap ATP memberi satu fosfat.',
   })
   await alasanBenar.click()
+  expect(await alasanBenar.evaluate((el) => getComputedStyle(el, '::before').filter)).toContain(
+    'brightness(',
+  )
   await expect(page.locator('.poe-feedback')).toContainText('Dua ATP memberi dua fosfat')
 
   const tombolLanjut = page.getByRole('button', { name: 'Lanjutkan video' })
