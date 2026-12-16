@@ -304,6 +304,13 @@ function PemutarEpisode({
 
       <PetunjukInteraksi />
       <HasilTebakan />
+      {mulai && dijeda && !panelBuka && (
+        <div className="pemutar-jeda">
+          <button type="button" aria-label="Lanjutkan episode" onClick={() => aturJeda(false)}>
+            <Pause aria-hidden="true" fill="currentColor" />
+          </button>
+        </div>
+      )}
       <div className="pemutar-bilah">
         <button
           type="button"
