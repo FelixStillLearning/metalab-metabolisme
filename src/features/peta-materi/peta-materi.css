@@ -180,6 +180,10 @@
 /* Selama laci terbuka, kartu lain mengecil menjadi lajur tegak supaya laci mendapat ruang; saat
    ditutup langsung melebar bersamaan dengan laci menyusut. Tidak berlaku di HP tegak. */
 @media (orientation: landscape), (min-width: 768px) {
+  .peta-materi .peta-episode > li .peta-nama {
+    min-height: 2lh;
+  }
+
   /* Bila semua kartu muat, jalur berada di tengah; margin otomatis menjadi nol saat jalur penuh,
      jadi awal jalur tetap bisa digeser (beda dengan justify-content: center) */
   .peta-materi .peta-jalur > :first-child {
