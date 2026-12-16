@@ -68,6 +68,13 @@ async function tempatkan(page: Page) {
     const salah = [1, 2, 3, 4, 5, 6, 7, 8].find((n) => !(z.tahap as readonly number[]).includes(n))!
     await page.getByRole('button', { name: `${z.nama} ke tahap ${salah}`, exact: true }).click()
     await expect(page.locator('[data-gelembung]')).toContainText(z.petunjuk)
+    if (z.k === 'd') {
+      const ulang = page.getByRole('button', { name: 'H₂O ke tahap 3', exact: true })
+      await ulang.click()
+      await expect(ulang).toHaveAttribute('data-salah-berulang', 'true')
+      await expect(ulang).toBeEnabled({ timeout: 1200 })
+      await expect(progres).toHaveText('Ditemukan 0 dari 2')
+    }
     for (const n of z.tahap) {
       const b = page.getByRole('button', { name: `${z.nama} ke tahap ${n}`, exact: true })
       await expect(b).toBeEnabled()

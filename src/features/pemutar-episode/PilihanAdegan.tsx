@@ -157,6 +157,7 @@ function PilihanAdegan() {
                         : undefined
                   }
                   data-seret-over={sasaran === i || undefined}
+                  data-salah-berulang={pilihan.salahBerulang === i || undefined}
                   aria-label={teks}
                   aria-pressed={
                     posisi ? undefined : terpilih?.opsi === pilihan.opsi && terpilih.indeks === i

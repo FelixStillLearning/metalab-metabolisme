@@ -27,6 +27,41 @@ test('penjelasan teks menahan jawaban lalu membuka pilihan secara otomatis', asy
   vi.useRealTimers()
 })
 
+test('petunjuk yang sama hanya menahan sasaran 500 ms, petunjuk baru tetap lengkap', async () => {
+  vi.useFakeTimers()
+  try {
+    const janji = mintaKetukSemua(
+      new AbortController().signal,
+      'Pilih tahap',
+      [1, 2, 3, 4].map(String).map((teks) => ({ teks })),
+      async () => {},
+      {
+        indeks: [0, 1, 2],
+        salah: (i) => {
+          usePemutar.setState({ kalimat: i === 2 ? 'Petunjuk lain' : 'Coba lagi' })
+        },
+      },
+    )
+    const pilih = usePemutar.getState().pilihan!.pilih
+    for (const i of [0, 1, 1, 2]) {
+      const hasil = pilih(i)
+      const pilihan = () => usePemutar.getState().pilihan
+      expect(pilihan()?.salahBerulang).toBe(i === 1 ? i : undefined)
+      await vi.advanceTimersByTimeAsync(499)
+      expect(pilihan()?.memeriksa).toBe(true)
+      await vi.advanceTimersByTimeAsync(1)
+      expect(pilihan()?.memeriksa).toBe(i !== 1)
+      if (i !== 1) await vi.advanceTimersByTimeAsync(1100)
+      await hasil
+      expect(pilihan()?.salahBerulang).toBeUndefined()
+    }
+    await pilih(3)
+    await janji
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
 test('pengecoh menahan semua sasaran selama penjelasan berlangsung', async () => {
   let lanjut!: () => void
   const penjelasan = new Promise<void>((resolve) => {

@@ -2,8 +2,12 @@ import { usePemutar } from '../../stores/pemutar'
 
 // Penjelasan tanpa rekaman diberi waktu baca yang sama dengan narasi episode.
 export function tungguPenjelasan(teks: string, signal: AbortSignal) {
+  return tungguUmpanBalik(Math.max(1600, teks.length * 55), signal)
+}
+
+export function tungguUmpanBalik(durasi: number, signal: AbortSignal) {
   return new Promise<void>((selesai) => {
-    let sisa = Math.max(1600, teks.length * 55)
+    let sisa = durasi
     let terakhir = Date.now()
     const akhir = () => {
       clearInterval(timer)
