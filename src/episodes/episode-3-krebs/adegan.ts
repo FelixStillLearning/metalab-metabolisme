@@ -138,7 +138,7 @@ async function bahan(p: Panggung) {
   b.g.dataset.objek = 'oksaloasetat-bergabung'
   b.judul.remove()
   b.hitung.remove()
-  const infoA = obj(0, 0, a.g)
+  const infoA = obj(0, -60, a.g)
   infoA.append(a.judul)
   const infoB = obj(0, 0, b.g)
   label(infoB, 0, 110, 'Oksaloasetat · 4 C', 24)
