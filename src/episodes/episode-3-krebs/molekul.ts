@@ -1,3 +1,4 @@
+import kertas from '../../assets/images/interaksi-kartu-soal.webp'
 import roda from '../../assets/images/interaksi-roda-krebs.webp'
 import atomO from '../../assets/images/molekul-atom-o.webp'
 import koa from '../../assets/images/molekul-koa.webp'
@@ -48,15 +49,19 @@ export function garisTahap(p: Panggung, tahap: number) {
     g.dataset.aktif = String(g === garis)
   })
 }
+function gambarRoda(parent: Element, x: number, y: number, radius: number) {
+  // Pada aset 320 x 320, pusat angka berada 120 unit dari pusat roda.
+  const r = (160 * radius) / 120
+  el('image', { href: roda, x: x - r, y: y - r, width: 2 * r, height: 2 * r }, parent)
+}
+
 export function rodaKrebs(p: Panggung) {
   const g = obj(RODA.x, RODA.y, p.world)
   g.dataset.objek = 'roda-krebs'
-  const r = 160 * RODA.s
-  el('image', { href: roda, x: -r, y: -r, width: 2 * r, height: 2 * r }, g)
+  gambarRoda(g, 0, 0, 120 * RODA.s)
   const penanda = hide(obj(0, -75 * RODA.s, g))
   penanda.dataset.objek = 'penanda-roda'
-  el('circle', { r: 37, fill: '#f3bc43', stroke: 'var(--color-ink)', 'stroke-width': 4 }, penanda)
-  const nomor = teks(penanda, 0, 16, '', 46, 'var(--color-ink)')
+  el('circle', { r: 39, fill: '#ffc442', style: 'mix-blend-mode: multiply' }, penanda)
   return {
     g,
     aktif: (i: number) => {
@@ -65,24 +70,19 @@ export function rodaKrebs(p: Panggung) {
         garis.dataset.aktif = String(garis.dataset.garisTahap === String(i + 1))
       })
       const [x, y] = posisi(i)
-      nomor.textContent = String(i + 1)
       return to(penanda, { x: x - RODA.x, y: y - RODA.y, o: 1 }, 350)
     },
   }
 }
 
 const tinta = 'var(--color-ink)'
-export function kartuKrebs(
-  parent: Element,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  fill = 'var(--color-paper)',
-) {
+export function kartuKrebs(parent: Element, x: number, y: number, w: number, h: number) {
   const g = el('g', {}, parent)
-  el('rect', { x: x + 4, y: y + 7, width: w, height: h, rx: 28, fill: tinta, opacity: 0.28 }, g)
-  el('rect', { x, y, width: w, height: h, rx: 28, fill }, g)
+  el(
+    'image',
+    { href: kertas, x, y: y - 16, width: w, height: h + 32, preserveAspectRatio: 'none' },
+    g,
+  )
   return g
 }
 
@@ -91,27 +91,16 @@ export const pusatZat: [number, number] = [1270, 400]
 
 export function rodaJawaban(p: Panggung) {
   const g = el('g', { 'data-roda-jawaban': '' }, p.fx)
-  el(
-    'circle',
-    { cx: RODA.x, cy: RODA.y, r: 190, fill: 'none', stroke: '#24665e', 'stroke-width': 24 },
-    g,
-  )
+  gambarRoda(g, RODA.x, RODA.y, 190)
   const angka = TAHAP.map(({ nama }, i) => {
     const [x, y] = posisiKetuk(i)
     // Nama panjang di kanan perlu ruang tambahan di antara nomor dan kartu.
     const [lx, ly] = posisi(i, i === 2 ? 360 : i === 6 ? 320 : i % 2 ? 310 : 280)
     label(g, i === 5 ? x : lx, ly, nama, 23)
-    const bulat = el(
-      'circle',
-      { cx: x, cy: y, r: 56, fill: 'var(--color-paper)', stroke: tinta, 'stroke-width': 4 },
-      g,
-    )
-    teks(g, x, y + 19, String(i + 1), 55, tinta)
     const cek = el('g', { transform: `translate(${x + 40} ${y - 40})` }, g)
     el('circle', { r: 22, fill: '#176052' }, cek)
     el('path', { d: 'M-11 0 L-3 9 L12 -9', stroke: 'white', fill: 'none', 'stroke-width': 6 }, cek)
     return (benar: boolean) => {
-      bulat.setAttribute('fill', benar ? '#a6e0bc' : 'var(--color-paper)')
       cek.style.display = benar ? '' : 'none'
     }
   })
