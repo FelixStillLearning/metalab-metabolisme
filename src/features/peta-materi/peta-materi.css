@@ -1,6 +1,6 @@
 /* Peta materi bergaya kertas komik:
    kartu = lembar kertas lurus dengan bayangan geser.
-   Jalur materi digeser ke samping; kartu tidak dikecilkan agar muat di layar.
+   Pada laptop, empat episode berbagi ruang di antara lajur materi.
    Gerak: kartu ditempel berurutan saat halaman dibuka; laci aerob meluncur keluar
    lalu empat episode ditempel satu per satu. Semua gerak hilang saat gerak dikurangi. */
 
@@ -221,8 +221,48 @@
     display: none;
   }
 
-  .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-samping :is(h2, p) {
+  .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-samping :is(h2, p, .peta-nama) {
     writing-mode: vertical-rl;
+  }
+}
+
+.peta-progres {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-screen-3);
+  color: var(--color-paper);
+  padding: 2px 10px;
+  border-radius: 6px;
+  font: 700 14px/1.25 var(--font-body);
+}
+.peta-progres div {
+  display: flex;
+  flex: 1;
+  gap: 3px;
+}
+.peta-progres span {
+  height: 9px;
+  flex: 1;
+  background: #ffffff42;
+  border-radius: 2px;
+}
+.peta-progres span[data-isi] {
+  background: var(--color-accent);
+}
+.peta-progres strong {
+  min-width: 4ch;
+  text-align: right;
+}
+
+@media (orientation: landscape), (min-width: 768px) {
+  .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-pemicu > .font-body:not(.mt-auto),
+  .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-pemicu .mt-auto span {
+    display: none;
+  }
+  .peta-materi .peta-pemicu[data-panel-open] .peta-nama {
+    white-space: nowrap;
   }
 }
 
@@ -352,13 +392,17 @@
   /* Teks tegak disusun berdampingan, bukan bertumpuk, supaya kartu tidak lebih tinggi dari layar */
   @media (orientation: landscape), (min-width: 768px) {
     .peta-materi .peta-jalur:has(.peta-pemicu[data-panel-open]) .peta-samping {
-      width: auto;
-      padding: 16px 12px;
+      width: 108px;
+      padding: 8px;
     }
 
     .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-samping {
-      flex-direction: row;
-      align-items: flex-start;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 40px 1fr;
+      gap: 4px;
+      justify-items: center;
+      align-items: start;
     }
 
     .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-samping .peta-nomor {
@@ -366,7 +410,7 @@
     }
 
     .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-samping .peta-nama {
-      font-size: 20px;
+      font-size: 17px;
     }
   }
 
@@ -606,5 +650,81 @@
     opacity: 0;
     translate: var(--dari);
     scale: 0.85;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 501px) {
+  .peta-materi .peta-jalur {
+    container-type: inline-size;
+    --lajur: clamp(60px, 5vw, 86px);
+    --jarak: 18px;
+  }
+  .peta-materi .peta-jalur:has(.peta-laci:not([hidden])),
+  .peta-materi .peta-aerob {
+    gap: var(--jarak);
+  }
+  .peta-materi .peta-jalur:has(.peta-pemicu[data-panel-open]) .peta-samping {
+    width: var(--lajur);
+    padding: 16px 6px;
+  }
+  .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-samping {
+    gap: 8px;
+  }
+  .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-samping .peta-nama {
+    font-size: clamp(17px, 2.8dvh, 26px);
+    white-space: nowrap;
+  }
+  .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-samping > p {
+    font-size: 14px;
+  }
+  .peta-materi .peta-pemicu[data-panel-open]::after {
+    inset: -6px;
+    border-width: 2px;
+  }
+  .peta-materi .peta-laci-isi {
+    width: calc(100cqw - 4 * (var(--lajur) + var(--jarak)));
+    padding: clamp(12px, 1.25vw, 24px);
+    gap: 12px;
+  }
+  .peta-materi .peta-episode {
+    --sela: clamp(12px, 1.3vw, 24px);
+    gap: var(--sela);
+  }
+  .peta-materi .peta-episode > li {
+    flex: 1;
+    min-width: 0;
+    padding: clamp(10px, 1vw, 22px);
+    gap: 8px;
+    font-size: clamp(14px, 1.2vw, 18px);
+  }
+  .peta-materi .peta-episode > li .peta-nama {
+    font-size: clamp(16px, 1.58vw, 26px);
+  }
+  .peta-materi .peta-episode > li .peta-nomor {
+    font-size: clamp(34px, 6dvh, 64px);
+  }
+  .peta-materi .peta-episode > li .peta-ikon {
+    height: clamp(52px, 11dvh, 110px);
+    padding: 8px;
+  }
+  .peta-materi .peta-episode > li:not(:last-child)::after {
+    width: var(--sela);
+    right: calc(-1 * var(--sela));
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 501px) and (max-height: 699px) {
+  .peta-materi:has(.peta-pemicu[data-panel-open]) {
+    padding-top: 12px;
+    gap: 8px;
+  }
+  .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-belum > p {
+    writing-mode: horizontal-tb;
+    font-size: 11px;
+    text-align: center;
+  }
+  .peta-materi .peta-jalur:has(.peta-laci:not([hidden])) .peta-samping .peta-ikon {
+    height: 40px;
+    width: 40px;
   }
 }
