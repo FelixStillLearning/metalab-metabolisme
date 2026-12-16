@@ -30,8 +30,8 @@ import './peta-materi.css'
 
 const EPISODE = [
   { judul: 'Glikolisis', tempat: 'Sitosol', ikon: episode1 },
-  { judul: 'Dekarboksilasi oksidatif', tempat: 'Matriks', ikon: episode2 },
-  { judul: 'Siklus Krebs', tempat: 'Matriks', ikon: episode3 },
+  { judul: 'Dekarboksilasi oksidatif', tempat: 'Matriks mitokondria', ikon: episode2 },
+  { judul: 'Siklus Krebs', tempat: 'Matriks mitokondria', ikon: episode3 },
   { judul: 'Transpor elektron', tempat: 'Membran krista', ikon: episode4 },
 ]
 

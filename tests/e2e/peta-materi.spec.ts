@@ -81,6 +81,15 @@ test('empat episode muat di laptop dan dapat digeser pada HP miring', async ({ p
   await tungguGerak(page)
   const kartu = page.getByRole('list', { name: 'Episode respirasi aerob' }).getByRole('listitem')
   const episode = (await kartu.nth(0).boundingBox())!
+  const lokasi = kartu.locator('p.text-muted')
+  await expect(lokasi).toHaveText([
+    'Sitosol',
+    'Matriks mitokondria',
+    'Matriks mitokondria',
+    'Membran krista',
+  ])
+  const y = await lokasi.evaluateAll((items) => items.map((item) => item.getBoundingClientRect().y))
+  expect(Math.max(...y) - Math.min(...y)).toBeLessThan(1)
   if (miring) expect(episode.width).toBeLessThanOrEqual(180)
   else expect(episode.width).toBeGreaterThanOrEqual(200)
   // Judul (kata terpanjang: Dekarboksilasi) tidak boleh meluber keluar kartu yang lebih sempit
